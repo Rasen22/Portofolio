@@ -30,7 +30,7 @@ export const skillData = {
         { name: 'NEXT.JS', icon: '/Assets/Icon/nextjs_icon_dark (1).png', lightWell: true },
         { name: 'ASTRO', icon: '/Assets/Icon/astro-icon-dark.png', lightWell: true },
         { name: 'TYPESCRIPT', icon: '/Assets/Icon/typescript.png' },
-        { name: 'REACT.JS', icon: '/Assets/Icon/react.js.png' },
+        { name: 'REACT.JS', icon: '/Assets/Icon/react.png' },
         { name: 'REACT QUERY', icon: '/Assets/Icon/react-query.png' },
         { name: 'TAILWIND CSS', icon: '/Assets/Icon/tailwindcss.png' },
         { name: 'MYSQL', icon: '/Assets/Icon/mysql-icon-dark.png', lightWell: true },
