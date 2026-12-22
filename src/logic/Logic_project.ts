@@ -1,10 +1,10 @@
-// Project Logic - Extended
+// Project Logic — Verified Assets & Enriched Case Study Metadata
 import { Variants } from 'framer-motion';
 
-// ========== TYPES ==========
 export interface ProjectTool {
   name: string;
   icon: string;
+  lightWell?: boolean;
 }
 
 export interface ProjectStat {
@@ -15,12 +15,14 @@ export interface ProjectStat {
 export interface ProjectGalleryImage {
   src: string;
   alt: string;
+  caption?: string;
 }
 
 export interface Project {
   id: string;
   title: string;
   category: string;
+  accentTone?: 'cobalt' | 'orange' | 'ink';
   shortDescription: string;
   fullDescription: string;
   image: string;
@@ -34,53 +36,61 @@ export interface Project {
 
 export type ProjectFilter = 'all' | 'on-process' | 'completed';
 
-// ========== DATA ==========
 export const projectData = {
+  index: '03',
+  eyebrow: 'Selected Works',
   title: 'Experience &',
-  titleAccent: 'Project',
-  loadMore: 'LOAD MORE PROJECTS',
-  viewMoreDetail: 'View More Detail',
-  viewMoreProjects: 'View More Projects',
-  backButton: '← Back',
-  detailTitle: 'DETAIL SINGKAT PROJEK',
-  toolsTitle: 'TOOLS & TECH',
+  titleAccent: 'Projects',
+  subtitle: 'A curated collection of production websites, UI/UX case studies, and full-stack systems built with craft and measurable impact.',
+  loadMore: 'Explore All Projects',
+  viewMoreDetail: 'View Case Study',
+  viewMoreProjects: 'All Projects',
+  backButton: 'Back to Projects',
+  detailTitle: 'Overview & Challenge',
+  toolsTitle: 'Tools & Tech',
   projects: [
     {
       id: '1',
       title: 'Website SagawaGroup',
       category: 'WEB DEVELOPMENT',
-      shortDescription: 'Platform kemitraan kuliner modern dengan Astro untuk performa lightning-fast, Tailwind CSS untuk styling scalable, dan AstraDB untuk backend database.',
-      fullDescription: 'SagawaGroup.id — Platform kemitraan kuliner modern yang saya bangun menggunakan Astro untuk performa lightning-fast, Tailwind CSS untuk desain yang konsisten dan scalable, serta AstraDB sebagai database untuk konten dinamis. Website ini menampilkan berbagai peluang bisnis (RM Mas Gaw, Warnas, Dapur Supply Chain) melalui card grid responsif, gallery interaktif dengan lazy loading, dan video showcase yang memandu pengguna dari penasaran hingga siap bermitra — semuanya dengan loading instan berkat static site generation.\n\nPerjalanan saya dimulai dari keyakinan bahwa teknologi seharusnya terasa invisible — pengguna fokus pada tujuan, bukan kompleksitas sistem. Saya menggabungkan Tailwind CSS untuk rapid prototyping, AstraDB untuk manajemen konten yang fleksibel, dan Astro untuk optimasi performa maksimal. Bagi saya, Frontend Development adalah tentang membangun jembatan antara bisnis dan manusia dengan teknologi yang tepat, menciptakan pengalaman digital yang informatif, inspiratif, dan mudah dikelola.',
+      accentTone: 'cobalt',
+      shortDescription:
+        'A lightning-fast culinary partnership platform covering RM Mas Gaw, Warnas, and Dapur Supply Chain using Astro, Tailwind CSS, and AstraDB.',
+      fullDescription:
+        'SagawaGroup.id — A modern culinary partnership platform built with Astro for instant static loading, Tailwind CSS for scalable design consistency, and AstraDB for flexible dynamic content management. Featuring responsive business opportunity cards (RM Mas Gaw, Warnas, Dapur Supply Chain), an interactive lazy-loaded gallery, and video showcases that guide prospective partners seamlessly from discovery to partnership inquiry.\n\nDriven by the belief that great technology feels invisible, every layout decision prioritizes speed, clarity, and effortless content management so business stakeholders stay focused on growth.',
       image: '/Assets/Project/sagawa.project1.png',
       link: '/project/1',
       status: 'completed' as const,
       tools: [
-        { name: 'Astro', icon: '/Assets/Icon/astro-icon-dark.png' },
-        { name: 'Tailwind', icon: '/Assets/Icon/tailwindcss.png' },
-        { name: 'AstraDB', icon: '/Assets/Icon/astradb.png' },
+        { name: 'Astro', icon: '/Assets/Icon/astro-icon-dark.png', lightWell: true },
+        { name: 'Tailwind CSS', icon: '/Assets/Icon/tailwindcss.png' },
+        { name: 'AstraDB', icon: '/Assets/Icon/astradb.svg', lightWell: true },
       ],
       websiteLink: 'https://sagawagroup.id/',
       stats: [
-        { value: '8+', label: 'PAGES' },
+        { value: '8+', label: 'PAGES BUILT' },
         { value: '1.5', label: 'MONTHS DURATION' },
-        { value: '100%', label: 'SATISFACTION' },
+        { value: '100%', label: 'CLIENT SATISFACTION' },
       ],
       gallery: [
-        { src: '/Assets/Project/sagawa.project1.png', alt: 'SagawaGroup Homepage - Hero Section' },
-        { src: '/Assets/Project/sagawa.project2.png', alt: 'SagawaGroup Tentang Kami - Company Profile' },
-        { src: '/Assets/Project/sagawa.project3.png', alt: 'SagawaGroup Visi Misi & Target Pasar' },
-        { src: '/Assets/Project/sagawa.project4.png', alt: 'SagawaGroup Peluang Kemitraan' },
-        { src: '/Assets/Project/sagawa.project5.png', alt: 'SagawaGroup Menu Pilihan Terbaik' },
-        { src: '/Assets/Project/sagawa.project6.png', alt: 'SagawaGroup Gallery Interaktif' },
-        { src: '/Assets/Project/sagawa.project7.png', alt: 'SagawaGroup Kontak & Informasi' },
+        { src: '/Assets/Project/sagawa.project1.png', alt: 'SagawaGroup Homepage - Hero Section', caption: 'Homepage Hero & Partnership Positioning' },
+        { src: '/Assets/Project/sagawa.project2.png', alt: 'SagawaGroup Tentang Kami - Company Profile', caption: 'Tentang Kami — Brand Story' },
+        { src: '/Assets/Project/sagawa.project3.png', alt: 'SagawaGroup Visi Misi & Target Pasar', caption: 'Visi, Misi & Target Pasar' },
+        { src: '/Assets/Project/sagawa.project4.png', alt: 'SagawaGroup Peluang Kemitraan', caption: 'Peluang Kemitraan Multi-Brand' },
+        { src: '/Assets/Project/sagawa.project5.png', alt: 'SagawaGroup Menu Pilihan Terbaik', caption: 'Menu Pilihan Terbaik' },
+        { src: '/Assets/Project/sagawa.project6.png', alt: 'SagawaGroup Gallery Interaktif', caption: 'Gallery Interaktif Outlet' },
+        { src: '/Assets/Project/sagawa.project7.png', alt: 'SagawaGroup Kontak & Informasi', caption: 'Kontak & Informasi Kemitraan' },
       ],
     },
     {
       id: '2',
       title: 'Website AwaConstruction',
       category: 'UI/UX DESIGN',
-      shortDescription: 'Platform digital yang dirancang di Figma untuk membangun kepercayaan calon klien melalui visual storytelling yang transparan dan autentik.',
-      fullDescription: 'AWA Construction — Platform digital yang saya rancang di Figma untuk membangun kepercayaan calon klien melalui visual storytelling yang transparan dan autentik. Saya mengembangkan three-pillar experience: Trust Building dengan narasi perusahaan yang humanis, Service Clarity melalui katalog renovasi yang terstruktur dengan visualisasi alur kerja, dan Social Proof lewat galeri proyek before-after yang detail. Setiap elemen — dari masonry grid portfolio dengan overlay informasi teknis (luas bangunan, durasi, budget) hingga testimonial cards dengan foto klien nyata dan signature — dirancang untuk menjawab pertanyaan kritis calon klien sebelum mereka menghubungi tim sales.\n\nSaya memilih earthy color palette (warm neutrals dengan accent terracotta) yang merefleksikan kehangatan industri konstruksi tanpa kehilangan profesionalisme, typography sans-serif yang highly legible untuk konten teknis panjang, serta micro-interactions subtle seperti progress bar pada project timeline dan hover effects pada service cards. Seluruh desain diwujudkan dalam Figma dengan auto layout components, design tokens yang konsisten, dan interactive prototypes untuk validasi user flow sebelum development — menghasilkan platform yang tidak hanya memamerkan kualitas pekerjaan AWA Construction, tetapi juga memandu calon klien secara natural dari keingintahuan hingga keputusan bermitra.',
+      accentTone: 'orange',
+      shortDescription:
+        'End-to-end Figma UI/UX experience helping a construction firm earn client trust through clear service hierarchy and authentic proof.',
+      fullDescription:
+        'AWA Construction — A complete web experience designed in Figma around three strategic pillars: Trust Building through warm humanist storytelling, Service Clarity with structured renovation catalogs and workflow visualization, and Social Proof via detailed before-after project galleries.\n\nGrounded in an earthy neutral palette with terracotta warmth, clear sans-serif typography, modular auto-layout components, consistent design tokens, and interactive prototypes validating every user journey before engineering handoff.',
       image: '/Assets/Project/awa.project1.png',
       link: '/project/2',
       status: 'completed' as const,
@@ -89,179 +99,169 @@ export const projectData = {
       ],
       websiteLink: 'https://renovasi.sagawagroup.id/',
       stats: [
-        { value: '10+', label: 'PAGES' },
+        { value: '10+', label: 'DESIGNED SCREENS' },
         { value: '2', label: 'MONTHS DURATION' },
-        { value: '100%', label: 'SATISFACTION' },
+        { value: '100%', label: 'CLIENT SATISFACTION' },
       ],
       gallery: [
-        { src: '/Assets/Project/awa.project1.png', alt: 'AWA Construction - Proyek Detail' },
-        { src: '/Assets/Project/awa.project2.png', alt: 'AWA Construction - Who We Are' },
-        { src: '/Assets/Project/awa.project3.png', alt: 'AWA Construction - Layanan Kami' },
-        { src: '/Assets/Project/awa.project4.png', alt: 'AWA Construction - Hubungi Kami' },
-        { src: '/Assets/Project/awa.project5.png', alt: 'AWA Construction - Proyek Unggulan' },
+        { src: '/Assets/Project/awa.project1.png', alt: 'AWA Construction - Proyek Detail', caption: 'Project Detail & Technical Specs' },
+        { src: '/Assets/Project/awa.project2.png', alt: 'AWA Construction - Who We Are', caption: 'Who We Are — Trust Narrative' },
+        { src: '/Assets/Project/awa.project3.png', alt: 'AWA Construction - Layanan Kami', caption: 'Layanan Kami & Workflow Clarity' },
+        { src: '/Assets/Project/awa.project4.png', alt: 'AWA Construction - Hubungi Kami', caption: 'Hubungi Kami & Consultation Flow' },
+        { src: '/Assets/Project/awa.project5.png', alt: 'AWA Construction - Proyek Unggulan', caption: 'Featured Portfolio Showcase' },
       ],
     },
     {
       id: '4',
       title: 'Website Freelinkd',
       category: 'WEB DEVELOPMENT',
-      shortDescription: 'Platform freelancer marketplace yang menghubungkan klien dengan freelancer profesional di berbagai bidang.',
-      fullDescription: 'Website platform freelancer yang memungkinkan pengguna untuk mencari dan menyewa jasa freelancer profesional. Dilengkapi dengan sistem review, portfolio showcase, chat real-time, dan sistem pembayaran yang aman.',
+      accentTone: 'ink',
+      shortDescription:
+        'A full-featured freelancer marketplace connecting clients with vetted talent via portfolios, reviews, real-time chat, and secure payments.',
+      fullDescription:
+        'Freelinkd — A scalable freelancer marketplace platform engineered with Next.js, Tailwind CSS, TypeScript, and PostgreSQL. Designed to bridge skilled professionals with businesses across diverse industries through rich portfolio showcases, verified client reviews, integrated chatbot support, real-time messaging, and secure payment flows.\n\nFocused on crisp discovery patterns, modular component architecture, and responsive UX across desktop and mobile devices.',
       image: '/Assets/Project/freelinkd.project1.png',
       link: '/project/4',
       status: 'on-process' as const,
       tools: [
-        { name: 'Next.js', icon: '/Assets/Icon/nextjs_icon_dark (1).png' },
-        { name: 'Tailwind', icon: '/Assets/Icon/tailwindcss.png' },
+        { name: 'Next.js', icon: '/Assets/Icon/nextjs_icon_dark (1).png', lightWell: true },
+        { name: 'Tailwind CSS', icon: '/Assets/Icon/tailwindcss.png' },
         { name: 'TypeScript', icon: '/Assets/Icon/typescript.png' },
         { name: 'PostgreSQL', icon: '/Assets/Icon/postgresql.png' },
       ],
       websiteLink: 'https://freelinkd.com/',
       stats: [
-        { value: '20+', label: 'PAGES' },
+        { value: '20+', label: 'PAGES & FLOWS' },
         { value: '4', label: 'MONTHS DURATION' },
-        { value: '100%', label: 'SATISFACTION' },
+        { value: '100%', label: 'RESPONSIVE UI' },
       ],
       gallery: [
-        { src: '/Assets/Project/freelinkd.project1.png', alt: 'Website Freelinkd Homepage' },
-        { src: '/Assets/Project/freelinkd.project2.png', alt: 'Website Freelinkd About & Chatbot' },
-        { src: '/Assets/Project/freelinkd.project3.png', alt: 'Website Freelinkd Freelancer Portfolio' },
-        { src: '/Assets/Project/freelinkd.project4.png', alt: 'Website Freelinkd Featured Sections' },
-        { src: '/Assets/Project/freelinkd.project5.png', alt: 'Website Freelinkd E-Learning Landing' },
+        { src: '/Assets/Project/freelinkd.project1.png', alt: 'Website Freelinkd Homepage', caption: 'Marketplace Homepage & Discovery' },
+        { src: '/Assets/Project/freelinkd.project2.png', alt: 'Website Freelinkd About & Chatbot', caption: 'About & Interactive Chatbot' },
+        { src: '/Assets/Project/freelinkd.project3.png', alt: 'Website Freelinkd Freelancer Portfolio', caption: 'Freelancer Portfolio Showcase' },
+        { src: '/Assets/Project/freelinkd.project4.png', alt: 'Website Freelinkd Featured Sections', caption: 'Featured Categories & Talent' },
+        { src: '/Assets/Project/freelinkd.project5.png', alt: 'Website Freelinkd E-Learning Landing', caption: 'E-Learning Landing Experience' },
       ],
     },
     {
       id: '5',
-      title: 'Full Stack Developer Intern - PT Adiwarna Pratama',
+      title: 'HR & Payroll System — PT Adiwarna Pratama',
       category: 'FULL-STACK DEVELOPMENT',
-      shortDescription: 'Sistem absensi digital full-stack terintegrasi modul HR untuk otomatisasi payroll karyawan secara real-time.',
-      fullDescription: 'PT Adiwarna Pratama — Mengembangkan sistem absensi digital full-stack yang terintegrasi dengan modul HR untuk mengoptimalkan pelacakan dan manajemen karyawan secara real-time. Mengotomatisasi alur kerja perhitungan payroll yang kompleks sesuai regulasi perusahaan, berhasil mengurangi waktu pemrosesan manual hingga 80% dan menghilangkan kesalahan perhitungan hingga 0%. Mengelola deployment dan keamanan server melalui cPanel dengan konfigurasi optimal, memastikan sistem beroperasi dengan uptime 99% dan perlindungan data yang robust. Solusi ini meningkatkan efisiensi operasional HR secara signifikan.',
+      accentTone: 'cobalt',
+      shortDescription:
+        'Digital attendance platform integrated with an HR module that automates real-time employee payroll, slashing manual work by 80%.',
+      fullDescription:
+        'PT Adiwarna Pratama — Built a full-stack digital attendance and HR management system with Laravel, PHP, and MySQL. Automated complex payroll calculations aligned with company regulations, reducing manual HR processing time by 80% while achieving 100% calculation accuracy.\n\nAlso owned production deployment, database security hardening, and server configuration on cPanel, maintaining 99% uptime and reliable daily operations.',
       image: '/Assets/Project/adiwarna.project1.png',
       link: '/project/5',
       status: 'completed' as const,
       tools: [
-        { name: 'PHP', icon: '/Assets/Icon/php.png' },
+        { name: 'PHP', icon: '/Assets/Icon/php.png', lightWell: true },
         { name: 'Laravel', icon: '/Assets/Icon/laravel.png' },
         { name: 'cPanel', icon: '/Assets/Icon/cP_orange.png' },
-        { name: 'MySQL', icon: '/Assets/Icon/mysql-icon-dark.png' },
+        { name: 'MySQL', icon: '/Assets/Icon/mysql-icon-dark.png', lightWell: true },
       ],
       stats: [
-        { value: '80%', label: 'HR MANUAL PROCESS REDUCTION' },
+        { value: '80%', label: 'MANUAL WORK REDUCED' },
         { value: '99%', label: 'SERVER UPTIME' },
-        { value: '100%', label: 'CALCULATION ACCURACY' },
+        { value: '100%', label: 'PAYROLL ACCURACY' },
       ],
       gallery: [
-        { src: '/Assets/Project/adiwarna.project1.png', alt: 'PT Adiwarna Pratama - Dashboard Overview' },
-        { src: '/Assets/Project/adiwarna.project2.png', alt: 'PT Adiwarna Pratama - Kelola Karyawan' },
-        { src: '/Assets/Project/adiwarna.project3.png', alt: 'PT Adiwarna Pratama - Laporan Absensi' },
-        { src: '/Assets/Project/adiwarna.project4.png', alt: 'PT Adiwarna Pratama - Periode Kerja' },
-        { src: '/Assets/Project/adiwarna.project5.png', alt: 'PT Adiwarna Pratama - Jadwal Absensi Karyawan' },
+        { src: '/Assets/Project/adiwarna.project1.png', alt: 'PT Adiwarna Pratama - Dashboard Overview', caption: 'Executive Dashboard Overview' },
+        { src: '/Assets/Project/adiwarna.project2.png', alt: 'PT Adiwarna Pratama - Kelola Karyawan', caption: 'Employee Management Module' },
+        { src: '/Assets/Project/adiwarna.project3.png', alt: 'PT Adiwarna Pratama - Laporan Absensi', caption: 'Automated Attendance Reporting' },
+        { src: '/Assets/Project/adiwarna.project4.png', alt: 'PT Adiwarna Pratama - Periode Kerja', caption: 'Work Period Configuration' },
+        { src: '/Assets/Project/adiwarna.project5.png', alt: 'PT Adiwarna Pratama - Jadwal Absensi Karyawan', caption: 'Employee Shift Scheduling' },
       ],
     },
     {
       id: '6',
-      title: 'Full Stack Web Developer Intern - PT Bolia Mitra Utama',
+      title: 'Corporate Web & CMS — PT Bolia Mitra Utama',
       category: 'WEB DEVELOPMENT',
-      shortDescription: 'Merancang dan membangun website korporat responsif dengan Next.js, Tailwind CSS, dan admin dashboard intuitif.',
-      fullDescription: 'PT Bolia Mitra Utama — Merancang dan mengembangkan website korporat yang modern dan fully responsive dengan fokus pada user experience yang optimal. Menggunakan Figma untuk menciptakan antarmuka yang bersih dan elegan, kemudian mengimplementasikannya menggunakan Next.js dan Tailwind CSS untuk performa maksimal. Membangun admin dashboard yang intuitif untuk menyederhanakan manajemen konten, memungkinkan tim non-teknis mengelola produk dan konfigurasi situs secara mandiri tanpa coding. Proyek ini berhasil mengurangi waktu update konten hingga 70% dan mencapai skor Google PageSpeed 95+.',
+      accentTone: 'orange',
+      shortDescription:
+        'Responsive corporate website paired with an intuitive CMS admin dashboard so non-technical teams can update products effortlessly.',
+      fullDescription:
+        'PT Bolia Mitra Utama — Designed in Figma and engineered a modern, fully responsive corporate website and custom admin CMS dashboard using Next.js, Tailwind CSS, and TypeScript. Empowered non-technical staff to manage product catalogs, categories, and site content independently without writing code.\n\nThe streamlined architecture cut content update turnaround by 70% and achieved 95+ Google PageSpeed performance scores across devices.',
       image: '/Assets/Project/bolia.project1.png',
       link: '/project/6',
       status: 'on-process' as const,
       tools: [
         { name: 'Figma', icon: '/Assets/Icon/figma.png' },
-        { name: 'Next.js', icon: '/Assets/Icon/nextjs_icon_dark (1).png' },
-        { name: 'Tailwind', icon: '/Assets/Icon/tailwindcss.png' },
+        { name: 'Next.js', icon: '/Assets/Icon/nextjs_icon_dark (1).png', lightWell: true },
+        { name: 'Tailwind CSS', icon: '/Assets/Icon/tailwindcss.png' },
         { name: 'TypeScript', icon: '/Assets/Icon/typescript.png' },
-        { name: 'GitHub', icon: '/Assets/Icon/github.png' },
+        { name: 'GitHub', icon: '/Assets/Icon/github.png', lightWell: true },
       ],
       stats: [
-        { value: '70%', label: 'CONTENT UPDATE TIME REDUCTION' },
-        { value: '95+', label: 'GOOGLE PAGESPEED' },
+        { value: '70%', label: 'FASTER CONTENT UPDATES' },
+        { value: '95+', label: 'PAGESPEED SCORE' },
         { value: '100%', label: 'RESPONSIVENESS' },
       ],
       gallery: [
-        { src: '/Assets/Project/bolia.project1.png', alt: 'PT Bolia Mitra Utama Homepage' },
-        { src: '/Assets/Project/bolia.project2.png', alt: 'PT Bolia Mitra Utama Product Catalog' },
-        { src: '/Assets/Project/bolia.project3.png', alt: 'PT Bolia Mitra Utama Contact Info' },
-        { src: '/Assets/Project/bolia.project4.png', alt: 'PT Bolia Mitra Utama Categories Section' },
-        { src: '/Assets/Project/bolia.project5.png', alt: 'PT Bolia Mitra Utama CTA Form' },
+        { src: '/Assets/Project/bolia.project1.png', alt: 'PT Bolia Mitra Utama Homepage', caption: 'Corporate Homepage Hero' },
+        { src: '/Assets/Project/bolia.project2.png', alt: 'PT Bolia Mitra Utama Product Catalog', caption: 'Dynamic Product Catalog' },
+        { src: '/Assets/Project/bolia.project3.png', alt: 'PT Bolia Mitra Utama Contact Info', caption: 'Contact & Distribution Info' },
+        { src: '/Assets/Project/bolia.project4.png', alt: 'PT Bolia Mitra Utama Categories Section', caption: 'Structured Categories Grid' },
+        { src: '/Assets/Project/bolia.project5.png', alt: 'PT Bolia Mitra Utama CTA Form', caption: 'Lead Inquiry CTA Form' },
       ],
     },
   ] as Project[],
 };
 
-// ========== FILTER LOGIC ==========
 export const filterProjects = (projects: Project[], filter: ProjectFilter): Project[] => {
   if (filter === 'all') return projects;
-  return projects.filter(project => project.status === filter);
+  return projects.filter((project) => project.status === filter);
 };
 
 export const getProjectById = (id: string): Project | undefined => {
-  return projectData.projects.find(project => project.id === id);
+  return projectData.projects.find((project) => project.id === id);
 };
 
-// ========== ANIMATION VARIANTS ==========
+export const getNextProject = (id: string): Project => {
+  const idx = projectData.projects.findIndex((p) => p.id === id);
+  const nextIdx = idx === -1 ? 0 : (idx + 1) % projectData.projects.length;
+  return projectData.projects[nextIdx];
+};
+
 export const sectionVariants: Variants = {
   hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.2,
-    },
-  },
+  visible: { opacity: 1, transition: { staggerChildren: 0.2 } },
 };
 
 export const cardVariants: Variants = {
   hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.5,
-      ease: 'easeOut',
-    },
-  },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } },
 };
 
 export const slideVariants: Variants = {
   enter: (direction: number) => ({
-    x: direction > 0 ? 300 : -300,
+    x: direction > 0 ? 120 : -120,
     opacity: 0,
+    scale: 0.98,
   }),
   center: {
     zIndex: 1,
     x: 0,
     opacity: 1,
+    scale: 1,
   },
   exit: (direction: number) => ({
     zIndex: 0,
-    x: direction < 0 ? 300 : -300,
+    x: direction < 0 ? 120 : -120,
     opacity: 0,
+    scale: 0.98,
   }),
 };
 
 export const buttonVariants: Variants = {
   hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      delay: 0.4,
-      duration: 0.4,
-    },
-  },
+  visible: { opacity: 1, y: 0, transition: { delay: 0.4, duration: 0.4 } },
 };
 
 export const detailVariants: Variants = {
   hidden: { opacity: 0, x: -30 },
-  visible: {
-    opacity: 1,
-    x: 0,
-    transition: {
-      duration: 0.5,
-      ease: 'easeOut',
-    },
-  },
+  visible: { opacity: 1, x: 0, transition: { duration: 0.5, ease: 'easeOut' } },
 };
 
 export const toolsVariants: Variants = {
@@ -269,26 +269,22 @@ export const toolsVariants: Variants = {
   visible: (i: number) => ({
     opacity: 1,
     scale: 1,
-    transition: {
-      delay: i * 0.1,
-      duration: 0.3,
-    },
+    transition: { delay: i * 0.1, duration: 0.3 },
   }),
 };
 
-// ========== HOOKS ==========
-export const useProjectLogic = () => {
-  return {
-    projectData,
-    filterProjects,
-    getProjectById,
-  };
-};
+export const useProjectLogic = () => ({
+  projectData,
+  filterProjects,
+  getProjectById,
+  getNextProject,
+});
 
 export default {
   projectData,
   filterProjects,
   getProjectById,
+  getNextProject,
   sectionVariants,
   cardVariants,
   slideVariants,

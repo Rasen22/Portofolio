@@ -1,34 +1,43 @@
+import Link from 'next/link';
+
 export default function NotFound() {
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 bg-background">
-      <div className="text-center space-y-6 max-w-md">
-        <div className="relative">
-          <span className="text-[150px] md:text-[200px] font-bold text-white/5 select-none">
+    <div
+      className="min-h-screen flex items-center justify-center px-4 relative overflow-hidden"
+      style={{ background: 'var(--bg-primary)' }}
+    >
+      <div aria-hidden="true" className="pattern-grid absolute inset-0 pointer-events-none" />
+      <div className="relative z-10 text-center space-y-6 max-w-md glass-panel rounded-[30px] p-10">
+        <div className="relative py-2">
+          <span
+            className="font-poppins text-[110px] font-extrabold leading-none select-none opacity-[0.06] block"
+            style={{ color: 'var(--text-primary)' }}
+          >
             404
           </span>
-          <div className="absolute inset-0 flex items-center justify-center">
-            <span className="text-6xl md:text-7xl font-bold text-accent">
-              404
-            </span>
-          </div>
+          <span
+            className="absolute inset-0 flex items-center justify-center font-poppins text-6xl font-bold text-gradient-accent"
+          >
+            404
+          </span>
         </div>
 
         <div className="space-y-2">
-          <h1 className="text-2xl font-semibold text-primary">
+          <h1 className="font-poppins text-2xl font-bold" style={{ color: 'var(--text-primary)' }}>
             Page Not Found
           </h1>
-          <p className="text-primary/70">
+          <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
             The page you&apos;re looking for doesn&apos;t exist or has been moved.
           </p>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
-          <a
+        <div className="pt-2">
+          <Link
             href="/"
-            className="px-6 py-3 rounded-lg font-medium bg-accent text-background hover:bg-accent/90 transition-all duration-300"
+            className="btn-primary inline-flex items-center px-7 py-3 rounded-full text-sm font-bold"
           >
             Back to Home
-          </a>
+          </Link>
         </div>
       </div>
     </div>

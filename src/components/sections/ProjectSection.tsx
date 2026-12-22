@@ -1,115 +1,128 @@
 'use client';
 
-import { useState, useRef, useEffect, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { useInView } from 'react-intersection-observer';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { projectData, slideVariants } from '@/logic/Logic_project';
-import { projectStyles as styles } from '@/styles/Style_project';
-import { SliderNavigation } from '@/components/ui';
+import { motion, AnimatePresence } from 'framer-motion';
+import { LuArrowLeft, LuArrowRight, LuArrowUpRight, LuX, LuExternalLink } from 'react-icons/lu';
+import { projectData, slideVariants, type Project } from '@/logic/Logic_project';
+import { SectionHeader, TiltSpotlightCard, CountUpNumber } from '@/components/ui';
 
-// Modal overlay styles
-const modalStyles = {
-  overlay: {
-    position: 'fixed' as const,
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    backgroundColor: 'rgba(0, 0, 0, 0.7)',
-    backdropFilter: 'blur(12px)',
-    WebkitBackdropFilter: 'blur(12px)',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    zIndex: 1000,
-    padding: '24px',
-  },
-  modalContainer: {
-    maxWidth: '900px',
-    width: '100%',
-    maxHeight: '90vh',
-    overflow: 'auto',
-    borderRadius: '20px',
-    backgroundColor: '#111',
-    border: '1px solid rgba(255, 122, 48, 0.3)',
-    boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 40px rgba(255, 122, 48, 0.15)',
-  },
-  backButton: {
-    position: 'absolute' as const,
-    top: '20px',
-    left: '20px',
-    padding: '12px 24px',
-    backgroundColor: 'rgba(255, 122, 48, 0.9)',
-    backdropFilter: 'blur(8px)',
-    border: 'none',
-    borderRadius: '30px',
-    color: '#0a0a0a',
-    fontSize: '14px',
-    fontWeight: 600,
-    cursor: 'pointer',
-    transition: 'all 0.3s ease',
-    zIndex: 10,
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: '8px',
-  },
-  closeButton: {
-    position: 'absolute' as const,
-    top: '20px',
-    right: '20px',
-    width: '44px',
-    height: '44px',
-    backgroundColor: 'rgba(255, 255, 255, 0.1)',
-    backdropFilter: 'blur(8px)',
-    border: '1px solid rgba(255, 255, 255, 0.2)',
-    borderRadius: '50%',
-    color: '#E9E3DF',
-    fontSize: '20px',
-    cursor: 'pointer',
-    transition: 'all 0.3s ease',
-    zIndex: 10,
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-};
+function HomeProjectCard({
+  project,
+  indexLabel,
+  onSelect,
+}: {
+  project: Project;
+  indexLabel: string;
+  onSelect: () => void;
+}) {
+  return (
+    <TiltSpotlightCard
+      onClick={onSelect}
+      className="group cursor-pointer w-full rounded-[26px] p-4 glass-panel flex flex-col h-full"
+    >
+      {/* Image Frame — Fixed 16:10 aligned across both cards */}
+      <div
+        className="relative aspect-[16/10] w-full shrink-0 rounded-[18px] overflow-hidden mb-5"
+        style={{ border: '1px solid var(--border-subtle)' }}
+      >
+        <Image
+          src={project.image}
+          alt={project.title}
+          fill
+          sizes="(max-width: 768px) 100vw, 50vw"
+          className="object-cover object-left-top transition-transform duration-500 ease-out group-hover:scale-105"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-[#070A14]/45 via-transparent to-transparent opacity-60"
+        />
+        {/* Status Pill */}
+        <span
+          className="absolute top-3 left-3 px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-[0.12em] backdrop-blur-md"
+          style={{
+            background:
+              project.status === 'completed'
+                ? 'rgba(5, 150, 105, 0.90)'
+                : 'rgba(255, 122, 48, 0.92)',
+            color: project.status === 'completed' ? '#F5EFE6' : '#070A14',
+          }}
+        >
+          {project.status === 'completed' ? 'DONE' : 'IN PROGRESS'}
+        </span>
+        {/* Index Chip */}
+        <span
+          className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold backdrop-blur-md"
+          style={{
+            background: 'rgba(7, 10, 20, 0.72)',
+            color: '#F5EFE6',
+            border: '1px solid rgba(255,255,255,0.14)',
+          }}
+        >
+          {indexLabel}
+        </span>
+      </div>
+
+      {/* Content — Uniform vertical geometry for equal card heights */}
+      <div className="px-1.5 pb-1 flex flex-col flex-1">
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0 flex-1">
+            <p
+              className="text-[11px] font-mono font-semibold uppercase tracking-[0.12em]"
+              style={{ color: 'var(--accent)' }}
+            >
+              {project.category}
+            </p>
+            <h3
+              className="font-poppins font-bold text-lg sm:text-xl mt-1 leading-snug line-clamp-2 min-h-[3.5rem] transition-colors duration-200 group-hover:text-[var(--accent)]"
+              style={{ color: 'var(--text-primary)' }}
+            >
+              {project.title}
+            </h3>
+          </div>
+          <span className="card-arrow-badge w-10 h-10 rounded-full shrink-0 flex items-center justify-center">
+            <LuArrowUpRight className="w-4 h-4" />
+          </span>
+        </div>
+
+        <p
+          className="mt-3 text-sm leading-relaxed line-clamp-3 min-h-[4.5rem]"
+          style={{ color: 'var(--text-secondary)' }}
+        >
+          {project.shortDescription}
+        </p>
+
+        {/* Tech Pills — Locked to bottom baseline */}
+        <div className="mt-auto pt-5 flex flex-wrap gap-1.5">
+          {project.tools.map((tool) => (
+            <span
+              key={tool.name}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold"
+              style={{
+                background: 'var(--bg-primary)',
+                color: 'var(--text-secondary)',
+                border: '1px solid var(--border-subtle)',
+              }}
+            >
+              {tool.name}
+            </span>
+          ))}
+        </div>
+      </div>
+    </TiltSpotlightCard>
+  );
+}
 
 export default function ProjectSection() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [direction, setDirection] = useState(0);
-  const [selectedProject, setSelectedProject] = useState<string | null>(null);
-  const sliderRef = useRef<HTMLDivElement>(null);
-  const { ref, inView } = useInView({
-    threshold: 0.1,
-    triggerOnce: true,
-  });
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const touchStartX = useRef(0);
 
-  // Close modal on escape key
-  useEffect(() => {
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setSelectedProject(null);
-      }
-    };
-    
-    if (selectedProject) {
-      document.addEventListener('keydown', handleEscape);
-      document.body.style.overflow = 'hidden';
-    }
-    
-    return () => {
-      document.removeEventListener('keydown', handleEscape);
-      document.body.style.overflow = 'unset';
-    };
-  }, [selectedProject]);
-
-  // Get visible projects (2 at a time for slider)
   const slidesCount = Math.ceil(projectData.projects.length / 2);
   const visibleProjects = projectData.projects.slice(currentSlide * 2, currentSlide * 2 + 2);
 
-  // Navigation handlers
   const handleNext = useCallback(() => {
     setDirection(1);
     setCurrentSlide((prev) => (prev + 1) % slidesCount);
@@ -120,436 +133,312 @@ export default function ProjectSection() {
     setCurrentSlide((prev) => (prev - 1 + slidesCount) % slidesCount);
   }, [slidesCount]);
 
-  // Touch/Swipe handling
-  const touchStartX = useRef(0);
-  const touchEndX = useRef(0);
-
-  const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.touches[0].clientX;
-  };
-
-  const handleTouchMove = (e: React.TouchEvent) => {
-    touchEndX.current = e.touches[0].clientX;
-  };
-
-  const handleTouchEnd = () => {
-    const diff = touchStartX.current - touchEndX.current;
-    if (Math.abs(diff) > 50) {
-      if (diff > 0) {
-        handleNext();
-      } else {
-        handlePrev();
-      }
-    }
-  };
-
-  // Mouse drag handling for touchpad
-  const [isDragging, setIsDragging] = useState(false);
-  const dragStartX = useRef(0);
-
-  const handleMouseDown = (e: React.MouseEvent) => {
-    setIsDragging(true);
-    dragStartX.current = e.clientX;
-  };
-
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!isDragging) return;
-  };
-
-  const handleMouseUp = (e: React.MouseEvent) => {
-    if (!isDragging) return;
-    const diff = dragStartX.current - e.clientX;
-    if (Math.abs(diff) > 50) {
-      if (diff > 0) {
-        handleNext();
-      } else {
-        handlePrev();
-      }
-    }
-    setIsDragging(false);
-  };
-
-  // Wheel handling for touchpad scroll
   useEffect(() => {
-    const slider = sliderRef.current;
-    if (!slider) return;
-
-    let wheelTimeout: NodeJS.Timeout;
-    const handleWheel = (e: WheelEvent) => {
-      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
-        e.preventDefault();
-        clearTimeout(wheelTimeout);
-        wheelTimeout = setTimeout(() => {
-          if (e.deltaX > 30) {
-            handleNext();
-          } else if (e.deltaX < -30) {
-            handlePrev();
-          }
-        }, 50);
-      }
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedProject(null);
     };
-
-    slider.addEventListener('wheel', handleWheel, { passive: false });
+    if (selectedProject) {
+      document.addEventListener('keydown', handleKey);
+      document.body.style.overflow = 'hidden';
+    }
     return () => {
-      slider.removeEventListener('wheel', handleWheel);
-      clearTimeout(wheelTimeout);
+      document.removeEventListener('keydown', handleKey);
+      document.body.style.overflow = '';
     };
-  }, [handleNext, handlePrev]);
-
-  const selectedProjectData = selectedProject 
-    ? projectData.projects.find(p => p.id === selectedProject)
-    : null;
+  }, [selectedProject]);
 
   return (
     <>
-      <section id="project" ref={ref} style={styles.section}>
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={inView ? { opacity: 1 } : { opacity: 0 }}
-          transition={{ duration: 0.6 }}
-          style={styles.container}
-        >
-          {/* Header */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-            transition={{ duration: 0.5 }}
-            style={styles.header}
-          >
-            <h2 style={styles.title}>
-              {projectData.title}{' '}
-              <span style={styles.titleAccent}>{projectData.titleAccent}</span>
-            </h2>
-          </motion.div>
+      <section
+        id="project"
+        className="relative py-24 sm:py-32 overflow-hidden"
+        style={{
+          background: 'var(--bg-secondary)',
+          borderTop: '1px solid var(--border-subtle)',
+        }}
+      >
+        {/* Subtle Grid Pattern Accent */}
+        <div
+          aria-hidden="true"
+          className="pattern-grid absolute inset-0 pointer-events-none opacity-60"
+        />
 
-          {/* Project Slider */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-          >
-            {/* Slider Container */}
-            <div
-              ref={sliderRef}
-              style={styles.sliderContainer}
-              onTouchStart={handleTouchStart}
-              onTouchMove={handleTouchMove}
-              onTouchEnd={handleTouchEnd}
-              onMouseDown={handleMouseDown}
-              onMouseMove={handleMouseMove}
-              onMouseUp={handleMouseUp}
-              onMouseLeave={() => setIsDragging(false)}
+        <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
+          {/* Split Header (Desain C Inspired) */}
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+            <SectionHeader
+              index={projectData.index}
+              eyebrow={projectData.eyebrow}
+              title={projectData.title}
+              highlight={projectData.titleAccent}
+              subtitle={projectData.subtitle}
+            />
+
+            <Link
+              href="/project"
+              className="btn-secondary inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold whitespace-nowrap"
             >
-              <AnimatePresence mode="wait" custom={direction}>
-                <motion.div
-                  key={currentSlide}
-                  custom={direction}
-                  variants={slideVariants}
-                  initial="enter"
-                  animate="center"
-                  exit="exit"
-                    transition={{ duration: 0.4, ease: 'easeInOut' }}
-                    style={{
-                      display: 'grid',
-                      gridTemplateColumns: 'repeat(2, 1fr)',
-                      gap: '32px',
-                    }}
-                    className="projects-grid"
-                  >
-                    {visibleProjects.map((project) => (
-                      <motion.div
-                        key={project.id}
-                        whileHover={{ y: -8 }}
-                        onClick={() => setSelectedProject(project.id)}
-                        style={styles.card}
-                        className="project-card"
-                      >
-                        {/* Project Image */}
-                        <div style={styles.cardImage}>
-                          <Image
-                            src={project.image}
-                            alt={project.title}
-                            fill
-                            style={{ objectFit: 'cover' }}
-                          />
-                        </div>
-
-                        {/* Project Content */}
-                        <div style={styles.cardContent}>
-                          <div style={styles.cardTitleRow}>
-                            <h3 style={styles.cardTitle}>{project.title}</h3>
-                            <span style={styles.cardArrow}>→</span>
-                          </div>
-                          <span style={styles.cardCategory}>{project.category}</span>
-                          <p style={styles.cardDescription}>{project.shortDescription}</p>
-                        </div>
-                      </motion.div>
-                    ))}
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-
-              {/* Slider Navigation */}
-              <SliderNavigation
-                currentSlide={currentSlide}
-                totalSlides={slidesCount}
-                onPrev={handlePrev}
-                onNext={handleNext}
-                onDotClick={(index) => {
-                  setDirection(index > currentSlide ? 1 : -1);
-                  setCurrentSlide(index);
-                }}
-              />
-            </motion.div>
-
-          {/* Load More Projects Button */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-            transition={{ duration: 0.4, delay: 0.4 }}
-            style={styles.loadMoreWrapper}
-          >
-            <Link href="/project" style={styles.loadMoreBtn} className="load-more-btn">
-              {projectData.loadMore}
+              <span>{projectData.loadMore}</span>
+              <LuArrowRight className="w-4 h-4" />
             </Link>
-          </motion.div>
-        </motion.div>
+          </div>
 
-        <style jsx global>{`
-          .project-card {
-            cursor: pointer;
-          }
-          .project-card:hover {
-            border-color: rgba(255, 122, 48, 0.3) !important;
-          }
-          .slider-btn:hover {
-            background-color: #FF7A30 !important;
-            color: #0a0a0a !important;
-          }
-          .load-more-btn:hover {
-            background-color: #ff8c4a !important;
-            transform: scale(1.05);
-          }
-          .modal-back-btn:hover {
-            background-color: #ff8c4a !important;
-            transform: scale(1.05);
-          }
-          .modal-close-btn:hover {
-            background-color: rgba(255, 122, 48, 0.3) !important;
-            border-color: rgba(255, 122, 48, 0.5) !important;
-          }
-          .detail-btn-primary:hover {
-            background-color: #ff8c4a !important;
-          }
-          .detail-btn-secondary:hover {
-            border-color: #FF7A30 !important;
-            color: #FF7A30 !important;
-          }
-          .detail-btn-visit:hover {
-            background-color: rgba(255, 122, 48, 0.15) !important;
-            border-color: #FF8C4A !important;
-            color: #FF8C4A !important;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 15px rgba(255, 122, 48, 0.2);
-          }
-          .tool-item:hover {
-            background-color: rgba(255, 122, 48, 0.1) !important;
-            transform: translateY(-2px);
-          }
-          @media (max-width: 1024px) {
-            .modal-detail-content {
-              grid-template-columns: 1fr !important;
-            }
-          }
-          @media (max-width: 768px) {
-            .projects-grid {
-              grid-template-columns: 1fr !important;
-            }
-          }
-        `}</style>
-      </section>
-
-      {/* Modal Popup */}
-      <AnimatePresence>
-        {selectedProject && selectedProjectData && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            style={modalStyles.overlay}
-            onClick={(e) => {
-              if (e.target === e.currentTarget) {
-                setSelectedProject(null);
+          {/* Smooth Spring Carousel */}
+          <div
+            className="overflow-visible"
+            onTouchStart={(e) => {
+              touchStartX.current = e.touches[0].clientX;
+            }}
+            onTouchEnd={(e) => {
+              const diff = touchStartX.current - e.changedTouches[0].clientX;
+              if (Math.abs(diff) > 50) {
+                if (diff > 0) handleNext();
+                else handlePrev();
               }
             }}
           >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9, y: 30 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: 30 }}
-              transition={{ duration: 0.3, ease: 'easeOut' }}
-              style={modalStyles.modalContainer}
-              onClick={(e) => e.stopPropagation()}
+            <AnimatePresence mode="wait" custom={direction}>
+              <motion.div
+                key={currentSlide}
+                custom={direction}
+                variants={slideVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+                className="grid grid-cols-1 md:grid-cols-2 gap-7 items-stretch"
+              >
+                {visibleProjects.map((project, idx) => {
+                  const globalIdx = currentSlide * 2 + idx + 1;
+                  return (
+                    <div key={project.id} className="h-full flex">
+                      <HomeProjectCard
+                        project={project}
+                        indexLabel={String(globalIdx).padStart(2, '0')}
+                        onSelect={() => setSelectedProject(project)}
+                      />
+                    </div>
+                  );
+                })}
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {/* Carousel Controls */}
+          <div className="mt-12 flex items-center justify-center gap-5">
+            <button
+              type="button"
+              onClick={handlePrev}
+              aria-label="Previous projects slide"
+              className="btn-icon w-12 h-12 rounded-full flex items-center justify-center cursor-pointer"
             >
-              {/* Top Image Section */}
-              <div style={{ position: 'relative' }}>
-                <motion.button
+              <LuArrowLeft className="w-5 h-5" />
+            </button>
+
+            <div
+              className="flex items-center gap-2.5 px-4 py-2.5 rounded-full"
+              style={{
+                background: 'var(--bg-card)',
+                border: '1px solid var(--border-subtle)',
+              }}
+            >
+              {Array.from({ length: slidesCount }).map((_, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  onClick={() => {
+                    setDirection(i > currentSlide ? 1 : -1);
+                    setCurrentSlide(i);
+                  }}
+                  aria-label={`Go to slide ${i + 1}`}
+                  className="h-2.5 rounded-full transition-all duration-300 cursor-pointer border-0 hover:-translate-y-0.5"
+                  style={{
+                    width: i === currentSlide ? 32 : 10,
+                    background: i === currentSlide ? 'var(--accent)' : 'var(--border-strong)',
+                  }}
+                />
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={handleNext}
+              aria-label="Next projects slide"
+              className="btn-icon w-12 h-12 rounded-full flex items-center justify-center cursor-pointer"
+            >
+              <LuArrowRight className="w-5 h-5" />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Sleek Quick-View Modal */}
+      <AnimatePresence>
+        {selectedProject && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setSelectedProject(null);
+            }}
+            className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-md"
+          >
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label={selectedProject.title}
+              initial={{ opacity: 0, scale: 0.94, y: 24 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.94, y: 20 }}
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-[28px] shadow-studio"
+              style={{
+                background: 'var(--bg-card-solid)',
+                border: '1px solid var(--border-strong)',
+              }}
+            >
+              {/* Hero Cover */}
+              <div className="relative h-60 sm:h-80 w-full">
+                <Image
+                  src={selectedProject.image}
+                  alt={selectedProject.title}
+                  fill
+                  className="object-cover object-left-top"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-[var(--bg-card-solid)] via-transparent to-black/30"
+                />
+                <button
+                  type="button"
                   onClick={() => setSelectedProject(null)}
-                  style={modalStyles.backButton}
-                  className="modal-back-btn"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
+                  aria-label="Close modal"
+                  className="btn-banner-icon absolute top-4 right-4 w-10 h-10 rounded-full flex items-center justify-center backdrop-blur-md cursor-pointer"
                 >
-                  ← Back
-                </motion.button>
-                <motion.button
-                  onClick={() => setSelectedProject(null)}
-                  style={modalStyles.closeButton}
-                  className="modal-close-btn"
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.9 }}
+                  <LuX className="w-5 h-5" />
+                </button>
+                <span
+                  className="absolute bottom-4 left-6 px-3 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider"
+                  style={{
+                    background: 'var(--accent)',
+                    color: '#070A14',
+                  }}
                 >
-                  ×
-                </motion.button>
-                <div style={{ position: 'relative', width: '100%', height: '300px' }}>
-                  <Image
-                    src={selectedProjectData.image}
-                    alt={selectedProjectData.title}
-                    fill
-                    style={{ objectFit: 'cover', borderRadius: '20px 20px 0 0' }}
-                  />
-                  <div style={{
-                    position: 'absolute',
-                    inset: 0,
-                    background: 'linear-gradient(to top, rgba(17, 17, 17, 0.8) 0%, transparent 50%)',
-                    borderRadius: '20px 20px 0 0',
-                  }} />
-                </div>
+                  {selectedProject.category}
+                </span>
               </div>
 
-              {/* Detail Content */}
-              <div style={styles.detailContent} className="modal-detail-content">
-                {/* Left Side - Description */}
-                <div style={styles.detailLeft}>
-                  <motion.h3
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.1 }}
-                    style={{ fontSize: '28px', fontWeight: 700, color: '#E9E3DF', margin: 0, marginBottom: '8px' }}
+              {/* Modal Body */}
+              <div className="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <div className="lg:col-span-8">
+                  <h3
+                    className="font-poppins font-bold text-2xl sm:text-3xl tracking-tight"
+                    style={{ color: 'var(--text-primary)' }}
                   >
-                    {selectedProjectData.title}
-                  </motion.h3>
-                  <motion.span
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.15 }}
-                    style={{ color: '#FF7A30', fontSize: '12px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.1em' }}
+                    {selectedProject.title}
+                  </h3>
+                  <p
+                    className="mt-4 text-sm sm:text-[15px] leading-relaxed whitespace-pre-line"
+                    style={{ color: 'var(--text-secondary)' }}
                   >
-                    {selectedProjectData.category}
-                  </motion.span>
-                  <motion.p
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.2 }}
-                    style={styles.detailDescription}
-                  >
-                    {selectedProjectData.fullDescription}
-                  </motion.p>
+                    {selectedProject.fullDescription}
+                  </p>
 
-                  {/* Stats */}
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.25 }}
-                    style={styles.detailStats}
-                  >
-                    {selectedProjectData.stats.map((stat, index) => (
-                      <div key={index} style={styles.detailStat}>
-                        <span style={styles.detailStatValue}>{stat.value}</span>
-                        <span style={styles.detailStatLabel}>{stat.label}</span>
+                  {/* Metrics */}
+                  <div className="mt-6 grid grid-cols-3 gap-3">
+                    {selectedProject.stats.map((st) => (
+                      <div
+                        key={st.label}
+                        className="rounded-2xl p-3.5"
+                        style={{
+                          background: 'var(--bg-primary)',
+                          border: '1px solid var(--border-subtle)',
+                        }}
+                      >
+                        <div
+                          className="font-poppins font-bold text-xl sm:text-2xl"
+                          style={{ color: 'var(--accent)' }}
+                        >
+                          <CountUpNumber value={st.value} />
+                        </div>
+                        <div
+                          className="text-[10px] font-mono uppercase tracking-wider mt-1"
+                          style={{ color: 'var(--text-muted)' }}
+                        >
+                          {st.label}
+                        </div>
                       </div>
                     ))}
-                  </motion.div>
+                  </div>
 
-                  {/* Buttons */}
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.3 }}
-                    style={styles.detailButtons}
-                  >
+                  {/* Actions */}
+                  <div className="mt-7 flex flex-wrap gap-3">
                     <Link
-                      href={`/project/${selectedProjectData.id}`}
-                      style={styles.detailBtnPrimary}
-                      className="detail-btn-primary"
+                      href={`/project/${selectedProject.id}`}
+                      onClick={() => setSelectedProject(null)}
+                      className="btn-primary inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold"
                     >
                       {projectData.viewMoreDetail}
+                      <LuArrowRight className="w-4 h-4" />
                     </Link>
-                    {selectedProjectData.websiteLink && (
+
+                    {selectedProject.websiteLink && (
                       <a
-                        href={selectedProjectData.websiteLink}
+                        href={selectedProject.websiteLink}
                         target="_blank"
                         rel="noopener noreferrer"
-                        style={{
-                          ...styles.detailBtnSecondary,
-                          borderColor: '#FF7A30',
-                          color: '#FF7A30',
-                          fontWeight: 600,
-                          transition: 'all 0.3s ease',
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '6px',
-                        }}
-                        className="detail-btn-visit"
+                        className="btn-secondary inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold"
                       >
-                        Kunjungi Website ↗
+                        Visit Live Site
+                        <LuExternalLink className="w-4 h-4" />
                       </a>
                     )}
-                    <Link
-                      href="/project"
-                      style={styles.detailBtnSecondary}
-                      className="detail-btn-secondary"
-                    >
-                      {projectData.viewMoreProjects}
-                    </Link>
-                  </motion.div>
+                  </div>
                 </div>
 
-                {/* Right Side - Tools */}
-                <motion.div
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.2 }}
-                  style={styles.detailRight}
-                >
-                  <div style={styles.toolsCard}>
-                    <h4 style={styles.toolsTitle}>{projectData.toolsTitle}</h4>
-                    <div style={styles.toolsGrid}>
-                      {selectedProjectData.tools.slice(0, 5).map((tool, index) => (
-                        <motion.div
-                          key={index}
-                          initial={{ opacity: 0, scale: 0.8 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          transition={{ delay: 0.3 + index * 0.1 }}
-                          style={styles.toolItem}
-                          className="tool-item"
+                {/* Tools Sidebar */}
+                <div className="lg:col-span-4">
+                  <div
+                    className="rounded-2xl p-5"
+                    style={{
+                      background: 'var(--bg-primary)',
+                      border: '1px solid var(--border-subtle)',
+                    }}
+                  >
+                    <p
+                      className="text-[11px] font-mono font-semibold uppercase tracking-[0.14em] mb-4"
+                      style={{ color: 'var(--accent)' }}
+                    >
+                      Tech Stack
+                    </p>
+                    <div className="space-y-2.5">
+                      {selectedProject.tools.map((tool) => (
+                        <div
+                          key={tool.name}
+                          className="flex items-center gap-3 p-2.5 rounded-xl"
+                          style={{
+                            background: 'var(--bg-card)',
+                            border: '1px solid var(--border-subtle)',
+                          }}
                         >
-                          <Image
-                            src={tool.icon}
-                            alt={tool.name}
-                            width={32}
-                            height={32}
-                            style={styles.toolIcon}
-                          />
-                        </motion.div>
+                          <div
+                            className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 p-1.5"
+                            style={{ background: tool.lightWell ? '#F5EFE6' : 'var(--bg-primary)' }}
+                          >
+                            <div className="relative w-full h-full">
+                              <Image src={tool.icon} alt={tool.name} fill className="object-contain" />
+                            </div>
+                          </div>
+                          <span className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>
+                            {tool.name}
+                          </span>
+                        </div>
                       ))}
-                      {selectedProjectData.tools.length > 5 && (
-                        <div style={styles.toolMore}>...</div>
-                      )}
                     </div>
                   </div>
-                </motion.div>
+                </div>
               </div>
             </motion.div>
           </motion.div>

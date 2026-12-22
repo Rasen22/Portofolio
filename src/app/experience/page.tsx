@@ -1,493 +1,288 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import Image from 'next/image';
-import { motion } from 'framer-motion';
-import { useInView } from 'react-intersection-observer';
+import { useRef } from 'react';
+import { motion, useScroll, useSpring } from 'framer-motion';
+import { LuDownload, LuBuilding2, LuCalendar } from 'react-icons/lu';
 import { Navbar, Footer } from '@/components/layout';
-import { timelineData } from '@/logic/Logic_experience';
-import { Milestone } from '@/types/experience';
+import { timelineData, type EnrichedMilestone } from '@/logic/Logic_experience';
+import { TiltSpotlightCard } from '@/components/ui';
 
-// ========== MILESTONE CARD COMPONENT ==========
-interface MilestoneCardProps {
-  milestone: Milestone;
+function TimelineCard({
+  milestone,
+  index,
+}: {
+  milestone: EnrichedMilestone;
   index: number;
-}
-
-const MilestoneCard = ({ milestone, index }: MilestoneCardProps) => {
-  const [isHovered, setIsHovered] = useState(false);
-  const [imageError, setImageError] = useState(false);
-  const { ref, inView } = useInView({
-    threshold: 0.2,
-    triggerOnce: true,
-  });
-
-  const isLeft = milestone.position === 'left';
+}) {
+  const isLeft = index % 2 === 0;
+  const num = String(index + 1).padStart(2, '0');
 
   return (
-    <motion.div
-      ref={ref}
-      style={{
-        display: 'grid',
-        gridTemplateColumns: '1fr 60px 1fr',
-        gap: '0',
-        marginBottom: '40px',
-        alignItems: 'start',
-      }}
-      initial={{ opacity: 0, y: 30 }}
-      animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-      transition={{ duration: 0.6, delay: index * 0.15 }}
-    >
-      {/* Left Card or Empty Space */}
-      {isLeft ? (
-        <motion.div
-          style={{
-            backgroundColor: 'rgba(33, 37, 41, 0.8)',
-            borderRadius: '12px',
-            padding: '24px',
-            border: '1px solid rgba(255, 122, 48, 0.2)',
-            transition: 'all 0.3s ease',
-            cursor: 'default',
-            textAlign: 'left' as const,
-            ...(isHovered ? {
-              transform: 'translateY(-5px)',
-              boxShadow: '0 20px 40px rgba(255, 122, 48, 0.15)',
-              borderColor: 'rgba(255, 122, 48, 0.4)',
-            } : {}),
-          }}
-          onMouseEnter={() => setIsHovered(true)}
-          onMouseLeave={() => setIsHovered(false)}
-        >
-          <div style={{
-            display: 'inline-block',
-            fontSize: '14px',
-            fontWeight: 600,
-            color: '#FF7A30',
-            marginBottom: '8px',
-            letterSpacing: '1px',
-            textTransform: 'uppercase',
-          }}>{milestone.date}</div>
-          
-          {milestone.isOngoing && (
-            <div style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px',
-              fontSize: '11px',
-              fontWeight: 600,
-              color: '#4ade80',
-              marginBottom: '12px',
-              textTransform: 'uppercase',
-              letterSpacing: '0.5px',
-            }}>
-              <span style={{
-                width: '8px',
-                height: '8px',
-                backgroundColor: '#4ade80',
-                borderRadius: '50%',
-                display: 'inline-block',
-              }} />
-              ONGOING
-            </div>
-          )}
-          
-          <h3 style={{
-            fontSize: '18px',
-            fontWeight: 700,
-            color: '#E9E3DF',
-            marginBottom: '10px',
-            lineHeight: 1.3,
-          }}>{milestone.title}</h3>
-          
-          <p style={{
-            fontSize: '14px',
-            color: 'rgba(233, 227, 223, 0.7)',
-            lineHeight: 1.6,
-          }}>{milestone.description}</p>
-        </motion.div>
-      ) : (
-        <div />
-      )}
-
-      {/* Center Node */}
-      <div style={{
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'flex-start',
-        paddingTop: '24px',
-        position: 'relative',
-      }}>
-        {milestone.isOngoing && (
-          <motion.div
-            style={{
-              position: 'absolute',
-              width: '40px',
-              height: '40px',
-              borderRadius: '50%',
-              backgroundColor: 'rgba(255, 122, 48, 0.2)',
-              top: '14px',
-            }}
-            animate={{
-              scale: [1, 1.3, 1],
-              opacity: [0.5, 0.2, 0.5],
-            }}
-            transition={{
-              duration: 2,
-              repeat: Infinity,
-              ease: 'easeInOut',
-            }}
-          />
-        )}
-        <div
-          style={{
-            width: '20px',
-            height: '20px',
-            backgroundColor: milestone.isOngoing ? '#FF7A30' : '#FF7A30',
-            borderRadius: '50%',
-            border: '4px solid #0a0a0a',
-            boxShadow: milestone.isOngoing 
-              ? '0 0 0 2px #FF7A30, 0 0 15px rgba(255, 122, 48, 0.5)' 
-              : '0 0 0 2px #FF7A30',
-            position: 'relative',
-            zIndex: 2,
-          }}
-        />
+    <div className="relative grid grid-cols-1 md:grid-cols-[1fr_64px_1fr] items-start gap-0 mb-10 md:mb-14">
+      {/* Desktop Left Slot */}
+      <div className={`hidden md:block ${isLeft ? 'pr-6' : ''}`}>
+        {isLeft && <MilestoneContent milestone={milestone} num={num} index={index} fromLeft />}
       </div>
 
-      {/* Right Card or Empty Space */}
-      {!isLeft ? (
+      {/* Center / Mobile-Left Node */}
+      <div className="hidden md:flex justify-center pt-7 relative z-10">
         <motion.div
-          style={{
-            backgroundColor: 'rgba(33, 37, 41, 0.8)',
-            borderRadius: '12px',
-            padding: '24px',
-            border: '1px solid rgba(255, 122, 48, 0.2)',
-            transition: 'all 0.3s ease',
-            cursor: 'default',
-            textAlign: 'left' as const,
-            ...(isHovered ? {
-              transform: 'translateY(-5px)',
-              boxShadow: '0 20px 40px rgba(255, 122, 48, 0.15)',
-              borderColor: 'rgba(255, 122, 48, 0.4)',
-            } : {}),
-          }}
-          onMouseEnter={() => setIsHovered(true)}
-          onMouseLeave={() => setIsHovered(false)}
+          initial={{ scale: 0 }}
+          animate={{ scale: 1 }}
+          transition={{ type: 'spring', stiffness: 320, damping: 20, delay: 0.12 + index * 0.08 }}
+          className="relative flex items-center justify-center"
         >
-          <div style={{
-            display: 'inline-block',
-            fontSize: '14px',
-            fontWeight: 600,
-            color: '#FF7A30',
-            marginBottom: '8px',
-            letterSpacing: '1px',
-            textTransform: 'uppercase',
-          }}>{milestone.date}</div>
-          
           {milestone.isOngoing && (
-            <div style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px',
-              fontSize: '11px',
-              fontWeight: 600,
-              color: '#4ade80',
-              marginBottom: '12px',
-              textTransform: 'uppercase',
-              letterSpacing: '0.5px',
-            }}>
-              <span style={{
-                width: '8px',
-                height: '8px',
-                backgroundColor: '#4ade80',
-                borderRadius: '50%',
-                display: 'inline-block',
-              }} />
-              ONGOING
-            </div>
+            <span
+              className="animate-ping absolute inline-flex h-8 w-8 rounded-full opacity-40"
+              style={{ background: 'var(--accent)' }}
+            />
           )}
-          
-          <h3 style={{
-            fontSize: '18px',
-            fontWeight: 700,
-            color: '#E9E3DF',
-            marginBottom: '10px',
-            lineHeight: 1.3,
-          }}>{milestone.title}</h3>
-          
-          <p style={{
-            fontSize: '14px',
-            color: 'rgba(233, 227, 223, 0.7)',
-            lineHeight: 1.6,
-          }}>{milestone.description}</p>
+          <span
+            className="w-5 h-5 rounded-full block"
+            style={{
+              background: milestone.isOngoing ? 'var(--accent)' : 'var(--bg-primary)',
+              border: '3px solid var(--accent)',
+              boxShadow: milestone.isOngoing ? '0 0 18px rgba(255,122,48,0.55)' : 'none',
+            }}
+          />
         </motion.div>
-      ) : (
-        <div />
-      )}
-    </motion.div>
+      </div>
+
+      {/* Desktop Right Slot */}
+      <div className={`hidden md:block ${!isLeft ? 'pl-6' : ''}`}>
+        {!isLeft && <MilestoneContent milestone={milestone} num={num} index={index} />}
+      </div>
+
+      {/* Mobile Layout */}
+      <div className="md:hidden pl-10 relative">
+        <div
+          className="absolute left-0 top-7 w-4 h-4 rounded-full z-10"
+          style={{
+            background: milestone.isOngoing ? 'var(--accent)' : 'var(--bg-primary)',
+            border: '2.5px solid var(--accent)',
+          }}
+        />
+        <MilestoneContent milestone={milestone} num={num} index={index} />
+      </div>
+    </div>
   );
-};
+}
 
-// ========== MOBILE MILESTONE CARD ==========
-const MobileMilestoneCard = ({ milestone, index }: MilestoneCardProps) => {
-  const [isHovered, setIsHovered] = useState(false);
-  const [imageError, setImageError] = useState(false);
-  const { ref, inView } = useInView({
-    threshold: 0.2,
-    triggerOnce: true,
-  });
-
+function MilestoneContent({
+  milestone,
+  num,
+  index,
+  fromLeft = false,
+}: {
+  milestone: EnrichedMilestone;
+  num: string;
+  index: number;
+  fromLeft?: boolean;
+}) {
   return (
     <motion.div
-      ref={ref}
-      style={{
-        backgroundColor: 'rgba(33, 37, 41, 0.8)',
-        borderRadius: '12px',
-        padding: '20px',
-        border: '1px solid rgba(255, 122, 48, 0.2)',
-        marginBottom: '24px',
-        position: 'relative',
-        marginLeft: '30px',
-        transition: 'all 0.3s ease',
-        ...(isHovered ? {
-          transform: 'translateY(-3px)',
-          boxShadow: '0 15px 30px rgba(255, 122, 48, 0.15)',
-          borderColor: 'rgba(255, 122, 48, 0.4)',
-        } : {}),
-      }}
-      initial={{ opacity: 0, x: -20 }}
-      animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      initial={{ opacity: 0, x: fromLeft ? -20 : 20, y: 12 }}
+      animate={{ opacity: 1, x: 0, y: 0 }}
+      transition={{ duration: 0.45, delay: 0.1 + index * 0.08, ease: [0.22, 1, 0.36, 1] }}
     >
-      {/* Node */}
-      <div
-        style={{
-          position: 'absolute',
-          left: '-40px',
-          top: '24px',
-          width: '16px',
-          height: '16px',
-          backgroundColor: '#FF7A30',
-          borderRadius: '50%',
-          border: '3px solid #0a0a0a',
-          boxShadow: '0 0 0 2px #FF7A30',
-          zIndex: 2,
-        }}
-      />
-      
-      <div style={{
-        fontSize: '13px',
-        fontWeight: 600,
-        color: '#FF7A30',
-        marginBottom: '6px',
-        letterSpacing: '1px',
-        textTransform: 'uppercase',
-      }}>{milestone.date}</div>
-      
-      {milestone.isOngoing && (
-        <div style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '5px',
-          fontSize: '10px',
-          fontWeight: 600,
-          color: '#4ade80',
-          marginBottom: '10px',
-          textTransform: 'uppercase',
-        }}>
-          <span style={{
-            width: '6px',
-            height: '6px',
-            backgroundColor: '#4ade80',
-            borderRadius: '50%',
-            display: 'inline-block',
-          }} />
-          ONGOING
+      <TiltSpotlightCard className="glass-panel rounded-[26px] p-6 sm:p-7">
+        {/* Giant Watermark Number (Desain D Signature) */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute -top-2 right-4 font-poppins font-extrabold text-[84px] leading-none opacity-[0.06]"
+          style={{ color: 'var(--text-primary)' }}
+        >
+          {num}
+        </span>
+
+        {/* Meta Row: Date + Ongoing */}
+        <div className="relative z-10 flex flex-wrap items-center gap-2.5 mb-3">
+          <span
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider"
+            style={{
+              background: 'var(--accent-soft)',
+              color: 'var(--accent)',
+              border: '1px solid var(--accent-border)',
+            }}
+          >
+            <LuCalendar className="w-3 h-3" />
+            {milestone.date}
+          </span>
+
+          {milestone.isOngoing && (
+            <span
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider"
+              style={{
+                background: 'var(--emerald-soft)',
+                color: 'var(--emerald)',
+              }}
+            >
+              <span
+                className="w-1.5 h-1.5 rounded-full animate-pulse"
+                style={{ background: 'var(--emerald)' }}
+              />
+              Ongoing
+            </span>
+          )}
         </div>
-      )}
-      
-      <h3 style={{
-        fontSize: '16px',
-        fontWeight: 700,
-        color: '#E9E3DF',
-        marginBottom: '8px',
-      }}>{milestone.title}</h3>
-      
-      <p style={{
-        fontSize: '13px',
-        color: 'rgba(233, 227, 223, 0.7)',
-        lineHeight: 1.5,
-      }}>{milestone.description}</p>
+
+        {/* Title & Organization */}
+        <h3
+          className="relative z-10 font-poppins font-bold text-lg sm:text-xl leading-snug"
+          style={{ color: 'var(--text-primary)' }}
+        >
+          {milestone.title}
+        </h3>
+        <p
+          className="relative z-10 flex items-center gap-1.5 text-xs font-mono font-semibold mt-1.5"
+          style={{ color: 'var(--text-muted)' }}
+        >
+          <LuBuilding2 className="w-3.5 h-3.5" style={{ color: 'var(--accent)' }} />
+          {milestone.organization}
+        </p>
+
+        {/* Description */}
+        <p
+          className="relative z-10 mt-3.5 text-sm sm:text-[15px] leading-relaxed"
+          style={{ color: 'var(--text-secondary)' }}
+        >
+          {milestone.description}
+        </p>
+
+        {/* Tags */}
+        <div className="relative z-10 mt-5 flex flex-wrap gap-1.5">
+          {milestone.tags.map((tag) => (
+            <span
+              key={tag}
+              className="px-2.5 py-1 rounded-full text-[11px] font-semibold"
+              style={{
+                background: 'var(--bg-primary)',
+                color: 'var(--text-secondary)',
+                border: '1px solid var(--border-subtle)',
+              }}
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+      </TiltSpotlightCard>
     </motion.div>
   );
-};
+}
 
-// ========== MAIN PAGE COMPONENT ==========
 export default function ExperiencePage() {
-  const [isMobile, setIsMobile] = useState(false);
-  
-  useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
-  }, []);
-
-  const { ref: headerRef, inView: headerInView } = useInView({
-    threshold: 0.2,
-    triggerOnce: true,
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ['start 75%', 'end 65%'],
+  });
+  const beamScaleY = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 26,
+    restDelta: 0.001,
   });
 
   return (
     <>
       <Navbar />
-      <main style={{
-        backgroundColor: '#0a0a0a',
-        minHeight: '100vh',
-        paddingTop: '80px',
-      }}>
-        <section style={{
-          padding: '40px 24px 80px',
-          position: 'relative',
-        }}>
-          <div style={{
-            maxWidth: '1100px',
-            margin: '0 auto',
-            position: 'relative',
-          }}>
-            {/* Header */}
-            <motion.header
-              ref={headerRef}
+      <main className="flex-1 relative overflow-hidden" style={{ background: 'var(--bg-primary)' }}>
+        {/* Blueprint Grid Background */}
+        <div
+          aria-hidden="true"
+          className="pattern-grid absolute inset-x-0 top-0 h-[560px] pointer-events-none"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-24 left-1/2 -translate-x-1/2 w-[500px] h-[280px] rounded-full blur-[130px] opacity-20"
+          style={{ background: 'var(--cobalt)' }}
+        />
+
+        <section className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-32 pb-24 sm:pt-36">
+          {/* Header */}
+          <motion.header
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="text-center max-w-2xl mx-auto mb-16 sm:mb-20"
+          >
+            <span
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-5 text-[11px] font-mono font-semibold uppercase tracking-[0.16em]"
               style={{
-                textAlign: 'center',
-                marginBottom: '60px',
+                background: 'var(--accent-soft)',
+                color: 'var(--accent)',
+                border: '1px solid var(--accent-border)',
               }}
-              initial={{ opacity: 0, y: -30 }}
-              animate={headerInView ? { opacity: 1, y: 0 } : { opacity: 0, y: -30 }}
-              transition={{ duration: 0.6 }}
             >
-              <h1 style={{
-                fontSize: 'clamp(28px, 5vw, 40px)',
-                fontWeight: 700,
-                color: '#E9E3DF',
-                marginBottom: '12px',
-                lineHeight: 1.3,
-                fontStyle: 'italic',
-              }}>
-                My Life Journey <span style={{ color: '#FF7A30' }}>Milestones</span>
-              </h1>
-              <p style={{
-                fontSize: '15px',
-                color: '#6c757d',
-                maxWidth: '500px',
-                margin: '0 auto 24px',
-                lineHeight: 1.6,
-              }}>
-                A chronological look at the experiences, challenges, and triumphs that shaped who I am today.
-              </p>
-              <motion.a
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] animate-pulse" />
+              Career &amp; Education
+            </span>
+
+            <h1
+              className="font-poppins font-bold tracking-[-0.04em] leading-[1.05]"
+              style={{
+                fontSize: 'clamp(2.3rem, 5.4vw, 4rem)',
+                color: 'var(--text-primary)',
+              }}
+            >
+              My Life Journey{' '}
+              <span className="text-gradient-accent font-light">Milestones</span>
+            </h1>
+
+            <p className="mt-4 text-base sm:text-[17px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+              {timelineData.header.subtitle}
+            </p>
+
+            <div className="mt-7">
+              <a
                 href="/Assets/CV Farhan Rasendriya.pdf"
                 download="CV Farhan Rasendriya.pdf"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  padding: '12px 28px',
-                  backgroundColor: 'transparent',
-                  border: '1px solid rgba(255, 122, 48, 0.5)',
-                  borderRadius: '9999px',
-                  color: '#FF7A30',
-                  fontSize: '14px',
-                  fontWeight: 500,
-                  cursor: 'pointer',
-                  textDecoration: 'none',
-                }}
-                whileHover={{
-                  backgroundColor: '#FF7A30',
-                  color: '#0a0a0a',
-                  borderColor: '#FF7A30',
-                  scale: 1.05,
-                  boxShadow: '0 0 25px rgba(255, 122, 48, 0.4)',
-                }}
-                whileTap={{ scale: 0.95 }}
-                transition={{ duration: 0.3 }}
+                className="btn-primary inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold"
               >
-                <span>↓</span>
+                <LuDownload className="w-4 h-4" />
                 Download CV
-              </motion.a>
-            </motion.header>
+              </a>
+            </div>
+          </motion.header>
 
-            {/* Timeline */}
-            {!isMobile ? (
-              // Desktop Timeline
-              <div style={{
-                position: 'relative',
-                maxWidth: '900px',
-                margin: '0 auto',
-              }}>
-                {/* Timeline Center Line */}
-                <motion.div
-                  style={{
-                    position: 'absolute',
-                    left: '50%',
-                    top: 0,
-                    bottom: 0,
-                    width: '2px',
-                    backgroundColor: 'rgba(255, 122, 48, 0.3)',
-                    transform: 'translateX(-50%)',
-                  }}
-                  initial={{ scaleY: 0, originY: 0 }}
-                  animate={{ scaleY: 1 }}
-                  transition={{ duration: 1.5, ease: 'easeOut' }}
-                />
+          {/* Scroll-Linked Timeline */}
+          <div ref={timelineRef} className="relative max-w-5xl mx-auto">
+            {/* Track (Desktop center / Mobile left) */}
+            <div
+              aria-hidden="true"
+              className="hidden md:block absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-[2px]"
+              style={{ background: 'var(--border-subtle)' }}
+            />
+            <motion.div
+              aria-hidden="true"
+              style={{
+                scaleY: beamScaleY,
+                transformOrigin: '50% 0%',
+                background: 'linear-gradient(180deg, #1B3A8C 0%, #FF7A30 65%, #FFB070 100%)',
+              }}
+              className="hidden md:block absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-[3px] rounded-full shadow-glow-accent"
+            />
 
-                {/* Milestones */}
-                {timelineData.milestones.map((milestone, index) => (
-                  <MilestoneCard key={milestone.id} milestone={milestone} index={index} />
-                ))}
-              </div>
-            ) : (
-              // Mobile Timeline
-              <div style={{
-                position: 'relative',
-                paddingLeft: '20px',
-              }}>
-                {/* Timeline Line */}
-                <div style={{
-                  position: 'absolute',
-                  left: '8px',
-                  top: 0,
-                  bottom: 0,
-                  width: '2px',
-                  backgroundColor: 'rgba(255, 122, 48, 0.3)',
-                }} />
+            {/* Mobile Left Track */}
+            <div
+              aria-hidden="true"
+              className="md:hidden absolute left-[7px] top-0 bottom-0 w-[2px]"
+              style={{ background: 'var(--border-subtle)' }}
+            />
+            <motion.div
+              aria-hidden="true"
+              style={{
+                scaleY: beamScaleY,
+                transformOrigin: '50% 0%',
+                background: 'linear-gradient(180deg, #1B3A8C 0%, #FF7A30 100%)',
+              }}
+              className="md:hidden absolute left-[6.5px] top-0 bottom-0 w-[3px] rounded-full"
+            />
 
-                {/* Milestones */}
-                {timelineData.milestones.map((milestone, index) => (
-                  <MobileMilestoneCard key={milestone.id} milestone={milestone} index={index} />
-                ))}
-              </div>
-            )}
+            {timelineData.milestones.map((milestone, idx) => (
+              <TimelineCard key={milestone.id} milestone={milestone} index={idx} />
+            ))}
           </div>
-
-          {/* Pulse Animation Style */}
-          <style jsx global>{`
-            @keyframes pulse {
-              0%, 100% {
-                transform: scale(1);
-                opacity: 1;
-              }
-              50% {
-                transform: scale(1.5);
-                opacity: 0.5;
-              }
-            }
-          `}</style>
         </section>
       </main>
       <Footer />

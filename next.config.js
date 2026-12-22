@@ -3,24 +3,18 @@ const nextConfig = {
   images: {
     domains: ['images.unsplash.com', 'picsum.photos'],
     formats: ['image/avif', 'image/webp'],
-    unoptimized: true, // Use unoptimized images for compatibility
+    unoptimized: true,
   },
   experimental: {
-    optimizePackageImports: ['framer-motion', 'lottie-react'],
+    optimizePackageImports: ['framer-motion', 'lottie-react', 'react-icons'],
   },
   eslint: {
-    // Warning: This allows production builds to successfully complete even if
-    // your project has ESLint errors.
     ignoreDuringBuilds: true,
   },
   typescript: {
-    // Warning: This allows production builds to successfully complete even if
-    // your project has type errors.
     ignoreBuildErrors: true,
   },
-  // Suppress platform-specific SWC warnings
-  webpack: (config, { isServer }) => {
-    // Ignore optional platform-specific dependencies
+  webpack: (config) => {
     config.infrastructureLogging = {
       level: 'error',
     };

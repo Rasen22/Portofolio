@@ -9,25 +9,30 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "#000000",
-        primary: "#E9E3DF",
-        secondary: "#465C88",
-        accent: "#FF7A30",
-        subtle: "rgba(233, 227, 223, 0.7)",
+        background: "var(--bg-primary)",
+        surface: "var(--bg-secondary)",
+        primary: "var(--text-primary)",
+        secondary: "var(--text-secondary)",
+        muted: "var(--text-muted)",
+        accent: "var(--accent)",
+        "accent-hover": "var(--accent-hover)",
+        cobalt: "var(--cobalt)",
+        subtle: "var(--border-subtle)",
       },
       fontFamily: {
-        inter: ["Inter", "sans-serif"],
-        poppins: ["Poppins", "sans-serif"],
+        jakarta: ["'Plus Jakarta Sans'", "system-ui", "sans-serif"],
+        poppins: ["'Poppins'", "system-ui", "sans-serif"],
+        mono: ["'JetBrains Mono'", "ui-monospace", "monospace"],
+        inter: ["'Plus Jakarta Sans'", "system-ui", "sans-serif"],
       },
       animation: {
         "fade-in": "fadeIn 0.5s ease-out",
         "fade-in-up": "fadeInUp 0.6s ease-out",
-        "fade-in-down": "fadeInDown 0.6s ease-out",
-        "slide-in-left": "slideInLeft 0.6s ease-out",
-        "slide-in-right": "slideInRight 0.6s ease-out",
-        "scale-in": "scaleIn 0.4s ease-out",
-        "bounce-subtle": "bounceSubtle 2s ease-in-out infinite",
-        "pulse-glow": "pulseGlow 2s ease-in-out infinite",
+        "spin-slow": "spin 18s linear infinite",
+        "marquee": "marquee 38s linear infinite",
+        "marquee-reverse": "marqueeReverse 30s linear infinite",
+        "float-slow": "floatSlow 6s ease-in-out infinite",
+        "pulse-ring": "pulseRing 2.2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite",
       },
       keyframes: {
         fadeIn: {
@@ -38,34 +43,27 @@ const config: Config = {
           "0%": { opacity: "0", transform: "translateY(20px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
         },
-        fadeInDown: {
-          "0%": { opacity: "0", transform: "translateY(-20px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
+        marquee: {
+          "0%": { transform: "translateX(0%)" },
+          "100%": { transform: "translateX(-50%)" },
         },
-        slideInLeft: {
-          "0%": { opacity: "0", transform: "translateX(-30px)" },
-          "100%": { opacity: "1", transform: "translateX(0)" },
+        marqueeReverse: {
+          "0%": { transform: "translateX(-50%)" },
+          "100%": { transform: "translateX(0%)" },
         },
-        slideInRight: {
-          "0%": { opacity: "0", transform: "translateX(30px)" },
-          "100%": { opacity: "1", transform: "translateX(0)" },
+        floatSlow: {
+          "0%, 100%": { transform: "translateY(0px)" },
+          "50%": { transform: "translateY(-10px)" },
         },
-        scaleIn: {
-          "0%": { opacity: "0", transform: "scale(0.9)" },
-          "100%": { opacity: "1", transform: "scale(1)" },
-        },
-        bounceSubtle: {
-          "0%, 100%": { transform: "translateY(0)" },
-          "50%": { transform: "translateY(-5px)" },
-        },
-        pulseGlow: {
-          "0%, 100%": { boxShadow: "0 0 20px rgba(255, 122, 48, 0.3)" },
-          "50%": { boxShadow: "0 0 30px rgba(255, 122, 48, 0.5)" },
+        pulseRing: {
+          "0%": { transform: "scale(0.8)", opacity: "0.75" },
+          "100%": { transform: "scale(2.2)", opacity: "0" },
         },
       },
       boxShadow: {
-        "glow-accent": "0 0 20px rgba(255, 122, 48, 0.3)",
-        "glow-secondary": "0 0 20px rgba(70, 92, 136, 0.3)",
+        "glow-accent": "0 0 28px rgba(255, 122, 48, 0.32)",
+        "glow-cobalt": "0 0 36px rgba(29, 78, 216, 0.28)",
+        "studio": "var(--shadow-elevated)",
       },
     },
   },

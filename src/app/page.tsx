@@ -2,19 +2,23 @@
 
 import { Navbar, Footer } from '@/components/layout';
 import {
+  HeroSection,
+  AboutMeSection,
   SkillSection,
   ProjectSection,
-  ScrollytellingSection,
+  ContactCtaSection,
 } from '@/components/sections';
 
 export default function Home() {
   return (
     <>
       <Navbar />
-      <main style={{ backgroundColor: '#0a0a0a', minHeight: '100vh' }}>
-        <ScrollytellingSection />
+      <main className="flex-1 overflow-x-clip">
+        <HeroSection />
+        <AboutMeSection />
         <SkillSection />
         <ProjectSection />
+        <ContactCtaSection />
       </main>
       <Footer />
     </>

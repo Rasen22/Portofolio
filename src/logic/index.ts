@@ -1,20 +1,15 @@
-// Logic index - Export all logic modules
-// Import directly from specific files to avoid naming conflicts
+// Logic index - Export active logic modules cleanly
 
-export { navLinks, dropdownVariants, dropdownData, gsapConfig, useNavbarLogic } from './Logic_navbar';
-export { heroData, heroVariants, itemVariants, photoVariants, boxVariants } from './Logic_hero';
+export { navLinks, useNavbarLogic } from './Logic_navbar';
+export { heroData, itemVariants, photoVariants, useHeroLogic } from './Logic_hero';
 export { aboutData, useAboutLogic } from './Logic_about';
-export { aboutMeData, useAboutMeLogic } from './Logic_aboutMe';
+export { aboutMeData } from './Logic_aboutMe';
 export { skillData } from './Logic_skill';
-export { projectData, filterProjects, getProjectById, useProjectLogic } from './Logic_project';
+export type { SkillItem, SkillCategory } from './Logic_skill';
+export { projectData, filterProjects, getProjectById, getNextProject, useProjectLogic } from './Logic_project';
 export type { Project, ProjectFilter, ProjectTool, ProjectStat, ProjectGalleryImage } from './Logic_project';
 export { contactData } from './Logic_contact';
-export { timelineData, timelineAnimations, useExperienceLogic } from './Logic_experience';
-export { socialLinks, footerData, useFooterLogic, socialHoverAnimation, socialTapAnimation } from './Logic_footer';
-export { contactPageData, pageAnimations, useContactForm, socialIconMap } from './Logic_contactPage';
-export { 
-  heroCardAnimation, 
-  aboutCardAnimation, 
-  cleanupScrollTriggers, 
-  refreshScrollTrigger 
-} from './Logic_scrollytelling';
+export { timelineData, useExperienceLogic } from './Logic_experience';
+export type { EnrichedMilestone } from './Logic_experience';
+export { socialLinks, footerNavLinks, footerData, useFooterLogic } from './Logic_footer';
+export { CONTACT_INFO, contactPageData, useContactForm } from './Logic_contactPage';

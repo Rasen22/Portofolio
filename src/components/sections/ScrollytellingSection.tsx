@@ -142,11 +142,6 @@ export default function ScrollytellingSection() {
                     <div style={heroInlineStyles.statsGrid}>
                       {heroData.stats.map((stat) => (
                         <div key={stat.label} style={heroInlineStyles.statItem}>
-                          {stat.icon && (
-                            <div style={heroInlineStyles.statIcon}>
-                              <span style={heroInlineStyles.statIconText}>{stat.icon}</span>
-                            </div>
-                          )}
                           <div>
                             <div style={heroInlineStyles.statValue}>{stat.value}</div>
                             <div style={heroInlineStyles.statLabel}>{stat.label}</div>

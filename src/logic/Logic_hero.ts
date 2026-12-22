@@ -1,68 +1,56 @@
-// Hero Logic
+// Hero Logic — Clean Data & Shared Motion Specs
 import { Variants } from 'framer-motion';
-import type { HeroData } from '@/types';
 
-export const heroData: HeroData = {
-  badge: 'OPEN TO WORK',
+export const heroData = {
+  badge: 'OPEN TO WORK — FREELANCE & FULL-TIME',
   greeting: "Hi, I'm",
   name: 'Farhan Rasendriya',
-  role: 'UI/UX & Front-end Developer.',
+  role: 'UI/UX Designer & Front-end Developer',
+  summary:
+    'I craft smooth, human-centered interfaces and fast modern web applications — turning ambitious ideas into memorable digital products.',
   buttons: {
-    download: 'DOWNLOAD CV',
-    contact: 'CONTACT ME',
+    download: 'Download CV',
+    contact: "Let's Talk",
   },
   stats: [
-    { value: '5+', label: 'Projects' },
-    { value: '10+', label: 'Technical Skills' },
-    { value: '3+', label: 'Years Experience' },
+    { value: '5+', label: 'Shipped Projects' },
+    { value: '17+', label: 'Tech & Design Tools' },
+    { value: '1+', label: 'Years Experience' },
+    { value: '3.88', label: 'University GPA' },
   ],
 };
 
-export const heroVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.2,
-    },
-  },
-};
-
 export const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
+  hidden: { opacity: 0, y: 24 },
+  visible: (custom = 0) => ({
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.6,
-      ease: 'easeOut',
-    },
-  },
-};
-
-export const photoVariants: Variants = {
-  hidden: { opacity: 0, scale: 0.8 },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    transition: {
-      duration: 0.7,
-      ease: 'easeOut',
-    },
-  },
-};
-
-export const boxVariants: Variants = {
-  hidden: { opacity: 0, scale: 0 },
-  visible: (i: number) => ({
-    opacity: 1,
-    scale: 1,
-    transition: {
-      delay: 0.5 + i * 0.1,
-      duration: 0.3,
-      ease: 'easeOut',
+      duration: 0.65,
+      delay: custom * 0.08,
+      ease: [0.22, 1, 0.36, 1],
     },
   }),
 };
 
-export default { heroData, heroVariants, itemVariants, photoVariants, boxVariants };
+export const photoVariants: Variants = {
+  hidden: { opacity: 0, scale: 0.94, y: 24 },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    y: 0,
+    transition: {
+      duration: 0.8,
+      delay: 0.18,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+export const useHeroLogic = () => ({
+  heroData,
+  itemVariants,
+  photoVariants,
+});
+
+export default { heroData, itemVariants, photoVariants, useHeroLogic };
