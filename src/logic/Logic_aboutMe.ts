@@ -20,4 +20,6 @@ export const aboutMeData = {
   ],
 };
 
-export default { aboutMeData };
+const logicAboutMe = { aboutMeData };
+
+export default logicAboutMe;

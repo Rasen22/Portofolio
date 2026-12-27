@@ -1,6 +1,7 @@
 'use client';
 
 import { Navbar, Footer } from '@/components/layout';
+import { ChapterRail } from '@/components/ui';
 import {
   HeroSection,
   AboutMeSection,
@@ -13,7 +14,8 @@ export default function Home() {
   return (
     <>
       <Navbar />
-      <main className="flex-1 overflow-x-clip">
+      <ChapterRail />
+      <main className="flex-1 overflow-x-clip relative">
         <HeroSection />
         <AboutMeSection />
         <SkillSection />

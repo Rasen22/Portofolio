@@ -50,4 +50,6 @@ export const socialVariants: Variants = {
   }),
 };
 
-export default { contactData, sectionVariants, titleVariants, socialVariants };
+const logicContact = { contactData, sectionVariants, titleVariants, socialVariants };
+
+export default logicContact;

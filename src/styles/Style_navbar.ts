@@ -36,7 +36,7 @@ export const navbarInlineStyles = {
   } as CSSProperties,
 
   // New Pill-style menu link - transparent background (circle appears on hover)
-  pillLink: (isActive: boolean): CSSProperties => ({
+  pillLink: (_isActive: boolean): CSSProperties => ({
     position: 'relative',
     overflow: 'hidden',
     display: 'inline-flex',

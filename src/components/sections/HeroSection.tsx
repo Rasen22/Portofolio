@@ -3,279 +3,271 @@
 import { useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { LuDownload, LuArrowRight, LuSparkles } from 'react-icons/lu';
-import { heroData, itemVariants, photoVariants } from '@/logic/Logic_hero';
-import { CountUpNumber, RotatingStamp } from '@/components/ui';
+import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
+import { LuDownload, LuArrowUpRight, LuArrowDown, LuSparkles } from 'react-icons/lu';
+import { heroData } from '@/logic/Logic_hero';
+import {
+  AtelierButton,
+  CountUpNumber,
+  DrawLine,
+  LiveJakartaClock,
+  RevealText,
+  useSmoothScroll,
+} from '@/components/ui';
 
 export default function HeroSection() {
-  const sectionRef = useRef<HTMLElement>(null);
+  const outerRef = useRef<HTMLElement>(null);
+  const { scrollTo } = useSmoothScroll();
+
   const { scrollYProgress } = useScroll({
-    target: sectionRef,
+    target: outerRef,
     offset: ['start start', 'end start'],
   });
 
-  // Smooth multi-depth parallax
-  const textY = useTransform(scrollYProgress, [0, 1], [0, -56]);
-  const textOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.18]);
-  const photoY = useTransform(scrollYProgress, [0, 1], [0, 42]);
-  const photoScale = useTransform(scrollYProgress, [0, 1], [1, 0.96]);
+  const smooth = useSpring(scrollYProgress, {
+    stiffness: 170,
+    damping: 30,
+    restDelta: 0.001,
+  });
+
+  // Sticky depth-recede as About Me rises over Hero
+  const stageScale = useTransform(smooth, [0, 1], [1, 0.92]);
+  const stageOpacity = useTransform(smooth, [0, 0.85, 1], [1, 0.42, 0.22]);
+  const stageY = useTransform(smooth, [0, 1], [0, -28]);
+  const stageRadius = useTransform(smooth, [0, 1], [0, 36]);
+
+  // Opposite horizontal poster glide on scroll
+  const leftNameX = useTransform(smooth, [0, 1], [0, -56]);
+  const rightNameX = useTransform(smooth, [0, 1], [0, 56]);
+  const archY = useTransform(smooth, [0, 1], [0, 26]);
+  const archScale = useTransform(smooth, [0, 1], [1, 1.05]);
 
   return (
     <section
       id="home"
-      ref={sectionRef}
-      className="relative min-h-[100svh] flex items-center overflow-x-clip overflow-y-hidden pt-28 pb-16 sm:pt-32 sm:pb-24"
-      style={{ background: 'var(--bg-primary)' }}
+      ref={outerRef}
+      className="relative z-10 lg:min-h-[108svh] bg-background"
     >
-      {/* Mixed Pattern Layer 1: Architectural Blueprint Grid */}
-      <div
-        aria-hidden="true"
-        className="pattern-grid absolute inset-0 pointer-events-none"
-      />
+      <motion.div
+        style={{
+          scale: stageScale,
+          opacity: stageOpacity,
+          y: stageY,
+          borderRadius: stageRadius,
+        }}
+        className="lg:sticky lg:top-0 pt-24 sm:pt-28 pb-14 sm:pb-16 overflow-hidden will-change-transform bg-background origin-top"
+      >
+        {/* Subtle Warm Bronze Ambient Halo Behind Center Portrait */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-24 left-1/2 -translate-x-1/2 w-[540px] h-[540px] rounded-full opacity-[0.10] blur-3xl bg-accent"
+        />
 
-      {/* Ambient Cobalt + Orange Gradient Orbs */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-32 -left-24 w-[480px] h-[480px] rounded-full blur-[130px] opacity-30"
-        style={{ background: 'var(--cobalt)' }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/3 -right-24 w-[420px] h-[420px] rounded-full blur-[130px] opacity-25"
-        style={{ background: 'var(--accent)' }}
-      />
-
-      <div className="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-          {/* Left Copy Column */}
+        <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+          {/* Masthead Strip */}
           <motion.div
-            style={{ y: textY, opacity: textOpacity }}
-            className="lg:col-span-7 min-w-0"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-wrap items-center justify-between gap-3 pb-3.5"
           >
-            {/* Status Pill */}
-            <motion.div
-              variants={itemVariants}
-              custom={0}
-              initial="hidden"
-              animate="visible"
-              className="mb-6"
-            >
-              <span
-                className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full text-[11px] font-mono font-semibold uppercase tracking-[0.14em]"
-                style={{
-                  background: 'var(--bg-card)',
-                  border: '1px solid var(--border-strong)',
-                  color: 'var(--text-primary)',
-                }}
-              >
-                <span className="relative flex h-2 w-2">
-                  <span
-                    className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75"
-                    style={{ background: 'var(--emerald)' }}
-                  />
-                  <span
-                    className="relative inline-flex rounded-full h-2 w-2"
-                    style={{ background: 'var(--emerald)' }}
-                  />
-                </span>
-                {heroData.badge}
-              </span>
-            </motion.div>
-
-            {/* Editorial Display Heading */}
-            <motion.h1
-              variants={itemVariants}
-              custom={1}
-              initial="hidden"
-              animate="visible"
-              className="font-poppins font-bold tracking-[-0.04em] leading-[1.03] break-words"
-              style={{
-                fontSize: 'clamp(2.1rem, 6vw, 4.9rem)',
-                color: 'var(--text-primary)',
-              }}
-            >
-              <span className="font-light block mb-1" style={{ color: 'var(--text-secondary)' }}>
-                {heroData.greeting}
-              </span>
-              <span className="text-gradient-accent">{heroData.name}</span>
-            </motion.h1>
-
-            {/* Role Subtitle */}
-            <motion.p
-              variants={itemVariants}
-              custom={2}
-              initial="hidden"
-              animate="visible"
-              className="mt-5 text-lg sm:text-2xl font-semibold tracking-[-0.015em]"
-              style={{ color: 'var(--text-primary)' }}
-            >
-              {heroData.role}
-            </motion.p>
-
-            {/* Value Proposition */}
-            <motion.p
-              variants={itemVariants}
-              custom={3}
-              initial="hidden"
-              animate="visible"
-              className="mt-4 text-sm sm:text-base leading-relaxed max-w-xl"
-              style={{ color: 'var(--text-secondary)' }}
-            >
-              {heroData.summary}
-            </motion.p>
-
-            {/* CTA Buttons */}
-            <motion.div
-              variants={itemVariants}
-              custom={4}
-              initial="hidden"
-              animate="visible"
-              className="mt-8 flex flex-wrap items-center gap-3.5"
-            >
-              <a
-                href="/Assets/CV Farhan Rasendriya.pdf"
-                download="CV Farhan Rasendriya.pdf"
-                className="btn-primary inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-sm font-bold tracking-wide"
-              >
-                <LuDownload className="w-4 h-4" />
-                {heroData.buttons.download}
-              </a>
-
-              <Link
-                href="/contact"
-                className="btn-secondary inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-sm font-bold tracking-wide"
-              >
-                {heroData.buttons.contact}
-                <LuArrowRight className="w-4 h-4" />
-              </Link>
-            </motion.div>
-
-            {/* Animated Count-Up Stats Bar */}
-            <motion.div
-              variants={itemVariants}
-              custom={5}
-              initial="hidden"
-              animate="visible"
-              className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-0 rounded-2xl p-2 sm:p-0 glass-panel w-full max-w-2xl"
-            >
-              {heroData.stats.map((stat, idx) => (
-                <div
-                  key={stat.label}
-                  className={`px-3 sm:px-4 py-3 sm:py-4 min-w-0 ${
-                    idx > 0 ? 'sm:border-l sm:border-[var(--border-subtle)]' : ''
-                  }`}
-                >
-                  <div
-                    className="font-poppins font-bold text-xl sm:text-[28px] leading-none tracking-[-0.03em]"
-                    style={{ color: idx === 0 || idx === 3 ? 'var(--accent)' : 'var(--text-primary)' }}
-                  >
-                    <CountUpNumber value={stat.value} />
-                  </div>
-                  <div
-                    className="mt-1.5 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.06em] leading-snug"
-                    style={{ color: 'var(--text-muted)' }}
-                  >
-                    {stat.label}
-                  </div>
-                </div>
-              ))}
-            </motion.div>
-          </motion.div>
-
-          {/* Right Portrait Showcase Column */}
-          <motion.div
-            variants={photoVariants}
-            initial="hidden"
-            animate="visible"
-            style={{ y: photoY, scale: photoScale }}
-            className="lg:col-span-5 relative flex justify-center lg:justify-end"
-          >
-            <div className="relative w-full max-w-[360px] sm:max-w-[400px]">
-              {/* Offset Cobalt/Orange Architectural Frame */}
-              <div
-                aria-hidden="true"
-                className="absolute -inset-3 rounded-[2.2rem] rotate-[3deg] opacity-60 transition-transform duration-500"
-                style={{
-                  border: '1.5px solid var(--accent-border)',
-                  background: 'linear-gradient(145deg, var(--cobalt-soft), transparent 60%)',
-                }}
-              />
-
-              {/* Main Framed Portrait */}
-              <div
-                className="relative aspect-[4/5] rounded-[2rem] overflow-hidden shadow-studio group"
-                style={{
-                  background: 'var(--bg-card-solid)',
-                  border: '1px solid var(--border-strong)',
-                }}
-              >
-                <Image
-                  src="/Assets/Profile/Profile1.jpg"
-                  alt="Farhan Rasendriya — UI/UX Designer & Front-end Developer"
-                  fill
-                  priority
-                  className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
-                />
-                {/* Soft Vignette Gradient */}
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#070A14]/70 via-transparent to-transparent"
-                />
-
-                {/* Bottom Glass Chip Inside Frame */}
-                <div
-                  className="absolute bottom-4 left-4 right-4 px-4 py-3 rounded-2xl flex items-center justify-between"
-                  style={{
-                    background: 'rgba(7, 10, 20, 0.72)',
-                    backdropFilter: 'blur(12px)',
-                    WebkitBackdropFilter: 'blur(12px)',
-                    border: '1px solid rgba(245, 239, 230, 0.14)',
-                  }}
-                >
-                  <div>
-                    <p className="text-xs font-bold text-[#F5EFE6]">Jakarta Selatan, ID</p>
-                    <p className="text-[11px] font-mono text-[#C6CBDB]">UI/UX • Next.js • Laravel</p>
-                  </div>
-                  <span className="w-8 h-8 rounded-full bg-[#FF7A30]/20 flex items-center justify-center text-[#FF7A30]">
-                    <LuSparkles className="w-4 h-4" />
-                  </span>
-                </div>
-              </div>
-
-              {/* Rotating Stamp (Desain D Signature Element) */}
-              <div className="hidden sm:block absolute -top-10 -left-10 z-20">
-                <RotatingStamp size={122} href="#contact-cta" />
-              </div>
+            <LiveJakartaClock className="text-muted" />
+            <div className="badge-emerald inline-flex items-center gap-2 px-3.5 py-1 rounded-full font-mono text-[10px] font-semibold uppercase tracking-[0.14em]">
+              <span className="w-1.5 h-1.5 rounded-full animate-pulse bg-emerald" />
+              <span>Open for Freelance &amp; Full-Time</span>
             </div>
           </motion.div>
-        </div>
-      </div>
 
-      {/* Bottom Scroll Hint */}
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1, duration: 0.6 }}
-        className="hidden sm:flex absolute bottom-6 left-1/2 -translate-x-1/2 flex-col items-center gap-2 z-10 pointer-events-none"
-      >
-        <span
-          className="text-[10px] font-mono uppercase tracking-[0.22em]"
-          style={{ color: 'var(--text-muted)' }}
-        >
-          Scroll to explore
-        </span>
-        <motion.div
-          animate={{ y: [0, 6, 0] }}
-          transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-          className="w-5 h-8 rounded-full flex items-start justify-center p-1"
-          style={{ border: '1.5px solid var(--border-strong)' }}
-        >
-          <span
-            className="w-1 h-2 rounded-full"
-            style={{ background: 'var(--accent)' }}
-          />
-        </motion.div>
+          <DrawLine color="var(--border-strong)" />
+
+          {/* Centered Monumental Poster Masthead */}
+          <div className="pt-5 sm:pt-6 pb-5 sm:pb-6 text-center">
+            <h1 className="font-jakarta font-bold tracking-[-0.05em] leading-[0.95] flex flex-wrap items-baseline justify-center gap-x-4 sm:gap-x-6 text-[clamp(2.65rem,6.8vw,6rem)] text-primary">
+              <motion.span style={{ x: leftNameX }} className="inline-block will-change-transform">
+                <RevealText delay={0.04}>FARHAN</RevealText>
+              </motion.span>
+              <motion.span style={{ x: rightNameX }} className="inline-block will-change-transform">
+                <RevealText delay={0.14}>
+                  <span className="font-serif italic font-normal tracking-[-0.015em] text-[1.08em] text-accent">
+                    Rasendriya
+                  </span>
+                </RevealText>
+              </motion.span>
+            </h1>
+            <motion.p
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-2.5 font-mono text-[11px] sm:text-xs uppercase tracking-[0.26em] text-muted"
+            >
+              UI/UX Designer &amp; Front-end Developer · Studio Edition
+            </motion.p>
+          </div>
+
+          <DrawLine className="mb-7 sm:mb-8" />
+
+          {/* NEW 3-Column Editorial Poster Stage */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-7 items-center">
+            {/* LEFT WING: Expressive Statement + Actions + Scroll Cue */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.26, ease: [0.16, 1, 0.3, 1] }}
+              className="lg:col-span-4 flex flex-col items-center lg:items-start text-center lg:text-left order-2 lg:order-1"
+            >
+              <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.16em] mb-4 text-accent">
+                <LuSparkles className="w-3.5 h-3.5" />
+                <span>Selected Craft</span>
+              </span>
+
+              <p className="text-[16px] sm:text-[17.5px] leading-[1.68] max-w-[34ch] text-secondary">
+                I turn complex product ideas into{' '}
+                <span className="font-serif italic text-[1.22em] text-primary">
+                  expressive, tactile
+                </span>{' '}
+                interfaces — uniting Figma craft with crisp React, Next.js, Astro &amp; Laravel engineering.
+              </p>
+
+              <div className="mt-7 flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-start gap-3 w-full sm:w-auto">
+                <AtelierButton
+                  href="/Assets/CV Farhan Rasendriya.pdf"
+                  download="CV Farhan Rasendriya.pdf"
+                  variant="cobalt"
+                  size="lg"
+                >
+                  <LuDownload className="w-4 h-4" />
+                  <span>Download CV</span>
+                </AtelierButton>
+
+                <AtelierButton href="/contact" variant="outline" size="lg">
+                  <span>Start a Conversation</span>
+                  <LuArrowUpRight className="w-4 h-4" />
+                </AtelierButton>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => scrollTo('#about-me', 0)}
+                className="hidden lg:inline-flex items-center gap-2.5 mt-9 font-mono text-[10.5px] uppercase tracking-[0.16em] cursor-pointer transition-colors text-muted hover:text-[var(--accent)] bg-transparent border-0 p-0"
+              >
+                <span className="w-6 h-6 rounded-full flex items-center justify-center border border-current">
+                  <LuArrowDown className="w-3 h-3 animate-bounce" />
+                </span>
+                <span>Scroll to explore</span>
+              </button>
+            </motion.div>
+
+            {/* CENTER FOCAL FRAME: Clean Rectangular Portrait Box */}
+            <motion.div
+              initial={{ opacity: 0, y: 26, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.85, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              style={{ y: archY }}
+              className="lg:col-span-4 flex justify-center order-1 lg:order-2 will-change-transform"
+            >
+              <div className="relative w-full max-w-[330px]">
+                {/* Cobalt Architectural Offset Frame Halo */}
+                <div
+                  aria-hidden="true"
+                  className="absolute -inset-2 rounded-[26px] opacity-25 border-2 border-cobalt"
+                />
+
+                {/* Foreground Clean Rectangular Portrait Box */}
+                <div className="relative z-10 p-2 rounded-[22px] shadow-gallery-hover bg-surface border border-line">
+                  <div className="relative h-[370px] sm:h-[410px] w-full overflow-hidden rounded-[16px]">
+                    <motion.div
+                      style={{ scale: archScale }}
+                      className="relative w-full h-full will-change-transform"
+                    >
+                      <Image
+                        src="/Assets/Profile/Profile1.jpg"
+                        alt="Farhan Rasendriya — UI/UX Designer & Front-end Developer"
+                        fill
+                        priority
+                        sizes="(max-width: 1024px) 86vw, 340px"
+                        className="object-cover object-top"
+                      />
+                    </motion.div>
+
+                    {/* Clean Centered Coordinates Glass Pill */}
+                    <div className="absolute bottom-3.5 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full font-mono text-[9.5px] font-semibold uppercase tracking-[0.14em] whitespace-nowrap bg-[#111110]/[0.86] text-[#EDE8DF] backdrop-blur-[12px] border border-[#EDE8DF]/25">
+                      JAKARTA · 6.2°S · UNAS
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* RIGHT WING: Studio Live Brief Card + 2x2 Architectural Metrics */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.34, ease: [0.16, 1, 0.3, 1] }}
+              className="lg:col-span-4 order-3"
+            >
+              <div className="atelier-card !rounded-[26px] p-5 sm:p-6">
+                {/* Featured Release Mini-Header */}
+                <div className="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-line">
+                  <div>
+                    <span className="block font-mono text-[9.5px] uppercase tracking-[0.16em] text-muted">
+                      Featured Release
+                    </span>
+                    <Link
+                      href="/project/1"
+                      className="inline-flex items-center gap-1.5 font-jakarta font-semibold text-[15px] mt-0.5 text-primary hover:text-[var(--accent)] transition-colors"
+                    >
+                      <span>SagawaGroup.id</span>
+                      <LuArrowUpRight className="w-3.5 h-3.5 text-accent" />
+                    </Link>
+                  </div>
+                  <span className="badge-accent px-2.5 py-1 rounded-full font-mono text-[9.5px] font-semibold uppercase tracking-[0.12em]">
+                    Live
+                  </span>
+                </div>
+
+                {/* 2x2 Architectural Metric Grid (Single Bronze Accent + Warm Neutral) */}
+                <div className="grid grid-cols-2 gap-3">
+                  {heroData.stats.map((stat, idx) => (
+                    <div
+                      key={stat.label}
+                      className={`rounded-[18px] p-3.5 transition-transform duration-300 hover:-translate-y-0.5 border ${idx === 0
+                          ? 'bg-accent text-accent-fg border-transparent'
+                          : idx === 3
+                            ? 'bg-primary text-background border-transparent'
+                            : 'bg-background text-primary border-line'
+                        }`}
+                    >
+                      <div className="font-serif text-3xl sm:text-[34px] leading-none">
+                        <CountUpNumber value={stat.value} />
+                      </div>
+                      <p
+                        className={`mt-1.5 font-mono text-[9.5px] uppercase tracking-[0.11em] leading-snug ${idx === 0 || idx === 3 ? 'opacity-80' : 'text-muted'
+                          }`}
+                      >
+                        {stat.label}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Current Focus Chips */}
+                <div className="mt-4 pt-4 flex flex-wrap items-center gap-1.5 border-t border-line">
+                  <span className="font-mono text-[9.5px] uppercase tracking-[0.14em] mr-1 text-muted">
+                    Focus:
+                  </span>
+                  {['Figma', 'Next.js', 'Astro', 'Laravel'].map((chip) => (
+                    <span
+                      key={chip}
+                      className="tag-chip px-2.5 py-0.5 rounded-full font-mono text-[10px] font-medium"
+                    >
+                      {chip}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
       </motion.div>
     </section>
   );

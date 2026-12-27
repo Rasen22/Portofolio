@@ -1,287 +1,257 @@
 'use client';
 
-import { useRef } from 'react';
-import { motion, useScroll, useSpring } from 'framer-motion';
-import { LuDownload, LuBuilding2, LuCalendar } from 'react-icons/lu';
+import { useRef, useState } from 'react';
+import {
+  motion,
+  AnimatePresence,
+  useScroll,
+  useSpring,
+  useTransform,
+  useMotionValueEvent,
+  useReducedMotion,
+} from 'framer-motion';
+import { LuDownload } from 'react-icons/lu';
 import { Navbar, Footer } from '@/components/layout';
 import { timelineData, type EnrichedMilestone } from '@/logic/Logic_experience';
-import { TiltSpotlightCard } from '@/components/ui';
+import { AtelierButton, RevealText } from '@/components/ui';
 
-function TimelineCard({
+function ExperienceMilestoneCard({
   milestone,
   index,
 }: {
   milestone: EnrichedMilestone;
   index: number;
 }) {
-  const isLeft = index % 2 === 0;
+  const cardRef = useRef<HTMLDivElement>(null);
+  const prefersReduced = useReducedMotion();
   const num = String(index + 1).padStart(2, '0');
 
+  const { scrollYProgress } = useScroll({
+    target: cardRef,
+    offset: ['start 96%', 'end 6%'],
+  });
+
+  const smooth = useSpring(scrollYProgress, {
+    stiffness: 150,
+    damping: 28,
+    restDelta: 0.001,
+  });
+
+  // Smooth bidirectional scroll In & Out motion while keeping text crisp & readable
+  const cardY = useTransform(smooth, [0, 0.14, 0.86, 1], [38, 0, 0, -24]);
+  const cardScale = useTransform(smooth, [0, 0.14, 0.86, 1], [0.965, 1, 1, 0.975]);
+  const cardOpacity = useTransform(smooth, [0, 0.12, 0.88, 1], [0.52, 1, 1, 0.58]);
+  const nodeScale = useTransform(smooth, [0, 0.18, 0.82, 1], [0.82, 1.15, 1.15, 0.85]);
+
   return (
-    <div className="relative grid grid-cols-1 md:grid-cols-[1fr_64px_1fr] items-start gap-0 mb-10 md:mb-14">
-      {/* Desktop Left Slot */}
-      <div className={`hidden md:block ${isLeft ? 'pr-6' : ''}`}>
-        {isLeft && <MilestoneContent milestone={milestone} num={num} index={index} fromLeft />}
-      </div>
+    <div ref={cardRef} className="relative">
+      {/* Timeline Node Marker Synced to Card Scroll Position */}
+      <motion.span
+        aria-hidden="true"
+        style={prefersReduced ? undefined : { scale: nodeScale }}
+        className={`absolute -left-[33px] sm:-left-[43px] top-9 w-4 h-4 rounded-full border-[2.5px] z-10 will-change-transform ${
+          milestone.isOngoing
+            ? 'bg-accent border-accent'
+            : 'bg-surface border-cobalt'
+        }`}
+      />
 
-      {/* Center / Mobile-Left Node */}
-      <div className="hidden md:flex justify-center pt-7 relative z-10">
-        <motion.div
-          initial={{ scale: 0 }}
-          animate={{ scale: 1 }}
-          transition={{ type: 'spring', stiffness: 320, damping: 20, delay: 0.12 + index * 0.08 }}
-          className="relative flex items-center justify-center"
-        >
-          {milestone.isOngoing && (
-            <span
-              className="animate-ping absolute inline-flex h-8 w-8 rounded-full opacity-40"
-              style={{ background: 'var(--accent)' }}
-            />
-          )}
+      <motion.article
+        style={
+          prefersReduced
+            ? undefined
+            : {
+                y: cardY,
+                scale: cardScale,
+                opacity: cardOpacity,
+              }
+        }
+        className="relative atelier-card !rounded-[26px] p-6 sm:p-9 will-change-transform"
+      >
+        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 mb-5 hairline-b">
+          <div>
+            <div className="flex flex-wrap items-center gap-2.5 mb-3.5">
+              <span className="badge-cobalt px-3 py-1 rounded-full font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em]">
+                {milestone.date}
+              </span>
+              {milestone.isOngoing && (
+                <span className="badge-emerald inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em]">
+                  <span className="w-1.5 h-1.5 rounded-full animate-pulse bg-emerald" />
+                  Ongoing
+                </span>
+              )}
+            </div>
+
+            <h2 className="font-jakarta font-bold text-xl sm:text-2xl tracking-[-0.025em] text-primary">
+              {milestone.title}
+            </h2>
+            <p className="font-mono text-[11.5px] font-semibold uppercase tracking-[0.12em] mt-1.5 text-cobalt">
+              {milestone.organization}
+            </p>
+          </div>
+
           <span
-            className="w-5 h-5 rounded-full block"
-            style={{
-              background: milestone.isOngoing ? 'var(--accent)' : 'var(--bg-primary)',
-              border: '3px solid var(--accent)',
-              boxShadow: milestone.isOngoing ? '0 0 18px rgba(255,122,48,0.55)' : 'none',
-            }}
-          />
-        </motion.div>
-      </div>
-
-      {/* Desktop Right Slot */}
-      <div className={`hidden md:block ${!isLeft ? 'pl-6' : ''}`}>
-        {!isLeft && <MilestoneContent milestone={milestone} num={num} index={index} />}
-      </div>
-
-      {/* Mobile Layout */}
-      <div className="md:hidden pl-10 relative">
-        <div
-          className="absolute left-0 top-7 w-4 h-4 rounded-full z-10"
-          style={{
-            background: milestone.isOngoing ? 'var(--accent)' : 'var(--bg-primary)',
-            border: '2.5px solid var(--accent)',
-          }}
-        />
-        <MilestoneContent milestone={milestone} num={num} index={index} />
-      </div>
-    </div>
-  );
-}
-
-function MilestoneContent({
-  milestone,
-  num,
-  index,
-  fromLeft = false,
-}: {
-  milestone: EnrichedMilestone;
-  num: string;
-  index: number;
-  fromLeft?: boolean;
-}) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, x: fromLeft ? -20 : 20, y: 12 }}
-      animate={{ opacity: 1, x: 0, y: 0 }}
-      transition={{ duration: 0.45, delay: 0.1 + index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-    >
-      <TiltSpotlightCard className="glass-panel rounded-[26px] p-6 sm:p-7">
-        {/* Giant Watermark Number (Desain D Signature) */}
-        <span
-          aria-hidden="true"
-          className="pointer-events-none select-none absolute -top-2 right-4 font-poppins font-extrabold text-[84px] leading-none opacity-[0.06]"
-          style={{ color: 'var(--text-primary)' }}
-        >
-          {num}
-        </span>
-
-        {/* Meta Row: Date + Ongoing */}
-        <div className="relative z-10 flex flex-wrap items-center gap-2.5 mb-3">
-          <span
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider"
-            style={{
-              background: 'var(--accent-soft)',
-              color: 'var(--accent)',
-              border: '1px solid var(--accent-border)',
-            }}
+            className={`font-serif italic text-5xl sm:text-6xl leading-none shrink-0 ${
+              milestone.isOngoing ? 'text-accent' : 'text-cobalt opacity-80'
+            }`}
           >
-            <LuCalendar className="w-3 h-3" />
-            {milestone.date}
+            {num}
           </span>
-
-          {milestone.isOngoing && (
-            <span
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider"
-              style={{
-                background: 'var(--emerald-soft)',
-                color: 'var(--emerald)',
-              }}
-            >
-              <span
-                className="w-1.5 h-1.5 rounded-full animate-pulse"
-                style={{ background: 'var(--emerald)' }}
-              />
-              Ongoing
-            </span>
-          )}
         </div>
 
-        {/* Title & Organization */}
-        <h3
-          className="relative z-10 font-poppins font-bold text-lg sm:text-xl leading-snug"
-          style={{ color: 'var(--text-primary)' }}
-        >
-          {milestone.title}
-        </h3>
-        <p
-          className="relative z-10 flex items-center gap-1.5 text-xs font-mono font-semibold mt-1.5"
-          style={{ color: 'var(--text-muted)' }}
-        >
-          <LuBuilding2 className="w-3.5 h-3.5" style={{ color: 'var(--accent)' }} />
-          {milestone.organization}
-        </p>
-
-        {/* Description */}
-        <p
-          className="relative z-10 mt-3.5 text-sm sm:text-[15px] leading-relaxed"
-          style={{ color: 'var(--text-secondary)' }}
-        >
+        <p className="text-[15.5px] sm:text-[16px] leading-[1.78] text-secondary">
           {milestone.description}
         </p>
 
-        {/* Tags */}
-        <div className="relative z-10 mt-5 flex flex-wrap gap-1.5">
+        <div className="mt-5 flex flex-wrap gap-2">
           {milestone.tags.map((tag) => (
             <span
               key={tag}
-              className="px-2.5 py-1 rounded-full text-[11px] font-semibold"
-              style={{
-                background: 'var(--bg-primary)',
-                color: 'var(--text-secondary)',
-                border: '1px solid var(--border-subtle)',
-              }}
+              className="tag-chip px-3 py-1 rounded-full font-mono text-[11px] font-semibold"
             >
               {tag}
             </span>
           ))}
         </div>
-      </TiltSpotlightCard>
-    </motion.div>
+      </motion.article>
+    </div>
   );
 }
 
 export default function ExperiencePage() {
-  const timelineRef = useRef<HTMLDivElement>(null);
+  const streamRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
-    target: timelineRef,
-    offset: ['start 75%', 'end 65%'],
+    target: streamRef,
+    offset: ['start 72%', 'end 68%'],
   });
-  const beamScaleY = useSpring(scrollYProgress, {
+  const lineScaleY = useSpring(scrollYProgress, {
     stiffness: 120,
     damping: 26,
     restDelta: 0.001,
   });
 
+  const total = timelineData.milestones.length;
+  const [activeIndex, setActiveIndex] = useState(1);
+
+  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
+    const idx = Math.min(total, Math.max(1, Math.round(latest * (total - 1)) + 1));
+    setActiveIndex(idx);
+  });
+
   return (
     <>
       <Navbar />
-      <main className="flex-1 relative overflow-hidden" style={{ background: 'var(--bg-primary)' }}>
-        {/* Blueprint Grid Background */}
-        <div
-          aria-hidden="true"
-          className="pattern-grid absolute inset-x-0 top-0 h-[560px] pointer-events-none"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-24 left-1/2 -translate-x-1/2 w-[500px] h-[280px] rounded-full blur-[130px] opacity-20"
-          style={{ background: 'var(--cobalt)' }}
-        />
-
-        <section className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-32 pb-24 sm:pt-36">
-          {/* Header */}
-          <motion.header
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-center max-w-2xl mx-auto mb-16 sm:mb-20"
-          >
-            <span
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-5 text-[11px] font-mono font-semibold uppercase tracking-[0.16em]"
-              style={{
-                background: 'var(--accent-soft)',
-                color: 'var(--accent)',
-                border: '1px solid var(--accent-border)',
-              }}
+      <main className="flex-1 overflow-x-clip relative bg-background">
+        <section className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-32 sm:pt-36 pb-24 sm:pb-32">
+          {/* Sticky Left Editorial Rail + Right Full-Width Architectural Dossier Stream */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+            {/* LEFT STICKY RAIL */}
+            <motion.aside
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+              className="lg:col-span-4 lg:sticky lg:top-28 space-y-7"
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] animate-pulse" />
-              Career &amp; Education
-            </span>
+              <div>
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] mb-4 text-cobalt">
+                  Career &amp; Education
+                </p>
+                <h1 className="font-jakarta font-bold tracking-[-0.045em] leading-[0.98] text-[clamp(2.5rem,4.6vw,3.9rem)] text-primary">
+                  <RevealText>
+                    Journey{' '}
+                    <span className="font-serif italic font-normal text-cobalt text-[1.08em]">
+                      Dossier.
+                    </span>
+                  </RevealText>
+                </h1>
+                <p className="mt-4 text-[15.5px] leading-[1.72] text-secondary">
+                  {timelineData.header.subtitle}
+                </p>
+              </div>
 
-            <h1
-              className="font-poppins font-bold tracking-[-0.04em] leading-[1.05]"
-              style={{
-                fontSize: 'clamp(2.3rem, 5.4vw, 4rem)',
-                color: 'var(--text-primary)',
-              }}
-            >
-              My Life Journey{' '}
-              <span className="text-gradient-accent font-light">Milestones</span>
-            </h1>
+              {/* Live Scroll-Progress Chapter Counter Card with In/Out Number Roll */}
+              <div className="rounded-[24px] p-6 cinema-stage-bg border border-[#2E2C29] text-[#EDE8DF]">
+                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#A39D93]">
+                  Active Chapter
+                </span>
+                <div className="mt-2 flex items-baseline gap-2 overflow-hidden">
+                  <AnimatePresence mode="wait">
+                    <motion.span
+                      key={activeIndex}
+                      initial={{ opacity: 0, y: 14 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -14 }}
+                      transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                      className="inline-block font-serif italic text-6xl leading-none text-[#C2A47E]"
+                    >
+                      {String(activeIndex).padStart(2, '0')}
+                    </motion.span>
+                  </AnimatePresence>
+                  <span className="font-mono text-sm text-[#A39D93]">
+                    / {String(total).padStart(2, '0')}
+                  </span>
+                </div>
 
-            <p className="mt-4 text-base sm:text-[17px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-              {timelineData.header.subtitle}
-            </p>
+                {/* Live Scroll Progress Track */}
+                <div className="mt-4 h-[3px] w-full rounded-full bg-[#EDE8DF]/15 overflow-hidden">
+                  <motion.div
+                    style={{ scaleX: lineScaleY }}
+                    className="h-full w-full origin-left rounded-full bg-[#C2A47E]"
+                  />
+                </div>
 
-            <div className="mt-7">
-              <a
+                <div className="mt-5 pt-4 border-t border-[#2E2C29] grid grid-cols-2 gap-3 font-mono text-[10px] uppercase tracking-[0.12em] text-[#A39D93]">
+                  <span>3.88 / 4.00 GPA</span>
+                  <span>Jakarta, ID</span>
+                </div>
+              </div>
+
+              {/* High-Contrast Quick Anchor Chips */}
+              <div className="flex flex-wrap gap-2">
+                {['Education', 'UI/UX', 'Frontend', 'Full-Stack'].map((tag) => (
+                  <span
+                    key={tag}
+                    className="tag-chip px-3 py-1 rounded-full font-mono text-[10.5px] font-semibold"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              <AtelierButton
                 href="/Assets/CV Farhan Rasendriya.pdf"
                 download="CV Farhan Rasendriya.pdf"
-                className="btn-primary inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold"
+                variant="cobalt"
+                size="lg"
               >
                 <LuDownload className="w-4 h-4" />
-                Download CV
-              </a>
+                <span>Download Full CV</span>
+              </AtelierButton>
+            </motion.aside>
+
+            {/* RIGHT FULL-WIDTH DOSSIER STREAM WITH BIDIRECTIONAL IN/OUT CARDS */}
+            <div ref={streamRef} className="lg:col-span-8 relative pl-9 sm:pl-12">
+              {/* Left-Anchored Scroll-Drawn Cobalt → Vermilion Beam */}
+              <div
+                aria-hidden="true"
+                className="absolute left-2.5 sm:left-3 top-2 bottom-2 w-[2px] bg-line-strong"
+              />
+              <motion.div
+                aria-hidden="true"
+                style={{ scaleY: lineScaleY }}
+                className="absolute left-2.5 sm:left-3 top-2 bottom-2 w-[3px] rounded-full origin-top bg-gradient-to-b from-[var(--cobalt)] to-[var(--accent)]"
+              />
+
+              <div className="space-y-7">
+                {timelineData.milestones.map((milestone, index) => (
+                  <ExperienceMilestoneCard
+                    key={milestone.id}
+                    milestone={milestone}
+                    index={index}
+                  />
+                ))}
+              </div>
             </div>
-          </motion.header>
-
-          {/* Scroll-Linked Timeline */}
-          <div ref={timelineRef} className="relative max-w-5xl mx-auto">
-            {/* Track (Desktop center / Mobile left) */}
-            <div
-              aria-hidden="true"
-              className="hidden md:block absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-[2px]"
-              style={{ background: 'var(--border-subtle)' }}
-            />
-            <motion.div
-              aria-hidden="true"
-              style={{
-                scaleY: beamScaleY,
-                transformOrigin: '50% 0%',
-                background: 'linear-gradient(180deg, #1B3A8C 0%, #FF7A30 65%, #FFB070 100%)',
-              }}
-              className="hidden md:block absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-[3px] rounded-full shadow-glow-accent"
-            />
-
-            {/* Mobile Left Track */}
-            <div
-              aria-hidden="true"
-              className="md:hidden absolute left-[7px] top-0 bottom-0 w-[2px]"
-              style={{ background: 'var(--border-subtle)' }}
-            />
-            <motion.div
-              aria-hidden="true"
-              style={{
-                scaleY: beamScaleY,
-                transformOrigin: '50% 0%',
-                background: 'linear-gradient(180deg, #1B3A8C 0%, #FF7A30 100%)',
-              }}
-              className="md:hidden absolute left-[6.5px] top-0 bottom-0 w-[3px] rounded-full"
-            />
-
-            {timelineData.milestones.map((milestone, idx) => (
-              <TimelineCard key={milestone.id} milestone={milestone} index={idx} />
-            ))}
           </div>
         </section>
       </main>

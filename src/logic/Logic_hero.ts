@@ -53,4 +53,6 @@ export const useHeroLogic = () => ({
   photoVariants,
 });
 
-export default { heroData, itemVariants, photoVariants, useHeroLogic };
+const logicHero = { heroData, itemVariants, photoVariants, useHeroLogic };
+
+export default logicHero;

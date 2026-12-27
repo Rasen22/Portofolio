@@ -59,4 +59,6 @@ export const aboutData = {
 
 export const useAboutLogic = () => ({ aboutData });
 
-export default { aboutData, useAboutLogic };
+const logicAbout = { aboutData, useAboutLogic };
+
+export default logicAbout;

@@ -10,6 +10,19 @@ export interface ProjectTool {
 export interface ProjectStat {
   value: string;
   label: string;
+  note?: string;
+}
+
+export interface ProjectKeyFeature {
+  title: string;
+  description: string;
+}
+
+export interface ProjectInfoTiles {
+  category?: string;
+  status?: string;
+  leadStack?: string;
+  keyHighlight?: string;
 }
 
 export interface ProjectGalleryImage {
@@ -24,17 +37,24 @@ export interface Project {
   category: string;
   accentTone?: 'cobalt' | 'orange' | 'ink';
   shortDescription: string;
+  detailSubtitle?: string;
   fullDescription: string;
   image: string;
+  coverCaption?: string;
   link: string;
   status: 'completed' | 'on-process';
+  workType: 'freelance' | 'internship';
   tools: ProjectTool[];
   stats: ProjectStat[];
+  infoTiles?: ProjectInfoTiles;
+  keyFeatures?: ProjectKeyFeature[];
   gallery: ProjectGalleryImage[];
   websiteLink?: string;
+  prototypeLink?: string;
+  isLive?: boolean;
 }
 
-export type ProjectFilter = 'all' | 'on-process' | 'completed';
+export type ProjectFilter = 'all' | 'internship' | 'freelance';
 
 export const projectData = {
   index: '03',
@@ -61,6 +81,7 @@ export const projectData = {
       image: '/Assets/Project/sagawa.project1.png',
       link: '/project/1',
       status: 'completed' as const,
+      workType: 'freelance' as const,
       tools: [
         { name: 'Astro', icon: '/Assets/Icon/astro-icon-dark.png', lightWell: true },
         { name: 'Tailwind CSS', icon: '/Assets/Icon/tailwindcss.png' },
@@ -94,6 +115,7 @@ export const projectData = {
       image: '/Assets/Project/awa.project1.png',
       link: '/project/2',
       status: 'completed' as const,
+      workType: 'freelance' as const,
       tools: [
         { name: 'Figma', icon: '/Assets/Icon/figma.png' },
       ],
@@ -112,6 +134,128 @@ export const projectData = {
       ],
     },
     {
+      id: '7',
+      title: 'Amertarva Learning Platform',
+      category: 'UI/UX DESIGN',
+      accentTone: 'cobalt',
+      shortDescription:
+        'Web and mobile Figma designs for a CMS-based learning platform, connecting teachers and students through assignments, online exams, and transparent grading.',
+      detailSubtitle:
+        'Figma UI/UX for a CMS-based learning platform that brings assignments, exams, and grading into one place for teachers and students.',
+      fullDescription:
+        'Amertarva Digital: a learning platform designed in Figma for both web and mobile, built around the daily routines of teachers and students. The challenge was to bring assignments, exams, and grading into a single, easy-to-follow experience, so teachers can manage coursework in one place and students always know what to do next.\n\nThe design covers the home page and landing page, role-based home screens for teachers and students, a complete exam flow, and result views for scores and grading. Supporting visual assets were produced in Canva to keep the interface consistent across pages.',
+      image: '/Assets/Project/amertarva.project1.svg',
+      coverCaption: 'FIG. 01 — LEARNING PLATFORM OVERVIEW',
+      link: '/project/7',
+      status: 'completed' as const,
+      workType: 'freelance' as const,
+      tools: [
+        { name: 'Figma', icon: '/Assets/Icon/figma.png' },
+        { name: 'Canva', icon: '/Assets/Icon/canva.png' },
+      ],
+      infoTiles: {
+        category: 'UI/UX DESIGN',
+        status: 'Completed',
+        leadStack: 'Figma',
+        keyHighlight: 'WEB + MOBILE DESIGN',
+      },
+      stats: [
+        { value: '2', label: 'PLATFORMS', note: 'Web & Mobile' },
+        { value: '4', label: 'CORE USER FLOWS', note: 'Assignments, exams, results, grading' },
+        { value: '20+', label: 'DESIGNED SCREENS', note: 'Responsive web & mobile views' },
+      ],
+      keyFeatures: [
+        {
+          title: 'Assignment Management',
+          description: 'Teachers post assignments, students complete and submit them online.',
+        },
+        {
+          title: 'Online Exams',
+          description: 'Teachers create and upload exam questions, students take exams directly on the platform.',
+        },
+        {
+          title: 'Score Results',
+          description: 'Students check exam, test, and assignment scores in one view.',
+        },
+        {
+          title: 'Grading Tools',
+          description: 'Teachers evaluate and score submissions from a dedicated screen.',
+        },
+      ],
+      gallery: [
+        {
+          src: '/Assets/Project/amertarva.project1.svg',
+          alt: 'Amertarva Learning Platform — Web & Mobile Overview',
+          caption: 'Web & Mobile CMS Learning Platform Overview',
+        },
+      ],
+    },
+    {
+      id: '8',
+      title: 'Room Booking Website',
+      category: 'WEB DESIGN & DEVELOPMENT',
+      accentTone: 'orange',
+      shortDescription:
+        'A room booking experience taken from Figma to a live WordPress site, with detailed room pages, a redeem-code booking flow, and SEO-optimized landing pages for Google Ads.',
+      detailSubtitle:
+        'Designed in Figma and shipped live with WordPress and Elementor, a booking experience that takes visitors from browsing rooms to reserving with a redeem code.',
+      fullDescription:
+        'Phitagoras Global Duta: a room booking website taken from first sketch to live launch. The design in Figma follows how visitors choose a space: browse the available rooms, check capacity, explore the details of each room, then book, with a contact page for direct questions.\n\nThe booking flow ends with a redeem code or token that confirms the reservation. After approval, the designs were implemented as a live site with WordPress and Elementor, using Canva for visual assets. Landing pages were also optimized for SEO to support Google Ads performance.',
+      image: '/Assets/Project/phitagoras.project1.svg',
+      coverCaption: 'FIG. 01 — BOOKING WEBSITE OVERVIEW',
+      link: '/project/8',
+      status: 'completed' as const,
+      workType: 'internship' as const,
+      isLive: true,
+      tools: [
+        { name: 'Figma', icon: '/Assets/Icon/figma.png' },
+        { name: 'WordPress', icon: '/Assets/Icon/wordpress.svg' },
+        { name: 'Elementor', icon: '/Assets/Icon/elementor.svg' },
+        { name: 'Canva', icon: '/Assets/Icon/canva.png' },
+        { name: 'SEO', icon: '/Assets/Icon/seo.svg' },
+      ],
+      infoTiles: {
+        category: 'WEB DESIGN & DEV',
+        status: 'Shipped & Live',
+        leadStack: 'Figma + WordPress',
+        keyHighlight: 'END-TO-END BOOKING FLOW',
+      },
+      stats: [
+        { value: '3', label: 'MONTHS DURATION' },
+        { value: '6+', label: 'DESIGNED PAGES', note: 'Room listings, detail pages, booking & contact' },
+        { value: '4+', label: 'SEO LANDING PAGES OPTIMIZED', note: 'Structured to support Google Ads' },
+      ],
+      keyFeatures: [
+        {
+          title: 'Room Listings',
+          description: 'All available rooms with capacity per room.',
+        },
+        {
+          title: 'Room Detail Pages',
+          description: 'Full detail for every room.',
+        },
+        {
+          title: 'Booking Flow with Redeem Code',
+          description: 'Reservation from selection to token confirmation.',
+        },
+        {
+          title: 'Contact Page',
+          description: 'Direct line to the team.',
+        },
+        {
+          title: 'SEO Landing Pages',
+          description: 'Optimized to support Google Ads.',
+        },
+      ],
+      gallery: [
+        {
+          src: '/Assets/Project/phitagoras.project1.svg',
+          alt: 'PT Phitagoras Global Duta — Room Booking Website Overview',
+          caption: 'Room Listings, Capacity & Redeem-Code Booking Overview',
+        },
+      ],
+    },
+    {
       id: '4',
       title: 'Website Freelinkd',
       category: 'WEB DEVELOPMENT',
@@ -123,6 +267,7 @@ export const projectData = {
       image: '/Assets/Project/freelinkd.project1.png',
       link: '/project/4',
       status: 'on-process' as const,
+      workType: 'freelance' as const,
       tools: [
         { name: 'Next.js', icon: '/Assets/Icon/nextjs_icon_dark (1).png', lightWell: true },
         { name: 'Tailwind CSS', icon: '/Assets/Icon/tailwindcss.png' },
@@ -155,6 +300,7 @@ export const projectData = {
       image: '/Assets/Project/adiwarna.project1.png',
       link: '/project/5',
       status: 'completed' as const,
+      workType: 'internship' as const,
       tools: [
         { name: 'PHP', icon: '/Assets/Icon/php.png', lightWell: true },
         { name: 'Laravel', icon: '/Assets/Icon/laravel.png' },
@@ -186,6 +332,7 @@ export const projectData = {
       image: '/Assets/Project/bolia.project1.png',
       link: '/project/6',
       status: 'on-process' as const,
+      workType: 'internship' as const,
       tools: [
         { name: 'Figma', icon: '/Assets/Icon/figma.png' },
         { name: 'Next.js', icon: '/Assets/Icon/nextjs_icon_dark (1).png', lightWell: true },
@@ -211,7 +358,7 @@ export const projectData = {
 
 export const filterProjects = (projects: Project[], filter: ProjectFilter): Project[] => {
   if (filter === 'all') return projects;
-  return projects.filter((project) => project.status === filter);
+  return projects.filter((project) => project.workType === filter);
 };
 
 export const getProjectById = (id: string): Project | undefined => {
@@ -280,7 +427,7 @@ export const useProjectLogic = () => ({
   getNextProject,
 });
 
-export default {
+const logicProject = {
   projectData,
   filterProjects,
   getProjectById,
@@ -293,3 +440,5 @@ export default {
   toolsVariants,
   useProjectLogic,
 };
+
+export default logicProject;

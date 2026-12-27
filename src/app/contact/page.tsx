@@ -2,18 +2,18 @@
 
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import {
-  LuMail,
-  LuMapPin,
-  LuClock,
-  LuCopy,
-  LuCheck,
-  LuSend,
-  LuArrowUpRight,
-} from 'react-icons/lu';
-import { FaWhatsapp, FaGithub, FaLinkedinIn, FaInstagram } from 'react-icons/fa6';
+import { LuCopy, LuCheck, LuSend, LuArrowUpRight, LuMail } from 'react-icons/lu';
+import { FaGithub, FaLinkedinIn, FaInstagram, FaWhatsapp } from 'react-icons/fa6';
 import { Navbar, Footer } from '@/components/layout';
 import { useContactForm, CONTACT_INFO } from '@/logic/Logic_contactPage';
+import { AtelierButton, LiveJakartaClock, RevealText } from '@/components/ui';
+
+const scopeOptions = [
+  'UI/UX Design',
+  'Front-end Build',
+  'Full-Stack System',
+  'Full-Time Role',
+];
 
 export default function ContactPage() {
   const {
@@ -26,6 +26,7 @@ export default function ContactPage() {
   } = useContactForm();
 
   const [copiedKey, setCopiedKey] = useState<'email' | 'phone' | null>(null);
+  const [selectedScope, setSelectedScope] = useState<string>('');
 
   const handleCopy = async (value: string, key: 'email' | 'phone') => {
     try {
@@ -37,208 +38,212 @@ export default function ContactPage() {
     }
   };
 
+  const applyScope = (scope: string) => {
+    setSelectedScope(scope);
+    const syntheticEvent = {
+      target: { name: 'subject', value: `${scope} Inquiry` },
+    } as React.ChangeEvent<HTMLInputElement>;
+    handleInputChange(syntheticEvent);
+  };
+
   return (
     <>
       <Navbar />
-      <main className="flex-1 relative overflow-hidden" style={{ background: 'var(--bg-primary)' }}>
-        <div
-          aria-hidden="true"
-          className="pattern-grid absolute inset-x-0 top-0 h-[560px] pointer-events-none"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-24 -left-24 w-[420px] h-[420px] rounded-full blur-[130px] opacity-25"
-          style={{ background: 'var(--cobalt)' }}
-        />
-
-        <section className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-32 pb-24 sm:pt-36">
+      <main className="flex-1 relative bg-background">
+        <section className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-32 sm:pt-36 pb-24 sm:pb-32">
           {/* Header */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="max-w-2xl mb-14"
-          >
-            <span
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-5 text-[11px] font-mono font-semibold uppercase tracking-[0.16em]"
-              style={{
-                background: 'var(--accent-soft)',
-                color: 'var(--accent)',
-                border: '1px solid var(--accent-border)',
-              }}
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] animate-pulse" />
-              {contactPageData.index} {'//'} {contactPageData.eyebrow}
-            </span>
-
-            <h1
-              className="font-poppins font-bold tracking-[-0.04em] leading-[1.04]"
-              style={{
-                fontSize: 'clamp(2.4rem, 5.4vw, 4.1rem)',
-                color: 'var(--text-primary)',
-              }}
-            >
-              {contactPageData.title}{' '}
-              <span className="text-gradient-accent font-light">{contactPageData.highlight}</span>
+          <div className="max-w-3xl mb-12">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] mb-4 text-cobalt">
+              Contact &amp; Inquiries
+            </p>
+            <h1 className="font-jakarta font-bold tracking-[-0.045em] leading-[0.98] text-[clamp(2.6rem,6vw,5.2rem)] text-primary">
+              <RevealText>
+                Let&apos;s build something{' '}
+                <span className="font-serif italic font-normal text-cobalt text-[1.08em]">
+                  remarkable.
+                </span>
+              </RevealText>
             </h1>
-
-            <p className="mt-4 text-base sm:text-[17px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+            <p className="mt-5 text-[16px] sm:text-[17.5px] leading-[1.7] max-w-[56ch] text-secondary">
               {contactPageData.subtitle}
             </p>
-          </motion.div>
+          </div>
 
-          {/* Split Studio Grid (Desain C + D Fusion) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* Left Direct Contact Panel */}
-            <motion.aside
+          {/* NEW TOP ROW: 3-Card Quick-Connect Bento */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
+            {/* Tile 1: Warm Bronze WhatsApp Direct */}
+            <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.05 }}
-              className="lg:col-span-5 rounded-[30px] p-7 sm:p-8 relative overflow-hidden"
-              style={{
-                background: 'linear-gradient(155deg, #1B3A8C 0%, #0D1635 60%, #070A14 100%)',
-                border: '1px solid rgba(245, 239, 230, 0.16)',
-                boxShadow: '0 24px 60px -15px rgba(27, 58, 140, 0.38)',
-              }}
+              transition={{ duration: 0.48 }}
+              className="rounded-[26px] p-6 sm:p-7 flex flex-col justify-between min-h-[190px] shadow-gallery-hover transition-transform duration-300 hover:-translate-y-1.5 bg-accent text-accent-fg"
             >
-              <div
-                aria-hidden="true"
-                className="pattern-arcs absolute inset-0 pointer-events-none opacity-45"
-                style={{
-                  backgroundImage:
-                    'repeating-radial-gradient(circle at 50% 100%, transparent 0px, transparent 48px, rgba(245,239,230,0.08) 48px, rgba(245,239,230,0.08) 49.5px)',
-                }}
-              />
+              <div className="flex items-center justify-between">
+                <span className="w-11 h-11 rounded-full bg-[#FAF8F4]/20 dark:bg-[#111110]/15 flex items-center justify-center">
+                  <FaWhatsapp className="w-5 h-5" />
+                </span>
+                <button
+                  type="button"
+                  onClick={() => handleCopy(CONTACT_INFO.whatsappDisplay, 'phone')}
+                  aria-label="Copy WhatsApp number"
+                  className="w-9 h-9 rounded-full bg-[#FAF8F4]/20 hover:bg-[#FAF8F4]/30 dark:bg-[#111110]/15 dark:hover:bg-[#111110]/25 flex items-center justify-center cursor-pointer transition-colors"
+                >
+                  {copiedKey === 'phone' ? (
+                    <LuCheck className="w-4 h-4" />
+                  ) : (
+                    <LuCopy className="w-4 h-4" />
+                  )}
+                </button>
+              </div>
+              <div className="mt-6">
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] opacity-80">
+                  WhatsApp Direct
+                </span>
+                <a
+                  href={CONTACT_INFO.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-1 font-jakarta font-semibold text-lg flex items-center gap-1.5 hover:opacity-90"
+                >
+                  <span>{CONTACT_INFO.whatsappDisplay}</span>
+                  <LuArrowUpRight className="w-4 h-4" />
+                </a>
+              </div>
+            </motion.div>
 
-              <div className="relative z-10 divide-y divide-white/15">
-                {/* WhatsApp */}
-                <div className="pb-5">
-                  <p className="text-[11px] font-mono font-bold uppercase tracking-[0.14em] text-[#FFB070] mb-1.5">
-                    WhatsApp
-                  </p>
-                  <div className="flex items-center justify-between gap-2">
+            {/* Tile 2: Warm Obsidian Email Direct */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.48, delay: 0.06 }}
+              className="rounded-[26px] p-6 sm:p-7 cinema-stage-bg border border-[#2E2C29] flex flex-col justify-between min-h-[190px] shadow-gallery-hover transition-transform duration-300 hover:-translate-y-1.5 text-[#EDE8DF]"
+            >
+              <div className="flex items-center justify-between">
+                <span className="w-11 h-11 rounded-full bg-[#EDE8DF]/10 flex items-center justify-center">
+                  <LuMail className="w-5 h-5" />
+                </span>
+                <button
+                  type="button"
+                  onClick={() => handleCopy(CONTACT_INFO.email, 'email')}
+                  aria-label="Copy email address"
+                  className="w-9 h-9 rounded-full bg-[#EDE8DF]/10 hover:bg-[#C2A47E] hover:text-[#111110] flex items-center justify-center cursor-pointer transition-colors"
+                >
+                  {copiedKey === 'email' ? (
+                    <LuCheck className="w-4 h-4" />
+                  ) : (
+                    <LuCopy className="w-4 h-4" />
+                  )}
+                </button>
+              </div>
+              <div className="mt-6">
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#A39D93]">
+                  Email Direct
+                </span>
+                <a
+                  href={`mailto:${CONTACT_INFO.email}`}
+                  className="mt-1 block font-jakarta font-semibold text-[15px] sm:text-base break-all hover:text-[#C2A47E] transition-colors"
+                >
+                  {CONTACT_INFO.email}
+                </a>
+              </div>
+            </motion.div>
+
+            {/* Tile 3: Porcelain Live Status & Socials */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.48, delay: 0.12 }}
+              className="atelier-card !rounded-[26px] p-6 sm:p-7 flex flex-col justify-between min-h-[190px]"
+            >
+              <div>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-mono text-[10px] uppercase tracking-[0.12em] bg-emerald-soft text-emerald">
+                  <span className="w-1.5 h-1.5 rounded-full animate-pulse bg-emerald" />
+                  {CONTACT_INFO.responseTime}
+                </span>
+                <LiveJakartaClock className="block mt-3 text-[var(--text-primary)]" />
+              </div>
+
+              <div className="mt-5 flex items-center gap-2">
+                {[
+                  { href: CONTACT_INFO.github, icon: FaGithub, label: 'GitHub' },
+                  { href: CONTACT_INFO.linkedin, icon: FaLinkedinIn, label: 'LinkedIn' },
+                  { href: CONTACT_INFO.instagram, icon: FaInstagram, label: 'Instagram' },
+                ].map((s) => {
+                  const Icon = s.icon;
+                  return (
                     <a
-                      href={CONTACT_INFO.whatsappUrl}
+                      key={s.label}
+                      href={s.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-poppins text-lg sm:text-xl font-semibold text-[#F5EFE6] hover:text-[#FF7A30] transition-colors inline-flex items-center gap-2"
+                      aria-label={s.label}
+                      className="atelier-btn-icon w-10 h-10 rounded-full flex items-center justify-center"
                     >
-                      <FaWhatsapp className="w-4 h-4 text-[#FF7A30]" />
-                      {CONTACT_INFO.whatsappDisplay}
-                      <LuArrowUpRight className="w-4 h-4 opacity-70" />
+                      <Icon className="w-4 h-4" />
                     </a>
-                    <button
-                      type="button"
-                      onClick={() => handleCopy(CONTACT_INFO.whatsappDisplay, 'phone')}
-                      aria-label="Copy WhatsApp number"
-                      className="btn-banner-icon p-2 rounded-xl cursor-pointer"
-                    >
-                      {copiedKey === 'phone' ? <LuCheck className="w-4 h-4" /> : <LuCopy className="w-4 h-4" />}
-                    </button>
-                  </div>
-                </div>
+                  );
+                })}
+              </div>
+            </motion.div>
+          </div>
 
-                {/* Email */}
-                <div className="py-5">
-                  <p className="text-[11px] font-mono font-bold uppercase tracking-[0.14em] text-[#FFB070] mb-1.5">
-                    Email
-                  </p>
-                  <div className="flex items-center justify-between gap-2">
-                    <a
-                      href={`mailto:${CONTACT_INFO.email}`}
-                      className="font-poppins text-[15px] sm:text-base font-semibold text-[#F5EFE6] hover:text-[#FF7A30] transition-colors break-all inline-flex items-center gap-2"
-                    >
-                      <LuMail className="w-4 h-4 text-[#FF7A30] shrink-0" />
-                      {CONTACT_INFO.email}
-                    </a>
-                    <button
-                      type="button"
-                      onClick={() => handleCopy(CONTACT_INFO.email, 'email')}
-                      aria-label="Copy email address"
-                      className="btn-banner-icon p-2 rounded-xl cursor-pointer shrink-0"
-                    >
-                      {copiedKey === 'email' ? <LuCheck className="w-4 h-4" /> : <LuCopy className="w-4 h-4" />}
-                    </button>
-                  </div>
-                </div>
+          {/* NEW BOTTOM ROW: Interactive Scope-Picker Inquiry Studio */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.16 }}
+            className="atelier-card !rounded-[28px] p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-10"
+          >
+            {/* Left 4 Cols: Quick Scope Selector */}
+            <div className="lg:col-span-4 flex flex-col justify-between">
+              <div>
+                <span className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-cobalt">
+                  Project Scope
+                </span>
+                <h2 className="font-jakarta font-bold text-2xl tracking-[-0.025em] mt-2 text-primary">
+                  What are we building?
+                </h2>
+                <p className="mt-2.5 text-[14.5px] leading-[1.68] text-secondary">
+                  Pick a focus to pre-fill the subject line, or type your own details on the right.
+                </p>
 
-                {/* Location */}
-                <div className="py-5">
-                  <p className="text-[11px] font-mono font-bold uppercase tracking-[0.14em] text-[#FFB070] mb-1.5">
-                    Location
-                  </p>
-                  <p className="font-poppins text-base font-semibold text-[#F5EFE6] flex items-center gap-2">
-                    <LuMapPin className="w-4 h-4 text-[#FF7A30]" />
-                    {CONTACT_INFO.location}
-                  </p>
-                </div>
-
-                {/* Response Time */}
-                <div className="py-5">
-                  <p className="text-[11px] font-mono font-bold uppercase tracking-[0.14em] text-[#FFB070] mb-1.5">
-                    Response Time
-                  </p>
-                  <p className="font-poppins text-base font-semibold text-[#F5EFE6] flex items-center gap-2">
-                    <LuClock className="w-4 h-4 text-[#34D399]" />
-                    {CONTACT_INFO.responseTime}
-                  </p>
-                </div>
-
-                {/* Social Links */}
-                <div className="pt-6 flex items-center gap-2.5">
-                  {[
-                    { href: CONTACT_INFO.github, icon: FaGithub, label: 'GitHub' },
-                    { href: CONTACT_INFO.linkedin, icon: FaLinkedinIn, label: 'LinkedIn' },
-                    { href: CONTACT_INFO.instagram, icon: FaInstagram, label: 'Instagram' },
-                  ].map((s) => {
-                    const Icon = s.icon;
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {scopeOptions.map((scope) => {
+                    const active = selectedScope === scope;
                     return (
-                      <a
-                        key={s.label}
-                        href={s.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={s.label}
-                        className="btn-banner-icon w-11 h-11 rounded-2xl flex items-center justify-center"
+                      <button
+                        key={scope}
+                        type="button"
+                        onClick={() => applyScope(scope)}
+                        className={`px-4 py-2 rounded-full text-xs font-semibold cursor-pointer transition-all duration-200 hover:-translate-y-0.5 border ${active
+                            ? 'bg-accent text-accent-fg border-accent'
+                            : 'bg-background text-primary border-line'
+                          }`}
                       >
-                        <Icon className="w-4 h-4" />
-                      </a>
+                        {scope}
+                      </button>
                     );
                   })}
                 </div>
               </div>
-            </motion.aside>
 
-            {/* Right Glass Form Panel */}
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.08 }}
-              className="lg:col-span-7 glass-panel rounded-[30px] p-6 sm:p-10"
-            >
+              <p className="hidden lg:block mt-8 text-xs leading-relaxed text-muted">
+                {contactPageData.helperText}
+              </p>
+            </div>
+
+            {/* Right 8 Cols: Inquiry Form */}
+            <div className="lg:col-span-8">
               {formState.isSuccess && (
-                <motion.div
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="mb-6 px-4 py-3 rounded-2xl text-sm font-semibold"
-                  style={{
-                    background: 'var(--emerald-soft)',
-                    color: 'var(--emerald)',
-                    border: '1px solid var(--emerald)',
-                  }}
-                >
-                  ✓ Ready! WhatsApp is opening with your message pre-filled.
-                </motion.div>
+                <div className="mb-6 px-4 py-3 rounded-[14px] text-sm font-medium bg-emerald-soft text-emerald border border-emerald">
+                  WhatsApp is opening with your formatted message ready to send.
+                </div>
               )}
 
               {formState.error && (
-                <motion.div
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="mb-6 px-4 py-3 rounded-2xl text-sm font-semibold bg-red-500/10 text-red-400 border border-red-500/40"
-                >
+                <div className="mb-6 px-4 py-3 rounded-[14px] text-sm font-medium bg-red-500/10 text-red-700 dark:text-red-400 border border-red-500/35">
                   {formState.error}
-                </motion.div>
+                </div>
               )}
 
               <form onSubmit={handleSubmit} className="space-y-5">
@@ -247,8 +252,7 @@ export default function ContactPage() {
                     <div key={field.id}>
                       <label
                         htmlFor={field.id}
-                        className="block text-[11px] font-mono font-bold uppercase tracking-[0.14em] mb-2"
-                        style={{ color: 'var(--text-muted)' }}
+                        className="block font-mono text-[10.5px] uppercase tracking-[0.14em] mb-2 text-muted"
                       >
                         {field.label}
                       </label>
@@ -260,12 +264,7 @@ export default function ContactPage() {
                         placeholder={field.placeholder}
                         value={formData[field.id]}
                         onChange={handleInputChange}
-                        className="w-full px-4 py-3.5 rounded-2xl text-sm font-medium transition-all focus:ring-2 focus:ring-[var(--accent)] focus:border-[var(--accent)] outline-none"
-                        style={{
-                          background: 'var(--bg-input)',
-                          color: 'var(--text-primary)',
-                          border: '1px solid var(--border-strong)',
-                        }}
+                        className="w-full px-4 py-3.5 text-[15px] font-medium rounded-[14px] border border-line bg-background text-primary transition-all duration-200 focus:border-[var(--cobalt)] focus:ring-2 focus:ring-[var(--cobalt-soft)] outline-none"
                       />
                     </div>
                   ))}
@@ -274,8 +273,7 @@ export default function ContactPage() {
                 <div>
                   <label
                     htmlFor="subject"
-                    className="block text-[11px] font-mono font-bold uppercase tracking-[0.14em] mb-2"
-                    style={{ color: 'var(--text-muted)' }}
+                    className="block font-mono text-[10.5px] uppercase tracking-[0.14em] mb-2 text-muted"
                   >
                     {contactPageData.formFields[2].label}
                   </label>
@@ -287,59 +285,51 @@ export default function ContactPage() {
                     placeholder={contactPageData.formFields[2].placeholder}
                     value={formData.subject}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3.5 rounded-2xl text-sm font-medium transition-all focus:ring-2 focus:ring-[var(--accent)] focus:border-[var(--accent)] outline-none"
-                    style={{
-                      background: 'var(--bg-input)',
-                      color: 'var(--text-primary)',
-                      border: '1px solid var(--border-strong)',
-                    }}
+                    className="w-full px-4 py-3.5 text-[15px] font-medium rounded-[14px] border border-line bg-background text-primary transition-all duration-200 focus:border-[var(--cobalt)] focus:ring-2 focus:ring-[var(--cobalt-soft)] outline-none"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="message"
-                    className="block text-[11px] font-mono font-bold uppercase tracking-[0.14em] mb-2"
-                    style={{ color: 'var(--text-muted)' }}
+                    className="block font-mono text-[10.5px] uppercase tracking-[0.14em] mb-2 text-muted"
                   >
                     {contactPageData.formFields[3].label}
                   </label>
                   <textarea
                     id="message"
                     name="message"
-                    rows={5}
+                    rows={4}
                     required
                     placeholder={contactPageData.formFields[3].placeholder}
                     value={formData.message}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3.5 rounded-2xl text-sm font-medium resize-y transition-all focus:ring-2 focus:ring-[var(--accent)] focus:border-[var(--accent)] outline-none"
-                    style={{
-                      background: 'var(--bg-input)',
-                      color: 'var(--text-primary)',
-                      border: '1px solid var(--border-strong)',
-                    }}
+                    className="w-full px-4 py-3.5 text-[15px] font-medium rounded-[14px] border border-line bg-background text-primary resize-y transition-all duration-200 focus:border-[var(--cobalt)] focus:ring-2 focus:ring-[var(--cobalt-soft)] outline-none"
                   />
                 </div>
 
-                <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <button
+                <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
+                  <AtelierButton
                     type="submit"
                     disabled={formState.isSubmitting}
-                    className={`btn-primary inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full text-sm font-bold whitespace-nowrap shrink-0 cursor-pointer ${
-                      isFormValid ? '' : 'opacity-85'
-                    }`}
+                    variant={isFormValid ? 'accent' : 'cobalt'}
+                    size="lg"
                   >
-                    {formState.isSubmitting ? 'Opening WhatsApp...' : contactPageData.buttonText}
+                    <span>
+                      {formState.isSubmitting
+                        ? 'Opening WhatsApp...'
+                        : contactPageData.buttonText}
+                    </span>
                     <LuSend className="w-4 h-4" />
-                  </button>
+                  </AtelierButton>
 
-                  <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
+                  <p className="lg:hidden text-xs text-muted">
                     {contactPageData.helperText}
                   </p>
                 </div>
               </form>
-            </motion.div>
-          </div>
+            </div>
+          </motion.div>
         </section>
       </main>
       <Footer />

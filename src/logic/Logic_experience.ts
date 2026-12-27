@@ -106,6 +106,36 @@ export const timelineData: EnrichedTimelineData = {
       position: 'right',
       tags: ['Next.js', 'TypeScript', 'Figma', 'CMS'],
     },
+    {
+      id: '7',
+      date: 'OCT 2026',
+      month: 'OCT',
+      year: '2026',
+      title: 'Freelance UI/UX Designer',
+      organization: 'PT AMERTARVA DIGITAL',
+      description:
+        'Designed responsive web and mobile interfaces in Figma for a CMS-based learning platform, covering assignments, online exams, and grading flows for students and teachers.',
+      image: '/Assets/Project/amertarva.project1.svg',
+      imageAlt: 'Amertarva Learning Platform UI/UX design',
+      isOngoing: false,
+      position: 'left',
+      tags: ['Figma', 'Canva', 'UI/UX', 'Mobile Design'],
+    },
+    {
+      id: '8',
+      date: 'OCT 2026',
+      month: 'OCT',
+      year: '2026',
+      title: 'Website Design Intern',
+      organization: 'PT PHITAGORAS GLOBAL DUTA',
+      description:
+        'Designed a room booking website in Figma, from room listings to a booking flow with redeem codes, then built it live with WordPress and Elementor and optimized landing pages for SEO to support Google Ads.',
+      image: '/Assets/Project/phitagoras.project1.svg',
+      imageAlt: 'PT Phitagoras Global Duta Room Booking Website',
+      isOngoing: false,
+      position: 'right',
+      tags: ['Figma', 'WordPress', 'Elementor', 'SEO'],
+    },
   ],
 };
 
@@ -123,4 +153,6 @@ export const useExperienceLogic = () => {
   };
 };
 
-export default { timelineData, useExperienceLogic };
+const logicExperience = { timelineData, useExperienceLogic };
+
+export default logicExperience;

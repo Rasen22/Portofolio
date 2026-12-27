@@ -1,114 +1,51 @@
 'use client';
 
 import Link from 'next/link';
-import { LuArrowUp, LuArrowUpRight, LuMapPin, LuMail } from 'react-icons/lu';
+import { motion } from 'framer-motion';
+import { LuArrowUp } from 'react-icons/lu';
 import { useFooterLogic, socialLinks, footerNavLinks } from '@/logic/Logic_footer';
 import { CONTACT_INFO } from '@/logic/Logic_contactPage';
+import { AtelierButton, LiveJakartaClock } from '@/components/ui/InteractivePrimitives';
+import { useSmoothScroll } from '@/components/ui/SmoothScrollProvider';
 
 export default function Footer() {
   const { currentYear, footerData } = useFooterLogic();
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const { scrollTo } = useSmoothScroll();
 
   return (
-    <footer
-      className="relative overflow-hidden mt-auto"
-      style={{
-        background: 'var(--bg-secondary)',
-        borderTop: '1px solid var(--border-subtle)',
-      }}
-    >
-      {/* Pattern Background: Concentric Studio Arcs */}
+    <footer className="relative overflow-hidden mt-auto z-30 bg-ink text-on-ink">
+      {/* Subtle architectural cobalt glow at top */}
       <div
         aria-hidden="true"
-        className="pattern-arcs absolute inset-0 pointer-events-none opacity-65"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-32 left-1/2 -translate-x-1/2 w-[620px] h-[260px] rounded-full blur-[120px] opacity-25"
-        style={{ background: 'var(--accent)' }}
+        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[78%] h-36 opacity-35 footer-top-glow"
       />
 
-      <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-16 sm:pt-20 pb-10">
-        {/* Top Editorial Row */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12" style={{ borderBottom: '1px solid var(--border-subtle)' }}>
-          {/* Brand + Heading */}
-          <div className="lg:col-span-6">
-            <div className="inline-flex items-center gap-2.5 mb-5">
-              <span
-                className="w-8 h-8 rounded-full flex items-center justify-center font-poppins font-extrabold text-[11px]"
-                style={{ background: 'var(--accent)', color: '#070A14' }}
-              >
-                FR
-              </span>
-              <span className="font-poppins font-bold text-base" style={{ color: 'var(--text-primary)' }}>
-                Farhan Rasendriya
-              </span>
-            </div>
-            <h3
-              className="font-poppins font-bold tracking-[-0.035em] leading-[1.08] max-w-md"
-              style={{
-                fontSize: 'clamp(1.75rem, 3.2vw, 2.5rem)',
-                color: 'var(--text-primary)',
-              }}
-            >
-              {footerData.socialTitle}
-            </h3>
-            <p className="mt-4 text-sm sm:text-[15px] leading-relaxed max-w-md" style={{ color: 'var(--text-muted)' }}>
-              UI/UX Designer &amp; Front-end Developer crafting smooth, human-centered digital products from Jakarta Selatan.
-            </p>
-          </div>
-
-          {/* Quick Navigation */}
-          <div className="lg:col-span-3">
-            <p
-              className="text-[11px] font-mono font-semibold uppercase tracking-[0.16em] mb-4"
-              style={{ color: 'var(--accent)' }}
-            >
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-16 sm:pt-20 pb-8">
+        {/* Compact Top Directory Strip */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-12 items-start border-b border-line-ink">
+          <div className="md:col-span-5">
+            <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#A39D93] mb-3.5">
               Navigation
             </p>
-            <ul className="space-y-2.5 list-none m-0 p-0">
-              {footerNavLinks.map((item) => (
-                <li key={item.name}>
-                  <Link
-                    href={item.href}
-                    className="inline-flex items-center gap-1.5 text-sm font-medium transition-colors duration-200 hover:text-[var(--accent)] group"
-                    style={{ color: 'var(--text-secondary)' }}
-                  >
-                    <span>{item.name}</span>
-                    <LuArrowUpRight className="w-3.5 h-3.5 opacity-0 -translate-x-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0" />
-                  </Link>
-                </li>
+            <div className="flex flex-wrap gap-x-6 gap-y-2.5">
+              {footerNavLinks.map((item, idx) => (
+                <Link
+                  key={item.name}
+                  href={item.href}
+                  className="inline-flex items-center gap-1.5 text-[14.5px] font-medium text-[#EDE8DF] transition-colors hover:text-[#C2A47E]"
+                >
+                  <span className="font-mono text-[10px] opacity-40">0{idx + 1}</span>
+                  <span>{item.name}</span>
+                </Link>
               ))}
-            </ul>
+            </div>
           </div>
 
-          {/* Direct Contact & Social Icons */}
-          <div className="lg:col-span-3">
-            <p
-              className="text-[11px] font-mono font-semibold uppercase tracking-[0.16em] mb-4"
-              style={{ color: 'var(--accent)' }}
-            >
-              Direct Contact
+          <div className="md:col-span-4">
+            <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#A39D93] mb-3.5">
+              Social Channels
             </p>
-            <div className="space-y-2.5 mb-6">
-              <a
-                href={`mailto:${CONTACT_INFO.email}`}
-                className="flex items-center gap-2 text-sm transition-colors hover:text-[var(--accent)] break-all"
-                style={{ color: 'var(--text-secondary)' }}
-              >
-                <LuMail className="w-4 h-4 shrink-0" style={{ color: 'var(--accent)' }} />
-                <span>{CONTACT_INFO.email}</span>
-              </a>
-              <p className="flex items-center gap-2 text-sm" style={{ color: 'var(--text-muted)' }}>
-                <LuMapPin className="w-4 h-4 shrink-0" style={{ color: 'var(--accent)' }} />
-                <span>{CONTACT_INFO.location}</span>
-              </p>
-            </div>
-
-            <div className="flex flex-wrap gap-2.5">
+            <div className="flex flex-wrap gap-2">
               {socialLinks.map((social) => {
                 const Icon = social.icon;
                 return (
@@ -119,30 +56,44 @@ export default function Footer() {
                     rel={social.url.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
                     aria-label={social.label}
                     title={social.name}
-                    className="btn-icon w-11 h-11 rounded-2xl flex items-center justify-center"
+                    className="atelier-btn-icon-dark w-10 h-10 rounded-full flex items-center justify-center"
                   >
-                    <Icon className="w-[18px] h-[18px]" />
+                    <Icon className="w-[16px] h-[16px]" />
                   </a>
                 );
               })}
             </div>
           </div>
+
+          <div className="md:col-span-3 md:text-right flex flex-col md:items-end gap-3">
+            <LiveJakartaClock className="text-[#A39D93]" />
+            <p className="text-xs text-[#EDE8DF]/80">{CONTACT_INFO.email}</p>
+            <AtelierButton onClick={() => scrollTo(0)} variant="on-dark-outline" size="sm">
+              <span>Back to top</span>
+              <LuArrowUp className="w-3.5 h-3.5" />
+            </AtelierButton>
+          </div>
         </div>
 
-        {/* Bottom Copyright Bar */}
-        <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs sm:text-sm font-medium" style={{ color: 'var(--text-muted)' }}>
-            © {currentYear} {footerData.copyrightName}. Designed &amp; built with precision.
+        {/* Monumental Edge-to-Edge Architectural Wordmark */}
+        <motion.div
+          initial={{ y: 24, opacity: 0.7 }}
+          whileInView={{ y: 0, opacity: 1 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          className="py-8 sm:py-10 overflow-hidden select-none text-center"
+        >
+          <p className="font-jakarta font-extrabold uppercase leading-[0.88] tracking-[-0.055em] bg-clip-text text-transparent text-[clamp(2.35rem,8.9vw,8rem)] footer-wordmark-gradient">
+            FARHAN RASENDRIYA
           </p>
+        </motion.div>
 
-          <button
-            type="button"
-            onClick={scrollToTop}
-            className="btn-secondary inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold cursor-pointer"
-          >
-            Back to Top
-            <LuArrowUp className="w-3.5 h-3.5" />
-          </button>
+        {/* Copyright Baseline */}
+        <div className="pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#A39D93] border-t border-[#2E2C29]">
+          <span>
+            © {currentYear} {footerData.copyrightName}
+          </span>
+          <span>UI/UX Designer &amp; Front-end Developer · Jakarta, ID</span>
         </div>
       </div>
     </footer>

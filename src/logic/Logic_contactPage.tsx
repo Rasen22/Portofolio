@@ -1,7 +1,7 @@
 // Contact Page Logic — Real Contact Constants & WhatsApp Integration
 'use client';
 
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useRef, useEffect } from 'react';
 import { ContactFormData, ContactFormState } from '@/types/contact';
 
 export const CONTACT_INFO = {
@@ -49,6 +49,15 @@ export const useContactForm = () => {
     error: null,
   });
 
+  const timersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
+
+  useEffect(() => {
+    return () => {
+      timersRef.current.forEach((id) => clearTimeout(id));
+      timersRef.current = [];
+    };
+  }, []);
+
   const handleInputChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
       const { name, value } = e.target;
@@ -76,13 +85,15 @@ export const useContactForm = () => {
       const whatsappUrl = `https://wa.me/${CONTACT_INFO.whatsappNumber}?text=${message}`;
       window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
 
-      setTimeout(() => {
+      const t1 = setTimeout(() => {
         setFormState({ isSubmitting: false, isSuccess: true, error: null });
         setFormData({ fullName: '', email: '', subject: '', message: '' });
-        setTimeout(() => {
+        const t2 = setTimeout(() => {
           setFormState((prev) => ({ ...prev, isSuccess: false }));
         }, 4000);
+        timersRef.current.push(t2);
       }, 400);
+      timersRef.current.push(t1);
     },
     [formData]
   );

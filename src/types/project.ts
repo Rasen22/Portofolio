@@ -8,11 +8,25 @@ export interface ProjectTool {
 export interface ProjectStat {
   value: string;
   label: string;
+  note?: string;
+}
+
+export interface ProjectKeyFeature {
+  title: string;
+  description: string;
+}
+
+export interface ProjectInfoTiles {
+  category?: string;
+  status?: string;
+  leadStack?: string;
+  keyHighlight?: string;
 }
 
 export interface ProjectGalleryImage {
   src: string;
   alt: string;
+  caption?: string;
 }
 
 export interface Project {
@@ -20,14 +34,21 @@ export interface Project {
   title: string;
   category: string;
   shortDescription: string;
+  detailSubtitle?: string;
   fullDescription: string;
   image: string;
+  coverCaption?: string;
   link: string;
   status: 'completed' | 'on-process';
+  workType: 'freelance' | 'internship';
   tools: ProjectTool[];
   stats: ProjectStat[];
+  infoTiles?: ProjectInfoTiles;
+  keyFeatures?: ProjectKeyFeature[];
   gallery: ProjectGalleryImage[];
   websiteLink?: string;
+  prototypeLink?: string;
+  isLive?: boolean;
 }
 
 export interface ProjectData {
@@ -42,4 +63,4 @@ export interface ProjectData {
   projects: Project[];
 }
 
-export type ProjectFilter = 'all' | 'on-process' | 'completed';
+export type ProjectFilter = 'all' | 'internship' | 'freelance';

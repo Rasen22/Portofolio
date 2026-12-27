@@ -130,7 +130,7 @@ export const LogoLoop = React.memo<LogoLoopProps>(
                   'relative flex items-center justify-center',
                   'rounded-full border-2 border-white/20',
                   'bg-white/5 backdrop-blur-sm',
-                  'transition-all duration-400 ease-out',
+                  'transition-all duration-[400ms] ease-out',
                   'group-hover/item:border-[#FF7A30] group-hover/item:bg-[#FF7A30]/15',
                   'group-hover/item:shadow-[0_0_30px_rgba(255,122,48,0.4)]'
                 )}
@@ -159,7 +159,7 @@ export const LogoLoop = React.memo<LogoLoopProps>(
                     loading="lazy"
                     draggable={false}
                     className={cx(
-                      'object-contain transition-all duration-400',
+                      'object-contain transition-all duration-[400ms]',
                       'grayscale brightness-75',
                       'group-hover/item:grayscale-0 group-hover/item:brightness-100'
                     )}

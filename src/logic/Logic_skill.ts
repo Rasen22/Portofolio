@@ -26,17 +26,17 @@ export const skillData = {
       subtitle: 'Frontend frameworks, backend APIs, databases & cloud hosting',
       skills: [
         { name: 'LARAVEL', icon: '/Assets/Icon/laravel.png' },
-        { name: 'PHP', icon: '/Assets/Icon/php.png', lightWell: true },
+        { name: 'PHP', icon: '/Assets/Icon/php.png' },
         { name: 'NEXT.JS', icon: '/Assets/Icon/nextjs_icon_dark (1).png', lightWell: true },
-        { name: 'ASTRO', icon: '/Assets/Icon/astro-icon-dark.png', lightWell: true },
+        { name: 'ASTRO', icon: '/Assets/Icon/astro-icon-dark.png' },
         { name: 'TYPESCRIPT', icon: '/Assets/Icon/typescript.png' },
         { name: 'REACT.JS', icon: '/Assets/Icon/react.png' },
         { name: 'REACT QUERY', icon: '/Assets/Icon/react-query.png' },
         { name: 'TAILWIND CSS', icon: '/Assets/Icon/tailwindcss.png' },
-        { name: 'MYSQL', icon: '/Assets/Icon/mysql-icon-dark.png', lightWell: true },
+        { name: 'MYSQL', icon: '/Assets/Icon/mysql-icon-dark.png' },
         { name: 'POSTGRESQL', icon: '/Assets/Icon/postgresql.png' },
         { name: 'XAMPP', icon: '/Assets/Icon/xampp.png' },
-        { name: 'GITHUB', icon: '/Assets/Icon/github.png', lightWell: true },
+        { name: 'GITHUB', icon: '/Assets/Icon/github.png' },
         { name: 'CPANEL', icon: '/Assets/Icon/cP_orange.png' },
       ],
     },
@@ -84,4 +84,6 @@ export const circleVariants: Variants = {
   }),
 };
 
-export default { skillData, sectionVariants, headerVariants, circleVariants };
+const logicSkill = { skillData, sectionVariants, headerVariants, circleVariants };
+
+export default logicSkill;

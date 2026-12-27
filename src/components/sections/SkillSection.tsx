@@ -1,129 +1,294 @@
 'use client';
 
+import { useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
-import { motion } from 'framer-motion';
-import { skillData, type SkillCategory, type SkillItem } from '@/logic/Logic_skill';
-import { SectionHeader } from '@/components/ui';
+import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
+import { skillData, type SkillItem } from '@/logic/Logic_skill';
+import {
+  EditorialSectionHead,
+  ScrollExpandStage,
+  VelocityMarquee,
+} from '@/components/ui';
 
-function SkillBadge({ skill }: { skill: SkillItem }) {
-  return (
-    <div className="flex flex-col items-center gap-3 mr-5 sm:mr-6 shrink-0 group/skill select-none">
-      <div
-        className="w-[78px] h-[78px] sm:w-[86px] sm:h-[86px] rounded-[22px] flex items-center justify-center transition-all duration-250 ease-out group-hover/skill:-translate-y-2 group-hover/skill:scale-105 group-hover/skill:shadow-glow-accent"
-        style={{
-          background: skill.lightWell ? '#F5EFE6' : 'var(--bg-card)',
-          border: `1.5px solid ${skill.lightWell ? 'rgba(255,255,255,0.3)' : 'var(--border-strong)'}`,
-          boxShadow: 'var(--shadow-elevated)',
-        }}
-      >
-        <div className="relative w-10 h-10 sm:w-11 sm:h-11 transition-transform duration-300 group-hover/skill:scale-110">
-          <Image
-            src={skill.icon}
-            alt={skill.name}
-            fill
-            sizes="44px"
-            className="object-contain"
-          />
-        </div>
-      </div>
-      <span
-        className="text-[11px] font-mono font-semibold tracking-[0.1em] uppercase transition-colors duration-200 group-hover/skill:text-[var(--accent)]"
-        style={{ color: 'var(--text-secondary)' }}
-      >
-        {skill.name}
-      </span>
-    </div>
-  );
-}
+type FilterKey = 'all' | 'web' | 'design';
 
-function SkillMarqueeRow({ category, reverse }: { category: SkillCategory; reverse: boolean }) {
-  // Duplicate items twice (2x2 for smooth seamless -50% translate loop)
-  const items = [...category.skills, ...category.skills, ...category.skills, ...category.skills];
-
-  return (
-    <div className="space-y-6">
-      <div className="text-center px-4">
-        <h3
-          className="font-poppins font-bold text-sm sm:text-base tracking-wide uppercase"
-          style={{ color: 'var(--text-primary)' }}
-        >
-          {category.title}
-        </h3>
-        <p className="text-xs sm:text-sm mt-1" style={{ color: 'var(--text-muted)' }}>
-          {category.subtitle}
-        </p>
-      </div>
-
-      <div className="marquee-wrap marquee-mask overflow-hidden py-4">
-        <div className={reverse ? 'marquee-track-reverse' : 'marquee-track'}>
-          {items.map((skill, idx) => (
-            <SkillBadge key={`${category.title}-${skill.name}-${idx}`} skill={skill} />
-          ))}
-        </div>
-      </div>
-    </div>
-  );
+interface TaggedSkill extends SkillItem {
+  group: 'web' | 'design';
+  groupLabel: string;
 }
 
 export default function SkillSection() {
-  return (
-    <section
-      id="skills"
-      className="relative py-24 sm:py-32 overflow-hidden"
-      style={{ background: 'var(--bg-primary)' }}
-    >
-      {/* Mixed Pattern Layer 3: Technical Diagonal Micro-Hatching */}
-      <div
-        aria-hidden="true"
-        className="pattern-diagonal absolute inset-0 pointer-events-none"
-      />
-      {/* Subtle Dual Ambient Glows */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-10 -translate-y-1/2 w-[360px] h-[360px] rounded-full blur-[130px] opacity-20"
-        style={{ background: 'var(--cobalt)' }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 right-10 -translate-y-1/2 w-[340px] h-[340px] rounded-full blur-[130px] opacity-15"
-        style={{ background: 'var(--accent)' }}
-      />
+  const watermarkRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: watermarkRef,
+    offset: ['start end', 'end start'],
+  });
+  const watermarkX = useTransform(scrollYProgress, [0, 1], ['-8%', '10%']);
 
-      <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
-        <SectionHeader
-          index={skillData.index}
-          eyebrow={skillData.badge}
-          title={skillData.title}
-          highlight={skillData.highlight}
-          subtitle={skillData.subtitle}
-          align="center"
-          className="mb-16"
-        />
+  const [activeFilter, setActiveFilter] = useState<FilterKey>('all');
+  const [inspectedSkill, setInspectedSkill] = useState<TaggedSkill | null>(null);
+
+  const allSkills = useMemo<TaggedSkill[]>(() => {
+    const [webCat, designCat] = skillData.categories;
+    return [
+      ...(webCat?.skills ?? []).map((s) => ({
+        ...s,
+        group: 'web' as const,
+        groupLabel: webCat.title,
+      })),
+      ...(designCat?.skills ?? []).map((s) => ({
+        ...s,
+        group: 'design' as const,
+        groupLabel: designCat.title,
+      })),
+    ];
+  }, []);
+
+  const filteredSkills = useMemo(() => {
+    if (activeFilter === 'all') return allSkills;
+    return allSkills.filter((s) => s.group === activeFilter);
+  }, [activeFilter, allSkills]);
+
+  const webCount = allSkills.filter((s) => s.group === 'web').length;
+  const designCount = allSkills.filter((s) => s.group === 'design').length;
+
+  const tabs: { key: FilterKey; label: string; count: number }[] = [
+    { key: 'all', label: 'All Stack', count: allSkills.length },
+    { key: 'web', label: 'Web Dev', count: webCount },
+    { key: 'design', label: 'Design & Docs', count: designCount },
+  ];
+
+  return (
+    <ScrollExpandStage
+      id="skills"
+      endRadius={0}
+      className="relative z-20 pt-8"
+      innerClassName="pt-24 sm:pt-32 ink-texture bg-ink text-on-ink"
+    >
+      {/* Oversized Scroll-Scrubbed Parallax Ghost Watermark */}
+      <div
+        ref={watermarkRef}
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute top-10 left-0 right-0 overflow-hidden"
+      >
+        <motion.div
+          style={{ x: watermarkX }}
+          className="font-jakarta font-extrabold uppercase tracking-[-0.05em] whitespace-nowrap leading-none text-outline-ghost will-change-transform"
+        >
+          <span className="text-[clamp(5.5rem,15vw,13rem)]">
+            CAPABILITIES · STACK · CRAFT ·
+          </span>
+        </motion.div>
       </div>
 
-      {/* Full-Width Dual Counter-Scrolling Marquee */}
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.05 }}
-        transition={{ duration: 0.7 }}
-        className="relative z-10 space-y-14"
-      >
-        {skillData.categories.map((category, idx) => (
-          <SkillMarqueeRow
-            key={category.title}
-            category={category}
-            reverse={idx % 2 === 1}
-          />
-        ))}
-      </motion.div>
+      {/* NEW 12-Column Interactive Capabilities Matrix */}
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pb-20 sm:pb-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Left Sticky Header + Category Tabs + Live Tool Inspector */}
+          <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-8">
+            <EditorialSectionHead
+              index="02"
+              eyebrow="Capabilities & Stack"
+              title="Tools behind the"
+              italicWord="craft."
+              subtitle="Filter by discipline or hover any tool tile to inspect where it fits in my workflow."
+              onDark
+            />
 
-      <p
-        className="relative z-10 mt-10 text-center text-[11px] font-mono uppercase tracking-[0.18em]"
-        style={{ color: 'var(--text-muted)' }}
+            {/* Interactive Category Tabs */}
+            <div
+              className="flex flex-wrap gap-2"
+              role="group"
+              aria-label="Filter skills by discipline"
+            >
+              {tabs.map((tab) => {
+                const active = activeFilter === tab.key;
+                return (
+                  <button
+                    key={tab.key}
+                    type="button"
+                    onClick={() => {
+                      setActiveFilter(tab.key);
+                      setInspectedSkill(null);
+                    }}
+                    className={`relative px-4 py-2 rounded-full text-xs font-mono font-semibold uppercase tracking-[0.1em] cursor-pointer transition-colors border ${
+                      active
+                        ? 'text-[#111110] border-transparent'
+                        : 'text-[#A39D93] border-[#2E2C29] hover:text-[#EDE8DF]'
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="skills-cat-pill"
+                        transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                        className="absolute inset-0 rounded-full z-0 bg-[#C2A47E]"
+                      />
+                    )}
+                    <span className="relative z-10">
+                      {tab.label} · {String(tab.count).padStart(2, '0')}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Live Tool Inspector Card */}
+            <div className="rounded-[24px] p-6 bg-[#1B1A18] border border-[#2E2C29]">
+              <AnimatePresence mode="wait">
+                {inspectedSkill ? (
+                  <motion.div
+                    key={inspectedSkill.name}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.2 }}
+                    className="flex items-center gap-4"
+                  >
+                    <div
+                      className={`w-14 h-14 rounded-[16px] flex items-center justify-center shrink-0 border border-[#2E2C29] ${
+                        inspectedSkill.lightWell ? 'bg-[#EDE8DF]' : 'bg-[#EDE8DF]/[0.08]'
+                      }`}
+                    >
+                      <div className="relative w-8 h-8">
+                        <Image
+                          src={inspectedSkill.icon}
+                          alt={inspectedSkill.name}
+                          fill
+                          sizes="32px"
+                          loading="eager"
+                          unoptimized
+                          className="object-contain"
+                        />
+                      </div>
+                    </div>
+                    <div className="min-w-0">
+                      <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#C2A47E]">
+                        {inspectedSkill.groupLabel}
+                      </span>
+                      <p className="font-jakarta font-semibold text-xl text-[#EDE8DF] mt-0.5 truncate">
+                        {inspectedSkill.name}
+                      </p>
+                    </div>
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    key="default-inspector"
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#A39D93]">
+                      Active Stack Summary
+                    </span>
+                    <div className="mt-3 flex items-baseline gap-6">
+                      <div>
+                        <span className="font-serif italic text-4xl text-[#EDE8DF]">
+                          {allSkills.length}
+                        </span>
+                        <span className="block font-mono text-[10px] uppercase tracking-[0.12em] text-[#A39D93]">
+                          Total Tools
+                        </span>
+                      </div>
+                      <div>
+                        <span className="font-serif italic text-4xl text-[#C2A47E]">
+                          {webCount}
+                        </span>
+                        <span className="block font-mono text-[10px] uppercase tracking-[0.12em] text-[#A39D93]">
+                          Web &amp; DB
+                        </span>
+                      </div>
+                      <div>
+                        <span className="font-serif italic text-4xl text-[#EDE8DF]">
+                          {designCount}
+                        </span>
+                        <span className="block font-mono text-[10px] uppercase tracking-[0.12em] text-[#A39D93]">
+                          Design &amp; Docs
+                        </span>
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          </div>
+
+          {/* Right Interactive Tool Matrix Grid */}
+          <motion.div
+            layout
+            className="lg:col-span-7 grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3.5"
+          >
+            <AnimatePresence mode="popLayout">
+              {filteredSkills.map((skill) => {
+                const isSelected = inspectedSkill?.name === skill.name;
+                return (
+                  <motion.button
+                    key={`${skill.group}-${skill.name}`}
+                    layout
+                    type="button"
+                    initial={{ opacity: 0, scale: 0.92 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.92 }}
+                    transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                    onMouseEnter={() => setInspectedSkill(skill)}
+                    onClick={() => setInspectedSkill(skill)}
+                    className={`group/tile flex flex-col items-center justify-center gap-3 p-4 rounded-[20px] cursor-pointer transition-all duration-300 ease-out hover:-translate-y-1.5 border ${
+                      isSelected
+                        ? 'bg-[#C2A47E]/[0.16] border-[#C2A47E]/55'
+                        : 'bg-[#1B1A18] border-[#2E2C29]'
+                    }`}
+                  >
+                    <div
+                      className={`w-12 h-12 rounded-[14px] flex items-center justify-center transition-transform duration-300 group-hover/tile:scale-105 border ${
+                        skill.lightWell
+                          ? 'bg-[#EDE8DF] border-[#EDE8DF]/[0.85]'
+                          : 'bg-[#EDE8DF]/[0.06] border-[#2E2C29]'
+                      }`}
+                    >
+                      <div className="relative w-7 h-7">
+                        <Image
+                          src={skill.icon}
+                          alt={skill.name}
+                          fill
+                          sizes="28px"
+                          loading="eager"
+                          unoptimized
+                          className="object-contain"
+                        />
+                      </div>
+                    </div>
+                    <span className="font-mono text-[9.5px] uppercase tracking-[0.1em] text-[#A39D93] group-hover/tile:text-[#EDE8DF] text-center leading-tight">
+                      {skill.name}
+                    </span>
+                  </motion.button>
+                );
+              })}
+            </AnimatePresence>
+          </motion.div>
+        </div>
+      </div>
+
+      {/* Slim Bottom Scroll-Velocity Name Ticker */}
+      <div
+        className="relative z-10 py-4 border-t border-[#2E2C29]"
+        aria-hidden="true"
       >
-        Hover any row to pause &amp; inspect
-      </p>
-    </section>
+        <VelocityMarquee baseVelocity={-1.9}>
+          {allSkills.map((skill) => (
+            <span
+              key={`rim-${skill.name}`}
+              className="inline-flex items-center gap-6 mr-6 font-mono text-[10.5px] uppercase tracking-[0.18em] text-[#A39D93]"
+            >
+              <span>{skill.name}</span>
+              <span
+                className={`w-1.5 h-1.5 rounded-full ${
+                  skill.group === 'web' ? 'bg-[#C2A47E]' : 'bg-[#EDE8DF]/40'
+                }`}
+              />
+            </span>
+          ))}
+        </VelocityMarquee>
+      </div>
+    </ScrollExpandStage>
   );
 }

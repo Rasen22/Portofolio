@@ -95,7 +95,7 @@ export const refreshScrollTrigger = (): void => {
   ScrollTrigger.refresh();
 };
 
-export default {
+const logicScrollytelling = {
   heroCardAnimation,
   aboutCardAnimation,
   defaultScrollTrigger,
@@ -103,3 +103,5 @@ export default {
   cleanupScrollTriggers,
   refreshScrollTrigger,
 };
+
+export default logicScrollytelling;

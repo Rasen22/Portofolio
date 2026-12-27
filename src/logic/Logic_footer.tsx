@@ -40,4 +40,6 @@ export const useFooterLogic = () => {
   };
 };
 
-export default { footerData, socialLinks, footerNavLinks, useFooterLogic };
+const logicFooter = { footerData, socialLinks, footerNavLinks, useFooterLogic };
+
+export default logicFooter;

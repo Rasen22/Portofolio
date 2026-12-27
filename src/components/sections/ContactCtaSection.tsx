@@ -1,119 +1,185 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { LuArrowRight, LuMail, LuZap, LuShieldCheck, LuSparkles, LuGraduationCap } from 'react-icons/lu';
+import { LuArrowUpRight, LuMail, LuCopy, LuCheck, LuMessageSquare } from 'react-icons/lu';
 import { FaWhatsapp } from 'react-icons/fa6';
 import { CONTACT_INFO } from '@/logic/Logic_contactPage';
-
-const trustBadges = [
-  { icon: LuZap, label: 'Reply in 24h' },
-  { icon: LuShieldCheck, label: 'No spam, ever' },
-  { icon: LuSparkles, label: 'Available for Freelance & Full-Time' },
-  { icon: LuGraduationCap, label: 'GPA 3.88 / 4.00' },
-];
+import {
+  AtelierButton,
+  LiveJakartaClock,
+  ScrollExpandStage,
+} from '@/components/ui';
 
 export default function ContactCtaSection() {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(CONTACT_INFO.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // ignore clipboard errors
+    }
+  };
+
   return (
-    <section
+    <ScrollExpandStage
       id="contact-cta"
-      className="relative py-24 sm:py-28 overflow-hidden"
-      style={{ background: 'var(--bg-primary)' }}
+      endRadius={32}
+      className="relative z-30 py-14 sm:py-20 px-4 sm:px-6 lg:px-10"
+      innerClassName="max-w-7xl mx-auto cinema-stage-bg border border-[#2E2C29]"
     >
-      <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.05 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="relative overflow-hidden rounded-[32px] px-6 py-16 sm:px-14 sm:py-20 text-center"
-          style={{
-            background: 'linear-gradient(135deg, #1B3A8C 0%, #0D1635 55%, #070A14 100%)',
-            border: '1px solid rgba(245, 239, 230, 0.16)',
-            boxShadow: '0 30px 80px -20px rgba(27, 58, 140, 0.45)',
-          }}
-        >
-          {/* Mixed Pattern Layer 4: Concentric Studio Arcs */}
-          <div
-            aria-hidden="true"
-            className="pattern-arcs absolute inset-0 pointer-events-none opacity-60"
-            style={{
-              backgroundImage:
-                'repeating-radial-gradient(circle at 50% 100%, transparent 0px, transparent 58px, rgba(245,239,230,0.08) 58px, rgba(245,239,230,0.08) 59.5px)',
-            }}
-          />
-          {/* Electric Orange Spotlight */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[520px] h-[260px] rounded-full blur-[110px] opacity-35"
-            style={{ background: '#FF7A30' }}
-          />
+      {/* NEW Asymmetric 12-Col Studio Invitation + Kickoff Card */}
+      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 p-6 sm:p-12 lg:p-16 items-stretch">
+        {/* Left 7 Cols: Monumental Headline + Direct Channel Ledger Rows */}
+        <div className="lg:col-span-7 flex flex-col justify-between">
+          <div>
+            <div className="inline-flex items-center gap-3 mb-5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#A39D93]">
+              <span className="h-px w-6 bg-[#C2A47E]" />
+              <span>04 · Collaboration</span>
+            </div>
 
-          <div className="relative z-10 max-w-3xl mx-auto">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-6 text-[11px] font-mono font-semibold uppercase tracking-[0.16em] bg-[#FF7A30]/15 text-[#FFB070] border border-[#FF7A30]/40">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#FF7A30] animate-pulse" />
-              04 {'//'} Collaboration
-            </span>
-
-            <h2
-              className="font-poppins font-bold tracking-[-0.04em] leading-[1.06] text-[#F5EFE6]"
-              style={{ fontSize: 'clamp(2.1rem, 5.2vw, 3.85rem)' }}
+            <motion.h2
+              initial={{ y: 16 }}
+              whileInView={{ y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+              className="font-jakarta font-bold tracking-[-0.04em] leading-[1.03] text-[#EDE8DF] text-[clamp(2.2rem,4.6vw,3.85rem)]"
             >
-              Interested in working together?{' '}
-              <span className="text-gradient-accent">Let&apos;s talk.</span>
-            </h2>
+              Ready to build your next{' '}
+              <span className="font-serif italic font-normal text-[#C2A47E] text-[1.12em]">
+                flagship product?
+              </span>
+            </motion.h2>
 
-            <p className="mt-5 text-base sm:text-lg text-[#C6CBDB] leading-relaxed max-w-xl mx-auto">
-              I&apos;m open for freelance web projects, UI/UX partnerships, and full-time roles. Tell me what you&apos;re building and I&apos;ll get back to you promptly.
+            <p className="mt-5 text-[15.5px] sm:text-[17px] text-[#A39D93] leading-[1.7] max-w-[48ch]">
+              Choose the fastest way to reach out — direct WhatsApp chat, email, or a detailed project brief.
+            </p>
+          </div>
+
+          {/* 3 Full-Width Interactive Channel Ledger Rows */}
+          <div className="mt-9 divide-y divide-[#2E2C29] border-t border-b border-[#2E2C29]">
+            <a
+              href={CONTACT_INFO.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center justify-between gap-4 py-4 transition-all duration-300 hover:pl-3"
+            >
+              <div className="flex items-center gap-4 min-w-0">
+                <span className="w-10 h-10 rounded-full flex items-center justify-center bg-[#C2A47E] text-[#111110] shrink-0">
+                  <FaWhatsapp className="w-4 h-4" />
+                </span>
+                <div className="min-w-0">
+                  <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#A39D93]">
+                    WhatsApp Direct
+                  </span>
+                  <span className="block font-jakarta font-medium text-[#EDE8DF] text-base sm:text-lg truncate">
+                    {CONTACT_INFO.whatsappDisplay}
+                  </span>
+                </div>
+              </div>
+              <LuArrowUpRight className="w-5 h-5 text-[#A39D93] transition-all duration-300 group-hover:text-[#C2A47E] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
+            </a>
+
+            <a
+              href={`mailto:${CONTACT_INFO.email}`}
+              className="group flex items-center justify-between gap-4 py-4 transition-all duration-300 hover:pl-3"
+            >
+              <div className="flex items-center gap-4 min-w-0">
+                <span className="w-10 h-10 rounded-full flex items-center justify-center bg-[#1B1A18] border border-[#C2A47E]/45 text-[#C2A47E] shrink-0">
+                  <LuMail className="w-4 h-4" />
+                </span>
+                <div className="min-w-0">
+                  <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#A39D93]">
+                    Email Direct
+                  </span>
+                  <span className="block font-jakarta font-medium text-[#EDE8DF] text-base sm:text-lg truncate">
+                    {CONTACT_INFO.email}
+                  </span>
+                </div>
+              </div>
+              <LuArrowUpRight className="w-5 h-5 text-[#A39D93] transition-all duration-300 group-hover:text-[#C2A47E] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
+            </a>
+
+            <Link
+              href="/contact"
+              className="group flex items-center justify-between gap-4 py-4 transition-all duration-300 hover:pl-3"
+            >
+              <div className="flex items-center gap-4 min-w-0">
+                <span className="w-10 h-10 rounded-full flex items-center justify-center bg-[#EDE8DF]/10 text-[#EDE8DF] shrink-0">
+                  <LuMessageSquare className="w-4 h-4" />
+                </span>
+                <div className="min-w-0">
+                  <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#A39D93]">
+                    Interactive Brief
+                  </span>
+                  <span className="block font-jakarta font-medium text-[#EDE8DF] text-base sm:text-lg">
+                    Open Project Inquiry Form
+                  </span>
+                </div>
+              </div>
+              <LuArrowUpRight className="w-5 h-5 text-[#A39D93] transition-all duration-300 group-hover:text-[#EDE8DF] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
+            </Link>
+          </div>
+        </div>
+
+        {/* Right 5 Cols: Elevated Project Kickoff Studio Card */}
+        <div className="lg:col-span-5 rounded-[26px] p-7 sm:p-8 flex flex-col justify-between bg-[#1B1A18] border border-[#C2A47E]/[0.32]">
+          <div>
+            <div className="flex items-center justify-between gap-3 mb-6">
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full font-mono text-[10px] font-semibold uppercase tracking-[0.14em] bg-[#A9BBA9]/15 text-[#A9BBA9] border border-[#A9BBA9]/35">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#A9BBA9] animate-pulse" />
+                Available Now
+              </span>
+              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#A39D93]">
+                &lt; 24h Reply
+              </span>
+            </div>
+
+            <h3 className="font-jakarta font-semibold text-2xl text-[#EDE8DF] tracking-[-0.025em]">
+              Project Kickoff Studio
+            </h3>
+            <p className="mt-3 text-[14.5px] leading-[1.7] text-[#A39D93]">
+              Based in Jakarta Selatan, working comfortably with startups, agencies, and product teams across Indonesia and globally.
             </p>
 
-            {/* Primary CTA Buttons */}
-            <div className="mt-9 flex flex-wrap justify-center gap-3.5">
-              <a
-                href={CONTACT_INFO.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-sm font-bold"
-              >
-                <FaWhatsapp className="w-4 h-4" />
-                Chat on WhatsApp
-              </a>
-
-              <a
-                href={`mailto:${CONTACT_INFO.email}`}
-                className="btn-banner-light inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-sm font-bold"
-              >
-                <LuMail className="w-4 h-4" />
-                Send Email
-              </a>
-
-              <Link
-                href="/contact"
-                className="btn-banner-outline inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-sm font-bold"
-              >
-                Open Contact Form
-                <LuArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-
-            {/* Trust Pills (Desain B/C/D Signature) */}
-            <div className="mt-10 pt-8 border-t border-white/10 flex flex-wrap justify-center gap-2.5">
-              {trustBadges.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <span
-                    key={item.label}
-                    className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium text-[#E6E8F2] bg-white/[0.06] border border-white/15 backdrop-blur-sm"
-                  >
-                    <Icon className="w-3.5 h-3.5 text-[#FF7A30]" />
-                    {item.label}
-                  </span>
-                );
-              })}
+            <div className="mt-6 pt-5 space-y-2 border-t border-[#2E2C29]">
+              <LiveJakartaClock className="text-[#EDE8DF] block" />
+              <p className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#A39D93]">
+                Freelance · Contract · Full-Time
+              </p>
             </div>
           </div>
-        </motion.div>
+
+          <div className="mt-8 flex flex-col gap-3">
+            <AtelierButton href="/contact" variant="on-dark" size="lg" className="w-full">
+              <span>Start a Project</span>
+              <LuArrowUpRight className="w-4 h-4" />
+            </AtelierButton>
+
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              className="atelier-btn-icon-dark w-full py-3 px-5 rounded-full inline-flex items-center justify-center gap-2 text-xs font-mono uppercase tracking-[0.12em] cursor-pointer"
+            >
+              {copied ? (
+                <>
+                  <LuCheck className="w-4 h-4 text-[#A9BBA9]" />
+                  <span>Email Copied!</span>
+                </>
+              ) : (
+                <>
+                  <LuCopy className="w-4 h-4" />
+                  <span>Copy Email Address</span>
+                </>
+              )}
+            </button>
+          </div>
+        </div>
       </div>
-    </section>
+    </ScrollExpandStage>
   );
 }

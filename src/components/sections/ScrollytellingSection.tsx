@@ -101,34 +101,29 @@ export default function ScrollytellingSection() {
                     <a
                       href="/Assets/CV Farhan Rasendriya.pdf"
                       download="CV Farhan Rasendriya.pdf"
-                      style={{ textDecoration: 'none' }}
+                      style={{ ...heroInlineStyles.btnDownload, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
+                      onMouseEnter={(e) => {
+                        e.currentTarget.style.backgroundColor = '#ff8c4a';
+                      }}
+                      onMouseLeave={(e) => {
+                        e.currentTarget.style.backgroundColor = '#FF7A30';
+                      }}
                     >
-                      <button
-                        style={heroInlineStyles.btnDownload}
-                        onMouseEnter={(e) => {
-                          e.currentTarget.style.backgroundColor = '#ff8c4a';
-                        }}
-                        onMouseLeave={(e) => {
-                          e.currentTarget.style.backgroundColor = '#FF7A30';
-                        }}
-                      >
-                        {heroData.buttons.download}
-                      </button>
+                      {heroData.buttons.download}
                     </a>
-                    <Link href="/contact" style={{ textDecoration: 'none' }}>
-                      <button
-                        style={heroInlineStyles.btnContact}
-                        onMouseEnter={(e) => {
-                          e.currentTarget.style.borderColor = '#FF7A30';
-                          e.currentTarget.style.color = '#FF7A30';
-                        }}
-                        onMouseLeave={(e) => {
-                          e.currentTarget.style.borderColor = '#444';
-                          e.currentTarget.style.color = '#E9E3DF';
-                        }}
-                      >
-                        {heroData.buttons.contact}
-                      </button>
+                    <Link
+                      href="/contact"
+                      style={{ ...heroInlineStyles.btnContact, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
+                      onMouseEnter={(e) => {
+                        e.currentTarget.style.borderColor = '#FF7A30';
+                        e.currentTarget.style.color = '#FF7A30';
+                      }}
+                      onMouseLeave={(e) => {
+                        e.currentTarget.style.borderColor = '#444';
+                        e.currentTarget.style.color = '#E9E3DF';
+                      }}
+                    >
+                      {heroData.buttons.contact}
                     </Link>
                   </motion.div>
 
@@ -168,6 +163,7 @@ export default function ScrollytellingSection() {
                         src="/Assets/Profile/Profile1.jpg"
                         alt="Farhan Rasendriya"
                         fill
+                        sizes="(max-width: 768px) 100vw, 400px"
                         style={heroInlineStyles.photoImage}
                         priority
                       />
@@ -208,6 +204,7 @@ export default function ScrollytellingSection() {
                       src={aboutMeData.image}
                       alt="Profile"
                       fill
+                      sizes="(max-width: 768px) 100vw, 400px"
                       style={{
                         ...aboutMeStyles.image,
                         ...(isImageHovered ? aboutMeStyles.imageHover : {}),

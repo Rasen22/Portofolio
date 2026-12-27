@@ -5,7 +5,7 @@ import { useState } from 'react';
 
 interface SliderArrowProps {
   direction: 'left' | 'right';
-  onClick: () => void;
+  onClick?: () => void;
   size?: number;
   color?: string;
 }
@@ -25,6 +25,7 @@ export const SliderArrow = ({
   
   return (
     <motion.button
+      type="button"
       onClick={onClick}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
@@ -192,7 +193,7 @@ export const SliderArrow = ({
 // Slider Dot Component with Elegant Animations
 interface SliderDotProps {
   active: boolean;
-  onClick: () => void;
+  onClick?: () => void;
   color?: string;
 }
 
@@ -201,6 +202,7 @@ export const SliderDot = ({ active, onClick, color = '#FF7A30' }: SliderDotProps
   
   return (
     <motion.button
+      type="button"
       onClick={onClick}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
@@ -271,9 +273,9 @@ export const SliderDot = ({ active, onClick, color = '#FF7A30' }: SliderDotProps
 interface SliderNavigationProps {
   currentSlide: number;
   totalSlides: number;
-  onPrev: () => void;
-  onNext: () => void;
-  onDotClick: (index: number) => void;
+  onPrev?: () => void;
+  onNext?: () => void;
+  onDotClick?: (index: number) => void;
 }
 
 export const SliderNavigation = ({
@@ -317,7 +319,7 @@ export const SliderNavigation = ({
           <SliderDot
             key={index}
             active={index === currentSlide}
-            onClick={() => onDotClick(index)}
+            onClick={() => onDotClick?.(index)}
           />
         ))}
       </motion.div>

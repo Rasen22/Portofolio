@@ -7,6 +7,7 @@ import { LuSun, LuMoon, LuArrowUpRight, LuMenu, LuX, LuChevronDown } from 'react
 import { projectData } from '@/logic/Logic_project';
 import { navLinks, useNavbarLogic } from '@/logic/Logic_navbar';
 import { useTheme } from '@/components/ui/ThemeProvider';
+import { AtelierButton } from '@/components/ui/InteractivePrimitives';
 
 export default function Navbar() {
   const {
@@ -23,32 +24,19 @@ export default function Navbar() {
   const { theme, toggleTheme, mounted } = useTheme();
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-[70] flex justify-center px-4 pt-3.5 sm:pt-4 pointer-events-none">
-      <motion.nav
+    <header className="fixed top-0 left-0 right-0 z-[70] flex justify-center px-4 pt-4 pointer-events-none">
+      <nav
         aria-label="Main navigation"
-        initial={{ y: -12, opacity: 1 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-        className={`pointer-events-auto relative flex items-center justify-between gap-2 sm:gap-4 px-2.5 sm:px-3 py-2 rounded-full transition-all duration-300 w-full max-w-[1040px] md:w-auto ${
-          isScrolled ? 'shadow-studio' : ''
-        }`}
-        style={{
-          background: 'var(--bg-glass)',
-          backdropFilter: 'blur(20px)',
-          WebkitBackdropFilter: 'blur(20px)',
-          border: `1px solid ${isScrolled ? 'var(--border-strong)' : 'var(--border-subtle)'}`,
-        }}
+        className={`pointer-events-auto relative flex items-center justify-between gap-2 sm:gap-3 px-2 py-2 rounded-full transition-all duration-300 w-full max-w-[960px] md:w-auto bg-nav backdrop-blur-[18px] border ${isScrolled ? 'shadow-gallery border-line-strong' : 'border-line'
+          }`}
       >
-        {/* Mobile Current Page Label (FR Farhan brand removed) */}
-        <span
-          className="md:hidden pl-3 text-xs font-mono font-bold uppercase tracking-[0.14em] whitespace-nowrap"
-          style={{ color: 'var(--text-primary)' }}
-        >
+        {/* Mobile Active Route Label (zero logo/brand left of Home) */}
+        <span className="md:hidden pl-3.5 text-[11px] font-mono uppercase tracking-[0.16em] whitespace-nowrap text-primary">
           {navLinks.find((link) => isActive(link.href))?.name ?? 'Menu'}
         </span>
 
-        {/* Desktop Nav Links */}
-        <ul className="hidden md:flex items-center gap-1 list-none m-0 p-0">
+        {/* Desktop Nav Links — starts directly with Home */}
+        <ul className="hidden md:flex items-center gap-0.5 list-none m-0 p-0">
           {navLinks.map((link) => {
             const active = isActive(link.href);
             return (
@@ -61,117 +49,80 @@ export default function Navbar() {
               >
                 <Link
                   href={link.href}
-                  className={`relative flex items-center gap-1 px-4 py-2 rounded-full text-[13px] font-semibold tracking-[0.01em] whitespace-nowrap ${
-                    active ? 'transition-transform duration-200 hover:-translate-y-0.5' : 'nav-link-item'
-                  }`}
-                  style={active ? { color: '#070A14' } : undefined}
+                  className={`relative flex items-center gap-1 px-4 py-2 rounded-full text-[13px] font-medium tracking-[-0.005em] whitespace-nowrap ${active ? 'transition-transform duration-200 hover:-translate-y-0.5 text-background' : 'nav-editorial-link'
+                    }`}
                 >
                   {active && (
                     <motion.span
-                      layoutId="active-nav-pill"
-                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                      className="absolute inset-0 rounded-full -z-10"
-                      style={{ background: 'var(--accent)' }}
+                      layoutId="atelier-active-nav"
+                      transition={{ type: 'spring', stiffness: 420, damping: 36 }}
+                      className="absolute inset-0 rounded-full z-0 bg-primary"
                     />
                   )}
                   <span className="relative z-10 flex items-center gap-1">
                     {link.name}
                     {link.hasDropdown && (
                       <LuChevronDown
-                        className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                          isProjectDropdownOpen ? 'rotate-180' : ''
-                        }`}
+                        className={`w-3.5 h-3.5 opacity-70 transition-transform duration-200 ${isProjectDropdownOpen ? 'rotate-180' : ''
+                          }`}
                       />
                     )}
                   </span>
                 </Link>
 
-                {/* Recent Projects Mega-Dropdown */}
+                {/* Editorial Works Preview Dropdown */}
                 {link.hasDropdown && (
                   <AnimatePresence>
                     {isProjectDropdownOpen && (
                       <motion.div
-                        initial={{ opacity: 0, y: 12, scale: 0.97 }}
+                        initial={{ opacity: 0, y: 10, scale: 0.98 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: 8, scale: 0.97 }}
-                        transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                        className="absolute left-1/2 -translate-x-1/2 top-[calc(100%+14px)] w-[540px] rounded-2xl p-4 shadow-studio z-50"
-                        style={{
-                          background: 'var(--bg-card-solid)',
-                          border: '1px solid var(--border-strong)',
-                        }}
+                        exit={{ opacity: 0, y: 6, scale: 0.98 }}
+                        transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                        className="absolute left-1/2 -translate-x-1/2 top-[calc(100%+14px)] w-[540px] rounded-[24px] p-5 shadow-gallery-hover z-50 bg-surface border border-line-strong"
                       >
-                        <div
-                          className="flex items-center justify-between pb-3 mb-3"
-                          style={{ borderBottom: '1px solid var(--border-subtle)' }}
-                        >
+                        <div className="flex items-end justify-between pb-3.5 mb-3.5 hairline-b">
                           <div>
-                            <p
-                              className="text-[11px] font-mono font-semibold uppercase tracking-[0.14em]"
-                              style={{ color: 'var(--accent)' }}
-                            >
-                              Portfolio Preview
+                            <p className="text-[10.5px] font-mono uppercase tracking-[0.16em] text-muted">
+                              Index Preview
                             </p>
-                            <h4
-                              className="text-sm font-poppins font-bold"
-                              style={{ color: 'var(--text-primary)' }}
-                            >
-                              Recent Projects
+                            <h4 className="text-lg font-jakarta font-semibold tracking-[-0.02em] text-primary">
+                              Selected <span className="font-serif italic font-normal text-xl">Works</span>
                             </h4>
                           </div>
-                          <Link
-                            href="/project"
-                            className="btn-secondary inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full"
-                          >
-                            View All
+                          <AtelierButton href="/project" variant="outline" size="sm">
+                            <span>All Works</span>
                             <LuArrowUpRight className="w-3.5 h-3.5" />
-                          </Link>
+                          </AtelierButton>
                         </div>
 
                         <div className="grid grid-cols-2 gap-2.5">
-                          {projectData.projects.slice(0, 4).map((project) => (
+                          {projectData.projects.slice(0, 4).map((project, idx) => (
                             <Link
                               key={project.id}
                               href={`/project/${project.id}`}
-                              className="group/item card-popup flex items-center gap-3 p-2 rounded-xl border border-transparent"
-                              style={{ background: 'var(--bg-card)' }}
+                              data-cursor="VIEW ↗"
+                              className="group/item atelier-card flex items-center gap-3 p-2.5 !rounded-[16px]"
                             >
-                              <div className="relative w-16 h-12 rounded-lg overflow-hidden shrink-0 border border-[var(--border-subtle)]">
+                              <div className="relative w-16 h-12 rounded-lg overflow-hidden shrink-0 border border-line">
                                 <Image
                                   src={project.image}
                                   alt={project.title}
                                   fill
-                                  className="object-cover object-left-top transition-transform duration-500 group-hover/item:scale-110"
+                                  sizes="280px"
+                                  className="object-cover object-left-top transition-transform duration-500 group-hover/item:scale-105"
                                 />
                               </div>
                               <div className="min-w-0 flex-1">
                                 <span
-                                  className="inline-block text-[9px] font-mono font-bold uppercase tracking-wider px-1.5 py-0.5 rounded mb-1"
-                                  style={{
-                                    background:
-                                      project.status === 'completed'
-                                        ? 'var(--emerald-soft)'
-                                        : 'var(--accent-soft)',
-                                    color:
-                                      project.status === 'completed'
-                                        ? 'var(--emerald)'
-                                        : 'var(--accent)',
-                                  }}
+                                  className={`block text-[9.5px] font-mono uppercase tracking-[0.12em] mb-0.5 ${project.status === 'completed' ? 'text-emerald' : 'text-accent'
+                                    }`}
                                 >
-                                  {project.status === 'completed' ? 'DONE' : 'IN PROGRESS'}
+                                  0{idx + 1} · {project.status === 'completed' ? 'Completed' : 'In Progress'}
                                 </span>
-                                <h5
-                                  className="text-xs font-bold truncate group-hover/item:text-[var(--accent)] transition-colors"
-                                  style={{ color: 'var(--text-primary)' }}
-                                >
+                                <h5 className="text-[12.5px] font-semibold truncate transition-colors text-primary group-hover/item:text-[var(--accent)]">
                                   {project.title}
                                 </h5>
-                                <p
-                                  className="text-[10px] truncate"
-                                  style={{ color: 'var(--text-muted)' }}
-                                >
-                                  {project.category}
-                                </p>
                               </div>
                             </Link>
                           ))}
@@ -185,88 +136,81 @@ export default function Navbar() {
           })}
         </ul>
 
-        {/* Right Controls: Theme Toggle + CTA + Mobile Hamburger */}
+        {/* Subtle Architectural Separator */}
+        <span
+          aria-hidden="true"
+          className="hidden md:block w-px h-5 mx-1 bg-line"
+        />
+
+        {/* Right Controls */}
         <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={toggleTheme}
-            aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-            title={theme === 'dark' ? 'Light Warm Paper Mode' : 'Dark Midnight Studio Mode'}
-            className="btn-icon w-9 h-9 rounded-full flex items-center justify-center cursor-pointer"
+            aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
+            title={theme === 'light' ? 'Matte Obsidian Dark Mode' : 'Warm Alabaster Light Mode'}
+            className="atelier-btn-icon w-9 h-9 rounded-full flex items-center justify-center cursor-pointer"
           >
             {mounted ? (
-              <motion.span
-                key={theme}
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.2 }}
-              >
-                {theme === 'dark' ? (
-                  <LuSun className="w-4 h-4" />
-                ) : (
-                  <LuMoon className="w-4 h-4" />
-                )}
-              </motion.span>
+              theme === 'light' ? (
+                <LuMoon className="w-4 h-4" />
+              ) : (
+                <LuSun className="w-4 h-4" />
+              )
             ) : (
-              <LuSun className="w-4 h-4" />
+              <LuMoon className="w-4 h-4" />
             )}
           </button>
 
-          <Link
+          <AtelierButton
             href="/contact"
-            className="btn-nav-cta hidden lg:inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold tracking-wide"
+            variant="accent"
+            size="sm"
+            className="hidden lg:inline-flex"
           >
-            Let&apos;s Talk
+            <span>Let&apos;s Talk</span>
             <LuArrowUpRight className="w-3.5 h-3.5" />
-          </Link>
+          </AtelierButton>
 
           <button
             type="button"
             onClick={() => setIsMenuOpen((prev) => !prev)}
-            aria-label="Toggle navigation menu"
-            aria-expanded={isMenuOpen}
-            className="md:hidden w-9 h-9 rounded-full flex items-center justify-center cursor-pointer btn-icon"
-            style={
-              isMenuOpen
-                ? { backgroundColor: 'var(--accent)', color: '#070A14', borderColor: 'var(--accent)' }
-                : undefined
-            }
+            aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            className="md:hidden atelier-btn-icon w-9 h-9 rounded-full flex items-center justify-center cursor-pointer"
           >
             {isMenuOpen ? <LuX className="w-4 h-4" /> : <LuMenu className="w-4 h-4" />}
           </button>
         </div>
-      </motion.nav>
+      </nav>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Navigation Drawer */}
       <AnimatePresence>
         {isMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -14, scale: 0.96 }}
+            initial={{ opacity: 0, y: -10, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -10, scale: 0.96 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="md:hidden pointer-events-auto fixed top-[74px] left-4 right-4 rounded-2xl p-3 shadow-studio z-[69]"
-            style={{
-              background: 'var(--bg-card-solid)',
-              border: '1px solid var(--border-strong)',
-            }}
+            exit={{ opacity: 0, y: -8, scale: 0.98 }}
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            className="md:hidden pointer-events-auto fixed top-[74px] left-4 right-4 rounded-[24px] p-3 shadow-gallery-hover z-[69] bg-surface border border-line-strong"
           >
-            <div className="flex flex-col gap-1">
-              {navLinks.map((link) => {
+            <div className="flex flex-col divide-y divide-line">
+              {navLinks.map((link, idx) => {
                 const active = isActive(link.href);
                 return (
                   <Link
                     key={link.name}
                     href={link.href}
                     onClick={() => setIsMenuOpen(false)}
-                    className="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold transition-colors"
-                    style={{
-                      background: active ? 'var(--accent)' : 'transparent',
-                      color: active ? '#070A14' : 'var(--text-primary)',
-                    }}
+                    className={`flex items-center justify-between px-4 py-3.5 text-[15px] font-medium transition-colors ${active ? 'text-accent' : 'text-primary'
+                      }`}
                   >
-                    <span>{link.name}</span>
-                    <LuArrowUpRight className="w-4 h-4 opacity-70" />
+                    <span className="flex items-center gap-3">
+                      <span className="font-mono text-[11px] text-muted">
+                        0{idx + 1}
+                      </span>
+                      <span className={active ? 'font-serif italic text-xl' : ''}>{link.name}</span>
+                    </span>
+                    <LuArrowUpRight className="w-4 h-4 opacity-60" />
                   </Link>
                 );
               })}
