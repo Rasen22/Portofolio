@@ -36,7 +36,7 @@ export const timelineData: EnrichedTimelineData = {
       date: 'MAY 2025',
       month: 'MAY',
       year: '2025',
-      title: 'UF | Software Programming Club',
+      title: 'UF | Scientific Paper Competition',
       organization: 'Universitas Nasional — SPC',
       description:
         'Active core member collaborating on competitive programming, modern web engineering workshops, and open-source software initiatives with fellow developers.',
