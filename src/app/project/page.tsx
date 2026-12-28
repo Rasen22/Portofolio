@@ -67,25 +67,22 @@ function ProjectArchiveCard({
             </span>
             <div className="flex items-center gap-1.5 shrink-0">
               <span
-                className={`px-2.5 py-0.5 rounded-full font-semibold ${
-                  project.workType === 'internship'
+                className={`px-2.5 py-0.5 rounded-full font-semibold ${project.workType === 'internship'
                     ? 'badge-cobalt'
                     : 'badge-accent'
-                }`}
+                  }`}
               >
                 {project.workType === 'internship' ? 'Internship' : 'Freelance'}
               </span>
               <span
-                className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-semibold ${
-                  project.status === 'completed'
+                className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-semibold ${project.status === 'completed'
                     ? 'badge-emerald'
                     : 'badge-neutral'
-                }`}
+                  }`}
               >
                 <span
-                  className={`w-1.5 h-1.5 rounded-full ${
-                    project.status === 'completed' ? 'bg-emerald' : 'bg-accent'
-                  }`}
+                  className={`w-1.5 h-1.5 rounded-full ${project.status === 'completed' ? 'bg-emerald' : 'bg-accent'
+                    }`}
                 />
                 {project.status === 'completed' ? 'Completed' : 'In Progress'}
               </span>
@@ -169,25 +166,22 @@ function ProjectArchiveRow({
               {String(index + 1).padStart(2, '0')} · {project.category}
             </span>
             <span
-              className={`px-2.5 py-0.5 rounded-full font-semibold ${
-                project.workType === 'internship'
+              className={`px-2.5 py-0.5 rounded-full font-semibold ${project.workType === 'internship'
                   ? 'badge-cobalt'
                   : 'badge-accent'
-              }`}
+                }`}
             >
               {project.workType === 'internship' ? 'Internship' : 'Freelance'}
             </span>
             <span
-              className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-semibold ${
-                project.status === 'completed'
+              className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-semibold ${project.status === 'completed'
                   ? 'badge-emerald'
                   : 'badge-neutral'
-              }`}
+                }`}
             >
               <span
-                className={`w-1.5 h-1.5 rounded-full ${
-                  project.status === 'completed' ? 'bg-emerald' : 'bg-accent'
-                }`}
+                className={`w-1.5 h-1.5 rounded-full ${project.status === 'completed' ? 'bg-emerald' : 'bg-accent'
+                  }`}
               />
               {project.status === 'completed' ? 'Completed' : 'In Progress'}
             </span>
@@ -268,11 +262,11 @@ export default function ProjectPage() {
               prefersReduced
                 ? undefined
                 : {
-                    scale: bannerScale,
-                    opacity: bannerOpacity,
-                    y: bannerY,
-                    borderRadius: bannerRadius,
-                  }
+                  scale: bannerScale,
+                  opacity: bannerOpacity,
+                  y: bannerY,
+                  borderRadius: bannerRadius,
+                }
             }
             className="cinema-stage-bg pt-28 sm:pt-32 pb-16 sm:pb-20 px-5 sm:px-8 lg:px-12 text-[#EDE8DF] origin-top overflow-hidden will-change-transform"
           >
@@ -330,11 +324,10 @@ export default function ProjectPage() {
                         key={opt.value}
                         type="button"
                         onClick={() => setActiveFilter(opt.value)}
-                        className={`relative px-4 py-2 rounded-full text-xs font-mono font-semibold uppercase tracking-[0.1em] cursor-pointer transition-colors border ${
-                          active
+                        className={`relative px-4 py-2 rounded-full text-xs font-mono font-semibold uppercase tracking-[0.1em] cursor-pointer transition-colors border ${active
                             ? 'text-[#111110] border-transparent'
                             : 'text-[#EDE8DF] border-[#2E2C29] hover:border-[#C2A47E]'
-                        }`}
+                          }`}
                       >
                         {active && (
                           <motion.span
@@ -356,11 +349,10 @@ export default function ProjectPage() {
                   <button
                     type="button"
                     onClick={() => setViewMode('grid')}
-                    className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold uppercase tracking-[0.1em] cursor-pointer transition-colors ${
-                      viewMode === 'grid'
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold uppercase tracking-[0.1em] cursor-pointer transition-colors ${viewMode === 'grid'
                         ? 'bg-[#C2A47E] text-[#111110]'
                         : 'bg-transparent text-[#A39D93] hover:text-[#EDE8DF]'
-                    }`}
+                      }`}
                   >
                     <LuLayoutGrid className="w-3.5 h-3.5" />
                     Grid
@@ -368,11 +360,10 @@ export default function ProjectPage() {
                   <button
                     type="button"
                     onClick={() => setViewMode('list')}
-                    className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold uppercase tracking-[0.1em] cursor-pointer transition-colors ${
-                      viewMode === 'list'
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold uppercase tracking-[0.1em] cursor-pointer transition-colors ${viewMode === 'list'
                         ? 'bg-[#C2A47E] text-[#111110]'
                         : 'bg-transparent text-[#A39D93] hover:text-[#EDE8DF]'
-                    }`}
+                      }`}
                   >
                     <LuList className="w-3.5 h-3.5" />
                     List

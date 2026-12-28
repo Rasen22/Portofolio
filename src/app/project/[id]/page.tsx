@@ -79,8 +79,8 @@ function ProjectDetailContent({
                 </span>
                 <span
                   className={`px-3 py-1 rounded-full ${project.status === 'completed'
-                      ? 'bg-[#A9BBA9]/[0.18] text-[#C7D8C7]'
-                      : 'bg-[#C2A47E]/20 text-[#E7D2B5]'
+                    ? 'bg-[#A9BBA9]/[0.18] text-[#C7D8C7]'
+                    : 'bg-[#C2A47E]/20 text-[#E7D2B5]'
                     }`}
                 >
                   {project.status === 'completed' ? 'Completed' : 'In Progress'}
@@ -213,10 +213,10 @@ function ProjectDetailContent({
                 <div
                   key={st.label}
                   className={`rounded-[24px] p-6 sm:p-7 flex items-center justify-between gap-4 ${idx === 0
-                      ? 'bg-accent text-accent-fg'
-                      : idx === 1
-                        ? 'atelier-card !rounded-[24px] text-primary'
-                        : 'bg-ink text-[#EDE8DF] border border-[#2E2C29]'
+                    ? 'bg-accent text-accent-fg'
+                    : idx === 1
+                      ? 'atelier-card !rounded-[24px] text-primary'
+                      : 'bg-ink text-[#EDE8DF] border border-[#2E2C29]'
                     }`}
                 >
                   <div>
