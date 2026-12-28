@@ -144,7 +144,7 @@ export const projectData = {
         'Figma UI/UX for a CMS-based learning platform that brings assignments, exams, and grading into one place for teachers and students.',
       fullDescription:
         'Amertarva Digital: a learning platform designed in Figma for both web and mobile, built around the daily routines of teachers and students. The challenge was to bring assignments, exams, and grading into a single, easy-to-follow experience, so teachers can manage coursework in one place and students always know what to do next.\n\nThe design covers the home page and landing page, role-based home screens for teachers and students, a complete exam flow, and result views for scores and grading. Supporting visual assets were produced in Canva to keep the interface consistent across pages.',
-      image: '/Assets/Project/amertarva.project1.svg',
+      image: '/Assets/Project/amertarva(Homepage).PNG',
       coverCaption: 'FIG. 01 — LEARNING PLATFORM OVERVIEW',
       link: '/project/7',
       status: 'completed' as const,
@@ -184,15 +184,60 @@ export const projectData = {
       ],
       gallery: [
         {
-          src: '/Assets/Project/amertarva.project1.svg',
-          alt: 'Amertarva Learning Platform — Web & Mobile Overview',
-          caption: 'Web & Mobile CMS Learning Platform Overview',
+          src: '/Assets/Project/amertarva(Homepage).PNG',
+          alt: 'Amertarva Learning Platform — Dashboard Overview',
+          caption: 'Dashboard Overview — Teacher & Student Home',
+        },
+        {
+          src: '/Assets/Project/amertarva(login page).PNG',
+          alt: 'Amertarva Learning Platform — Login Page',
+          caption: 'Role-Based Login Screen',
+        },
+        {
+          src: '/Assets/Project/amertarva(Kelola kelas).PNG',
+          alt: 'Amertarva Learning Platform — Class Management',
+          caption: 'Class Management & Google Sheets Sync',
+        },
+        {
+          src: '/Assets/Project/amertarva(tugas).PNG',
+          alt: 'Amertarva Learning Platform — Assignments',
+          caption: 'Assignment Management Board',
+        },
+        {
+          src: '/Assets/Project/amertarva(tugas 2).PNG',
+          alt: 'Amertarva Learning Platform — Assignment Detail',
+          caption: 'Assignment Detail & Submission View',
+        },
+        {
+          src: '/Assets/Project/amertarva(penilaian).PNG',
+          alt: 'Amertarva Learning Platform — Grading Panel',
+          caption: 'Teacher Grading & Feedback Panel',
+        },
+        {
+          src: '/Assets/Project/amertarva(meeting).PNG',
+          alt: 'Amertarva Learning Platform — Meeting Schedule',
+          caption: 'Meeting & Class Schedule Overview',
+        },
+        {
+          src: '/Assets/Project/amertarva(meeting2).PNG',
+          alt: 'Amertarva Learning Platform — Meeting Details',
+          caption: 'Meeting Room & Session Details',
+        },
+        {
+          src: '/Assets/Project/amertarva(Ai chatbot).PNG',
+          alt: 'Amertarva Learning Platform — AI Chatbot',
+          caption: 'Integrated AI Learning Assistant Chatbot',
+        },
+        {
+          src: '/Assets/Project/amertarva(Ai setting).PNG',
+          alt: 'Amertarva Learning Platform — AI Settings',
+          caption: 'AI Companion Model & Preferences Settings',
         },
       ],
     },
     {
       id: '8',
-      title: 'Room Booking Website',
+      title: 'Meetly — Room Booking Website',
       category: 'WEB DESIGN & DEVELOPMENT',
       accentTone: 'orange',
       shortDescription:
@@ -201,7 +246,7 @@ export const projectData = {
         'Designed in Figma and shipped live with WordPress and Elementor, a booking experience that takes visitors from browsing rooms to reserving with a redeem code.',
       fullDescription:
         'Phitagoras Global Duta: a room booking website taken from first sketch to live launch. The design in Figma follows how visitors choose a space: browse the available rooms, check capacity, explore the details of each room, then book, with a contact page for direct questions.\n\nThe booking flow ends with a redeem code or token that confirms the reservation. After approval, the designs were implemented as a live site with WordPress and Elementor, using Canva for visual assets. Landing pages were also optimized for SEO to support Google Ads performance.',
-      image: '/Assets/Project/phitagoras.project1.svg',
+      image: '/Assets/Project/meetly(homepage).PNG',
       coverCaption: 'FIG. 01 — BOOKING WEBSITE OVERVIEW',
       link: '/project/8',
       status: 'completed' as const,
@@ -222,7 +267,7 @@ export const projectData = {
       },
       stats: [
         { value: '3', label: 'MONTHS DURATION' },
-        { value: '6+', label: 'DESIGNED PAGES', note: 'Room listings, detail pages, booking & contact' },
+        { value: '7+', label: 'DESIGNED PAGES', note: 'Homepage, rooms, detail, about, contact & blog' },
         { value: '4+', label: 'SEO LANDING PAGES OPTIMIZED', note: 'Structured to support Google Ads' },
       ],
       keyFeatures: [
@@ -249,9 +294,39 @@ export const projectData = {
       ],
       gallery: [
         {
-          src: '/Assets/Project/phitagoras.project1.svg',
-          alt: 'PT Phitagoras Global Duta — Room Booking Website Overview',
-          caption: 'Room Listings, Capacity & Redeem-Code Booking Overview',
+          src: '/Assets/Project/meetly(homepage).PNG',
+          alt: 'Meetly Space — Homepage Overview',
+          caption: 'Meetly Space Homepage — Hero & Workspace Overview',
+        },
+        {
+          src: '/Assets/Project/meetly(service).PNG',
+          alt: 'Meetly Space — Room Listings & Services',
+          caption: 'Room Listings & Workspace Services Catalog',
+        },
+        {
+          src: '/Assets/Project/meetly(detail_room).PNG',
+          alt: 'Meetly Space — Room Detail Page',
+          caption: 'Room Detail Page & Reservation Flow',
+        },
+        {
+          src: '/Assets/Project/meetly(about page).PNG',
+          alt: 'Meetly Space — About Page',
+          caption: 'About Meetly Space — Brand Story & Values',
+        },
+        {
+          src: '/Assets/Project/meetly(contact us).PNG',
+          alt: 'Meetly Space — Contact Us Page',
+          caption: 'Contact Page & Direct Inquiry Form',
+        },
+        {
+          src: '/Assets/Project/meet(artikel).PNG',
+          alt: 'Meetly Space — SEO Article Detail',
+          caption: 'SEO Content & Blog Article Layout',
+        },
+        {
+          src: '/Assets/Project/meet(artikel1).PNG',
+          alt: 'Meetly Space — SEO Blog Listing',
+          caption: 'SEO Blog Index & Google Ads Landing Content',
         },
       ],
     },

@@ -115,7 +115,7 @@ export const timelineData: EnrichedTimelineData = {
       organization: 'PT AMERTARVA DIGITAL',
       description:
         'Designed responsive web and mobile interfaces in Figma for a CMS-based learning platform, covering assignments, online exams, and grading flows for students and teachers.',
-      image: '/Assets/Project/amertarva.project1.svg',
+      image: '/Assets/Project/amertarva(Homepage).PNG',
       imageAlt: 'Amertarva Learning Platform UI/UX design',
       isOngoing: false,
       position: 'left',
@@ -130,7 +130,7 @@ export const timelineData: EnrichedTimelineData = {
       organization: 'PT PHITAGORAS GLOBAL DUTA',
       description:
         'Designed a room booking website in Figma, from room listings to a booking flow with redeem codes, then built it live with WordPress and Elementor and optimized landing pages for SEO to support Google Ads.',
-      image: '/Assets/Project/phitagoras.project1.svg',
+      image: '/Assets/Project/meetly(homepage).PNG',
       imageAlt: 'PT Phitagoras Global Duta Room Booking Website',
       isOngoing: false,
       position: 'right',
