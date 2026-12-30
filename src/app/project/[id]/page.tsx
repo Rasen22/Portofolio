@@ -140,7 +140,11 @@ function ProjectDetailContent({
                     priority
                     loading="eager"
                     sizes="100vw"
-                    className="object-cover object-left-top transition-transform duration-700 group-hover:scale-[1.02]"
+                    className={
+                      project.galleryFit === 'contain'
+                        ? 'object-contain transition-transform duration-700 group-hover:scale-[1.02]'
+                        : 'object-cover object-left-top transition-transform duration-700 group-hover:scale-[1.02]'
+                    }
                   />
                 </motion.div>
               </div>
@@ -325,179 +329,203 @@ function ProjectDetailContent({
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                {project.gallery.map((img, idx) => (
-                  <figure key={img.src} className={idx === 0 ? 'sm:col-span-2' : ''}>
-                    <div
-                      onClick={() => setLightboxIdx(idx)}
-                      data-cursor="PREVIEW"
-                      className="p-2.5 cursor-zoom-in group atelier-card !rounded-[22px]"
-                    >
-                      <div
-                        className={`relative w-full overflow-hidden rounded-[14px] ${idx === 0 ? 'aspect-[16/9]' : 'aspect-[16/10]'
-                          }`}
+                <div
+                  className={
+                    project.galleryFit === 'contain'
+                      ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'
+                      : 'grid grid-cols-1 sm:grid-cols-2 gap-6'
+                  }
+                >
+                  {project.gallery.map((img, idx) => (
+                      <figure
+                        key={img.src}
+                        className={
+                          project.galleryFit !== 'contain' && idx === 0
+                            ? 'sm:col-span-2'
+                            : ''
+                        }
                       >
-                        <Image
-                          src={img.src}
-                          alt={img.alt}
-                          fill
-                          loading="eager"
-                          sizes={idx === 0 ? '100vw' : '50vw'}
-                          className="object-cover object-left-top transition-transform duration-700 group-hover:scale-[1.03]"
-                        />
-                      </div>
-                    </div>
-                    <figcaption className="mt-2.5 font-mono text-[11px] flex items-center gap-2 text-muted">
-                      <span className="text-cobalt">
-                        {String(idx + 1).padStart(2, '0')}
-                      </span>
-                      <span>{img.caption || img.alt}</span>
-                    </figcaption>
-                  </figure>
+                        <div
+                          onClick={() => setLightboxIdx(idx)}
+                          data-cursor="PREVIEW"
+                          className="p-2.5 cursor-zoom-in group atelier-card !rounded-[22px]"
+                        >
+                          {project.galleryFit === 'contain' ? (
+                            <div className="relative w-full aspect-[4/3] overflow-hidden rounded-[14px] bg-background border border-line flex items-center justify-center p-3">
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img
+                                src={img.src}
+                                alt={img.alt}
+                                loading="eager"
+                                className="max-w-full max-h-full w-auto h-auto rounded-lg shadow-sm object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+                              />
+                            </div>
+                          ) : (
+                            <div
+                              className={`relative w-full overflow-hidden rounded-[14px] ${idx === 0 ? 'aspect-[16/9]' : 'aspect-[16/10]'
+                                }`}
+                            >
+                              <Image
+                                src={img.src}
+                                alt={img.alt}
+                                fill
+                                loading="eager"
+                                sizes={idx === 0 ? '100vw' : '50vw'}
+                                className="object-cover object-left-top transition-transform duration-700 group-hover:scale-[1.03]"
+                              />
+                            </div>
+                          )}
+                        </div>
+                        <figcaption className="mt-2.5 font-mono text-[11px] flex items-center gap-2 text-muted">
+                          <span className="text-cobalt">
+                            {String(idx + 1).padStart(2, '0')}
+                          </span>
+                          <span>{img.caption || img.alt}</span>
+                        </figcaption>
+                      </figure>
                 ))}
-              </div>
+                    </div>
             </div>
           )}
 
-          <DrawLine className="my-16" color="var(--border-strong)" />
+                <DrawLine className="my-16" color="var(--border-strong)" />
 
-          {/* Dark Next-Project Teaser Card with Cover Preview */}
-          <Link
-            href={`/project/${nextProject.id}`}
-            data-cursor="NEXT ↗"
-            className="group rounded-[28px] overflow-hidden cinema-stage-bg border border-[#2E2C29] shadow-gallery-hover grid grid-cols-1 md:grid-cols-12 gap-6 p-5 sm:p-8 items-center text-[#EDE8DF]"
-          >
-            <div className="md:col-span-7">
-              <span className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#A39D93]">
-                Next Case Study
-              </span>
-              <h3 className="font-jakarta font-bold text-2xl sm:text-4xl tracking-[-0.03em] mt-2 group-hover:text-[#C2A47E] transition-colors">
-                {nextProject.title}
-              </h3>
-              <p className="mt-3 text-sm text-[#A39D93] line-clamp-2 max-w-lg">
-                {nextProject.shortDescription}
-              </p>
-              <span className="mt-5 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-[#EDE8DF]">
-                Open Case Study
-                <LuArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </span>
-            </div>
-            <div className="md:col-span-5 relative aspect-[16/10] rounded-[18px] overflow-hidden border border-white/15">
-              <Image
-                src={nextProject.image}
-                alt={nextProject.title}
-                fill
-                loading="eager"
-                sizes="(max-width: 768px) 100vw, 40vw"
-                className="object-cover object-left-top transition-transform duration-700 group-hover:scale-[1.05]"
-              />
-            </div>
-          </Link>
-        </section>
-      </main>
+                {/* Dark Next-Project Teaser Card with Cover Preview */}
+                <Link
+                  href={`/project/${nextProject.id}`}
+                  data-cursor="NEXT ↗"
+                  className="group rounded-[28px] overflow-hidden cinema-stage-bg border border-[#2E2C29] shadow-gallery-hover grid grid-cols-1 md:grid-cols-12 gap-6 p-5 sm:p-8 items-center text-[#EDE8DF]"
+                >
+                  <div className="md:col-span-7">
+                    <span className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#A39D93]">
+                      Next Case Study
+                    </span>
+                    <h3 className="font-jakarta font-bold text-2xl sm:text-4xl tracking-[-0.03em] mt-2 group-hover:text-[#C2A47E] transition-colors">
+                      {nextProject.title}
+                    </h3>
+                    <p className="mt-3 text-sm text-[#A39D93] line-clamp-2 max-w-lg">
+                      {nextProject.shortDescription}
+                    </p>
+                    <span className="mt-5 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-[#EDE8DF]">
+                      Open Case Study
+                      <LuArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                    </span>
+                  </div>
+                  <div className="md:col-span-5 relative aspect-[16/10] rounded-[18px] overflow-hidden border border-white/15">
+                    <Image
+                      src={nextProject.image}
+                      alt={nextProject.title}
+                      fill
+                      loading="eager"
+                      sizes="(max-width: 768px) 100vw, 40vw"
+                      className="object-cover object-left-top transition-transform duration-700 group-hover:scale-[1.05]"
+                    />
+                  </div>
+                </Link>
+              </section>
+            </main>
 
       {/* Fullscreen Lightbox */}
-      <AnimatePresence>
-        {lightboxIdx !== null && project.gallery[lightboxIdx] && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={closeLightbox}
-            data-lenis-prevent
-            className="fixed inset-0 z-[130] bg-[#111110]/[0.92] backdrop-blur-sm flex flex-col items-center justify-center p-4 sm:p-8"
-          >
-            <button
-              type="button"
-              onClick={closeLightbox}
-              aria-label="Close lightbox"
-              className="atelier-btn-icon-dark absolute top-5 right-5 w-11 h-11 rounded-full flex items-center justify-center cursor-pointer"
-            >
-              <LuX className="w-5 h-5" />
-            </button>
-
-            <div
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-5xl aspect-[16/10] rounded-[20px] overflow-hidden border border-white/15 bg-black"
-            >
-              <Image
-                src={project.gallery[lightboxIdx].src}
-                alt={project.gallery[lightboxIdx].alt}
-                fill
-                sizes="95vw"
-                className="object-contain"
-              />
-            </div>
-
-            <div
-              onClick={(e) => e.stopPropagation()}
-              className="mt-6 flex items-center gap-5"
-            >
-              <button
-                type="button"
-                onClick={prevImage}
-                aria-label="Previous screenshot"
-                className="atelier-btn-icon-dark w-11 h-11 rounded-full flex items-center justify-center cursor-pointer"
+          <AnimatePresence>
+            {lightboxIdx !== null && project.gallery[lightboxIdx] && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                onClick={closeLightbox}
+                data-lenis-prevent
+                className="fixed inset-0 z-[130] bg-[#111110]/[0.92] backdrop-blur-sm flex flex-col items-center justify-center p-4 sm:p-8"
               >
-                <LuChevronLeft className="w-5 h-5" />
-              </button>
-              <div className="text-center">
-                <p className="text-sm font-medium text-[#EDE8DF]">
-                  {project.gallery[lightboxIdx].caption || project.gallery[lightboxIdx].alt}
-                </p>
-                <p className="font-mono text-[11px] text-[#A39D93] mt-0.5">
-                  {String(lightboxIdx + 1).padStart(2, '0')} /{' '}
-                  {String(project.gallery.length).padStart(2, '0')}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={nextImage}
-                aria-label="Next screenshot"
-                className="atelier-btn-icon-dark w-11 h-11 rounded-full flex items-center justify-center cursor-pointer"
-              >
-                <LuChevronRight className="w-5 h-5" />
-              </button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+                <button
+                  type="button"
+                  onClick={closeLightbox}
+                  aria-label="Close lightbox"
+                  className="atelier-btn-icon-dark absolute top-5 right-5 w-11 h-11 rounded-full flex items-center justify-center cursor-pointer"
+                >
+                  <LuX className="w-5 h-5" />
+                </button>
 
-      <Footer />
-    </>
-  );
+                <div
+                  onClick={(e) => e.stopPropagation()}
+                  className="relative w-full max-w-5xl max-h-[78vh] rounded-[20px] overflow-hidden border border-white/15 bg-[#1B1A18] flex items-center justify-center p-4 sm:p-6"
+                >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                    src={project.gallery[lightboxIdx].src}
+                    alt={project.gallery[lightboxIdx].alt}
+                    className="max-w-full max-h-[72vh] w-auto h-auto rounded-lg object-contain"
+                  />
+                </div>
+
+                <div
+                  onClick={(e) => e.stopPropagation()}
+                  className="mt-6 flex items-center gap-5"
+                >
+                  <button
+                    type="button"
+                    onClick={prevImage}
+                    aria-label="Previous screenshot"
+                    className="atelier-btn-icon-dark w-11 h-11 rounded-full flex items-center justify-center cursor-pointer"
+                  >
+                    <LuChevronLeft className="w-5 h-5" />
+                  </button>
+                  <div className="text-center">
+                    <p className="text-sm font-medium text-[#EDE8DF]">
+                      {project.gallery[lightboxIdx].caption || project.gallery[lightboxIdx].alt}
+                    </p>
+                    <p className="font-mono text-[11px] text-[#A39D93] mt-0.5">
+                      {String(lightboxIdx + 1).padStart(2, '0')} /{' '}
+                      {String(project.gallery.length).padStart(2, '0')}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={nextImage}
+                    aria-label="Next screenshot"
+                    className="atelier-btn-icon-dark w-11 h-11 rounded-full flex items-center justify-center cursor-pointer"
+                  >
+                    <LuChevronRight className="w-5 h-5" />
+                  </button>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          <Footer />
+        </>
+        );
 }
 
-export default function ProjectDetailPage() {
+        export default function ProjectDetailPage() {
   const params = useParams();
-  const id = String(params?.id ?? '');
-  const project = getProjectById(id);
+        const id = String(params?.id ?? '');
+        const project = getProjectById(id);
 
-  if (!project) {
+        if (!project) {
     return (
-      <>
-        <Navbar />
-        <main className="flex-1 flex items-center justify-center pt-32 pb-24 px-6 bg-background">
-          <div className="text-center max-w-md atelier-card p-10">
-            <h1 className="font-jakarta font-semibold text-2xl text-primary">
-              Project Not Found
-            </h1>
-            <p className="mt-3 text-sm text-secondary">
-              The case study you&apos;re looking for doesn&apos;t exist or may have moved.
-            </p>
-            <div className="mt-6">
-              <AtelierButton href="/project" variant="cobalt">
-                <LuArrowLeft className="w-4 h-4" />
-                <span>Back to Projects</span>
-              </AtelierButton>
+        <>
+          <Navbar />
+          <main className="flex-1 flex items-center justify-center pt-32 pb-24 px-6 bg-background">
+            <div className="text-center max-w-md atelier-card p-10">
+              <h1 className="font-jakarta font-semibold text-2xl text-primary">
+                Project Not Found
+              </h1>
+              <p className="mt-3 text-sm text-secondary">
+                The case study you&apos;re looking for doesn&apos;t exist or may have moved.
+              </p>
+              <div className="mt-6">
+                <AtelierButton href="/project" variant="cobalt">
+                  <LuArrowLeft className="w-4 h-4" />
+                  <span>Back to Projects</span>
+                </AtelierButton>
+              </div>
             </div>
-          </div>
-        </main>
-        <Footer />
-      </>
-    );
+          </main>
+          <Footer />
+        </>
+        );
   }
 
-  const nextProject = getNextProject(id);
-  return <ProjectDetailContent project={project} nextProject={nextProject} />;
+        const nextProject = getNextProject(id);
+        return <ProjectDetailContent project={project} nextProject={nextProject} />;
 }

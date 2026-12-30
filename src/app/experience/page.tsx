@@ -80,6 +80,11 @@ function ExperienceMilestoneCard({
                   Ongoing
                 </span>
               )}
+              {!milestone.isOngoing && milestone.badge && (
+                <span className="badge-accent inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em]">
+                  {milestone.badge}
+                </span>
+              )}
             </div>
 
             <h2 className="font-jakarta font-bold text-xl sm:text-2xl tracking-[-0.025em] text-primary">

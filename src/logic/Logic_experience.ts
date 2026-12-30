@@ -4,6 +4,7 @@ import { TimelineData, Milestone } from '@/types/experience';
 export interface EnrichedMilestone extends Milestone {
   organization: string;
   tags: string[];
+  badge?: string;
 }
 
 export interface EnrichedTimelineData extends Omit<TimelineData, 'milestones'> {
@@ -33,18 +34,19 @@ export const timelineData: EnrichedTimelineData = {
     },
     {
       id: '2',
-      date: 'MAY 2025',
+      date: '2025 - 2026',
       month: 'MAY',
       year: '2025',
-      title: 'UF | Scientific Paper Competition',
-      organization: 'Universitas Nasional — SPC',
+      title: 'UF | Scientific Paper Competition — PIC Tabulator',
+      organization: 'Unas Fest · Universitas Nasional',
       description:
-        'Active core member collaborating on competitive programming, modern web engineering workshops, and open-source software initiatives with fellow developers.',
+        'Managed score calculation and tabulation for competition events utilizing Excel-based formulas, acted as on-site technical support to diagnose and fix laptop technical issues for smooth event operations, and provided crisis management support by keeping the team calm under pressure and leading collaborative problem-solving.',
       image: '/Assets/Profile/Profile2.jpg',
-      imageAlt: 'Software Programming Club',
-      isOngoing: true,
+      imageAlt: 'Unas Fest Scientific Paper Competition PIC Tabulator',
+      isOngoing: false,
+      badge: 'Organization',
       position: 'right',
-      tags: ['Community', 'Open Source', 'Competitive Coding'],
+      tags: ['PIC Tabulator', 'Excel Formulas', 'Technical Support', 'Crisis Management'],
     },
     {
       id: '3',
@@ -102,7 +104,7 @@ export const timelineData: EnrichedTimelineData = {
         'Designing in Figma and developing a responsive corporate platform plus a custom CMS admin dashboard using Next.js & TypeScript (95+ PageSpeed, 70% faster content updates).',
       image: '/Assets/Project/bolia.project1.png',
       imageAlt: 'PT Bolia Mitra Utama corporate platform',
-      isOngoing: true,
+      isOngoing: false,
       position: 'right',
       tags: ['Next.js', 'TypeScript', 'Figma', 'CMS'],
     },
@@ -115,7 +117,7 @@ export const timelineData: EnrichedTimelineData = {
       organization: 'PT AMERTARVA DIGITAL',
       description:
         'Designed responsive web and mobile interfaces in Figma for a CMS-based learning platform, covering assignments, online exams, and grading flows for students and teachers.',
-      image: '/Assets/Project/amertarva(Homepage).PNG',
+      image: '/Assets/Project/amertarva-showcase.png',
       imageAlt: 'Amertarva Learning Platform UI/UX design',
       isOngoing: false,
       position: 'left',
@@ -130,7 +132,7 @@ export const timelineData: EnrichedTimelineData = {
       organization: 'PT PHITAGORAS GLOBAL DUTA',
       description:
         'Designed a room booking website in Figma, from room listings to a booking flow with redeem codes, then built it live with WordPress and Elementor and optimized landing pages for SEO to support Google Ads.',
-      image: '/Assets/Project/meetly(homepage).PNG',
+      image: '/Assets/Project/meetly-showcase.png',
       imageAlt: 'PT Phitagoras Global Duta Room Booking Website',
       isOngoing: false,
       position: 'right',

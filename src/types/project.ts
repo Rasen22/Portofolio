@@ -46,6 +46,7 @@ export interface Project {
   infoTiles?: ProjectInfoTiles;
   keyFeatures?: ProjectKeyFeature[];
   gallery: ProjectGalleryImage[];
+  galleryFit?: 'cover' | 'contain';
   websiteLink?: string;
   prototypeLink?: string;
   isLive?: boolean;

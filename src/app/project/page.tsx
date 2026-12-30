@@ -39,35 +39,35 @@ function ProjectArchiveCard({
 }) {
   return (
     <ScrollInOut
-      distance={30 + (index % 2) * 12}
-      exitDistance={20 + (index % 2) * 6}
+      distance={26 + (index % 3) * 10}
+      exitDistance={18 + (index % 3) * 5}
       className="h-full"
       innerClassName="h-full flex"
     >
       <Link
         href={`/project/${project.id}`}
         data-cursor="VIEW ↗"
-        className="group atelier-card w-full h-full flex flex-col p-4 sm:p-5"
+        className="group atelier-card w-full h-full flex flex-col p-4"
       >
-        <div className="mb-6">
+        <div className="mb-4">
           <ParallaxImageWindow
             src={project.image}
             alt={project.title}
-            priority={index < 2}
-            sizes="(max-width: 768px) 100vw, 50vw"
+            priority={index < 3}
+            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
             aspectClass="aspect-[16/10]"
-            roundedClass="rounded-[16px]"
+            roundedClass="rounded-[14px]"
           />
         </div>
 
         <div className="flex flex-col flex-1">
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-4 font-mono text-[10.5px] uppercase tracking-[0.12em] border-b border-line">
+          <div className="flex flex-wrap items-center justify-between gap-1.5 pb-3 mb-3 font-mono text-[9.5px] uppercase tracking-[0.1em] border-b border-line">
             <span className="truncate font-semibold text-secondary">
               {String(index + 1).padStart(2, '0')} · {project.category}
             </span>
-            <div className="flex items-center gap-1.5 shrink-0">
+            <div className="flex items-center gap-1 shrink-0">
               <span
-                className={`px-2.5 py-0.5 rounded-full font-semibold ${project.workType === 'internship'
+                className={`px-2 py-0.5 rounded-full font-semibold ${project.workType === 'internship'
                     ? 'badge-cobalt'
                     : 'badge-accent'
                   }`}
@@ -75,7 +75,7 @@ function ProjectArchiveCard({
                 {project.workType === 'internship' ? 'Internship' : 'Freelance'}
               </span>
               <span
-                className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-semibold ${project.status === 'completed'
+                className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-semibold ${project.status === 'completed'
                     ? 'badge-emerald'
                     : 'badge-neutral'
                   }`}
@@ -89,44 +89,44 @@ function ProjectArchiveCard({
             </div>
           </div>
 
-          <div className="flex items-start justify-between gap-4">
-            <h2 className="font-jakarta font-semibold text-xl sm:text-[22px] tracking-[-0.025em] leading-[1.25] line-clamp-2 min-h-[3.5rem] transition-colors text-primary group-hover:text-[var(--cobalt)]">
+          <div className="flex items-start justify-between gap-3">
+            <h2 className="font-jakarta font-semibold text-lg sm:text-[19px] tracking-[-0.025em] leading-[1.28] line-clamp-2 min-h-[3.1rem] transition-colors text-primary group-hover:text-[var(--cobalt)]">
               {project.title}
             </h2>
-            <span className="card-arrow-badge w-10 h-10 rounded-full shrink-0 flex items-center justify-center">
+            <span className="card-arrow-badge w-9 h-9 rounded-full shrink-0 flex items-center justify-center">
               <LuArrowUpRight className="w-4 h-4" />
             </span>
           </div>
 
-          <p className="mt-2.5 text-[14.5px] leading-[1.68] line-clamp-3 min-h-[4.65rem] text-secondary">
+          <p className="mt-2 text-[13.5px] leading-[1.65] line-clamp-3 min-h-[4.2rem] text-secondary">
             {project.shortDescription}
           </p>
 
-          <div className="mt-auto pt-5 flex items-center justify-between gap-3 border-t border-line">
-            <div className="flex flex-wrap gap-1.5 min-w-0">
+          <div className="mt-auto pt-4 flex items-center justify-between gap-2 border-t border-line">
+            <div className="flex flex-wrap gap-1 min-w-0">
               {project.tools.slice(0, 5).map((tool) => (
                 <span
                   key={tool.name}
-                  className="tag-chip px-2.5 py-0.5 rounded-full font-mono text-[10px] font-semibold"
+                  className="tag-chip px-2 py-0.5 rounded-full font-mono text-[9.5px] font-semibold"
                 >
                   {tool.name}
                 </span>
               ))}
               {project.tools.length > 5 && (
-                <span className="tag-chip px-2 py-0.5 rounded-full font-mono text-[10px] font-semibold">
+                <span className="tag-chip px-2 py-0.5 rounded-full font-mono text-[9.5px] font-semibold">
                   +{project.tools.length - 5}
                 </span>
               )}
             </div>
             {project.prototypeLink ? (
-              <span className="badge-accent inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-mono text-[10.5px] font-semibold uppercase tracking-[0.1em] shrink-0">
+              <span className="badge-accent inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-mono text-[9.5px] font-semibold uppercase tracking-[0.08em] shrink-0">
                 Prototype
-                <LuExternalLink className="w-3 h-3" />
+                <LuExternalLink className="w-2.5 h-2.5" />
               </span>
             ) : (project.websiteLink || project.isLive) ? (
-              <span className="badge-cobalt inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-mono text-[10.5px] font-semibold uppercase tracking-[0.1em] shrink-0">
+              <span className="badge-cobalt inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-mono text-[9.5px] font-semibold uppercase tracking-[0.08em] shrink-0">
                 Live
-                <LuExternalLink className="w-3 h-3" />
+                <LuExternalLink className="w-2.5 h-2.5" />
               </span>
             ) : null}
           </div>
@@ -390,7 +390,7 @@ export default function ProjectPage() {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -14, scale: 0.985 }}
                   transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-                  className="grid grid-cols-1 md:grid-cols-2 gap-7 items-stretch"
+                  className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch"
                 >
                   {filteredProjects.map((project, index) => (
                     <ProjectArchiveCard

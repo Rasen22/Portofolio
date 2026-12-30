@@ -49,6 +49,7 @@ export interface Project {
   infoTiles?: ProjectInfoTiles;
   keyFeatures?: ProjectKeyFeature[];
   gallery: ProjectGalleryImage[];
+  galleryFit?: 'cover' | 'contain';
   websiteLink?: string;
   prototypeLink?: string;
   isLive?: boolean;
@@ -144,8 +145,9 @@ export const projectData = {
         'Figma UI/UX for a CMS-based learning platform that brings assignments, exams, and grading into one place for teachers and students.',
       fullDescription:
         'Amertarva Digital: a learning platform designed in Figma for both web and mobile, built around the daily routines of teachers and students. The challenge was to bring assignments, exams, and grading into a single, easy-to-follow experience, so teachers can manage coursework in one place and students always know what to do next.\n\nThe design covers the home page and landing page, role-based home screens for teachers and students, a complete exam flow, and result views for scores and grading. Supporting visual assets were produced in Canva to keep the interface consistent across pages.',
-      image: '/Assets/Project/amertarva(Homepage).PNG',
+      image: '/Assets/Project/amertarva-showcase.png',
       coverCaption: 'FIG. 01 — LEARNING PLATFORM OVERVIEW',
+      galleryFit: 'contain' as const,
       link: '/project/7',
       status: 'completed' as const,
       workType: 'freelance' as const,
@@ -246,8 +248,9 @@ export const projectData = {
         'Designed in Figma and shipped live with WordPress and Elementor, a booking experience that takes visitors from browsing rooms to reserving with a redeem code.',
       fullDescription:
         'Phitagoras Global Duta: a room booking website taken from first sketch to live launch. The design in Figma follows how visitors choose a space: browse the available rooms, check capacity, explore the details of each room, then book, with a contact page for direct questions.\n\nThe booking flow ends with a redeem code or token that confirms the reservation. After approval, the designs were implemented as a live site with WordPress and Elementor, using Canva for visual assets. Landing pages were also optimized for SEO to support Google Ads performance.',
-      image: '/Assets/Project/meetly(homepage).PNG',
+      image: '/Assets/Project/meetly-showcase.png',
       coverCaption: 'FIG. 01 — BOOKING WEBSITE OVERVIEW',
+      galleryFit: 'contain' as const,
       link: '/project/8',
       status: 'completed' as const,
       workType: 'internship' as const,
