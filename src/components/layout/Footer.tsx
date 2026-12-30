@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import { LuArrowUp } from 'react-icons/lu';
 import { useFooterLogic, socialLinks, footerNavLinks } from '@/logic/Logic_footer';
 import { CONTACT_INFO } from '@/logic/Logic_contactPage';
@@ -22,7 +21,7 @@ export default function Footer() {
 
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-16 sm:pt-20 pb-8">
         {/* Compact Top Directory Strip */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-12 items-start border-b border-line-ink">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 items-start border-b border-line-ink">
           <div className="md:col-span-5">
             <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#A39D93] mb-3.5">
               Navigation
@@ -75,21 +74,8 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Monumental Edge-to-Edge Architectural Wordmark */}
-        <motion.div
-          initial={{ y: 24, opacity: 0.7 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="py-8 sm:py-10 overflow-hidden select-none text-center"
-        >
-          <p className="font-jakarta font-extrabold uppercase leading-[0.88] tracking-[-0.055em] bg-clip-text text-transparent text-[clamp(2.35rem,8.9vw,8rem)] footer-wordmark-gradient">
-            FARHAN RASENDRIYA
-          </p>
-        </motion.div>
-
         {/* Copyright Baseline */}
-        <div className="pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#A39D93] border-t border-[#2E2C29]">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#A39D93]">
           <span>
             © {currentYear} {footerData.copyrightName}
           </span>
